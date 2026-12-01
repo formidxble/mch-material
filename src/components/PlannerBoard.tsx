@@ -16,6 +16,7 @@ import {
   BASALES_3M_4M,
   buildOaGuideBlueprint,
   CICLO_ORDER,
+  groupMaterialsForDisplay,
   isExternalSource,
   sortCursos,
   type BancoDataset,
@@ -70,7 +71,14 @@ export default function PlannerBoard({
   const [origenFilter, setOrigenFilter] = useState("");
   const [oaFilter, setOaFilter] = useState("");
   const [localQ, setLocalQ] = useState("");
+  const [collapseVersions, setCollapseVersions] = useState(true);
   const [expandedOaKey, setExpandedOaKey] = useState<string | null>(null);
+
+  const allMaterialsById = useMemo(() => {
+    const map = new Map<string, MaterialItem>();
+    for (const m of dataset.materials) map.set(m.id, m);
+    return map;
+  }, [dataset.materials]);
 
   // Índices de estándares SIMCE (cuando existen para la combinación Curso/Asignatura)
   const stdDocById = useMemo(() => {
@@ -205,12 +213,23 @@ export default function PlannerBoard({
       } else if (origenFilter && m.origen !== origenFilter) {
         return false;
       }
-      if (anioFilter && String(m.anio) !== anioFilter) return false;
+      if (anioFilter === "__CROSS__") {
+        if (!m.hasCrossYearVersions) return false;
+      } else if (anioFilter === "__MULTI__") {
+        if (m.versionCount < 2) return false;
+      } else if (anioFilter && String(m.anio) !== anioFilter) {
+        return false;
+      }
       if (oaFilter && !m.oas.includes(oaFilter)) return false;
       if (q && !m.searchText.includes(q)) return false;
       return true;
     });
   }, [subjectMaterials, selectedUnit, tipoFilter, origenFilter, anioFilter, oaFilter, localQ]);
+
+  const groupedMaterials = useMemo(
+    () => groupMaterialsForDisplay(visibleMaterials, allMaterialsById, collapseVersions),
+    [visibleMaterials, allMaterialsById, collapseVersions],
+  );
 
   // Orígenes presentes en la selección actual
   const origenesAvailable = useMemo(() => {
@@ -514,15 +533,26 @@ export default function PlannerBoard({
 
           <select
             className="select"
-            style={{ width: 110 }}
+            style={{ width: 155 }}
             value={anioFilter}
             onChange={(e) => setAnioFilter(e.target.value)}
-            aria-label="Filtrar por año"
+            aria-label="Filtrar por año o versiones"
           >
-            <option value="">Año: Todos</option>
-            <option value="2026">2026</option>
-            <option value="2025">2025</option>
+            <option value="">Año / Versiones</option>
+            <option value="2026">Solo 2026</option>
+            <option value="2025">Solo 2025</option>
+            <option value="__CROSS__">Versiones 2025 + 2026</option>
+            <option value="__MULTI__">Con varias versiones</option>
           </select>
+
+          <button
+            type="button"
+            className={`btn btn-sm ${collapseVersions ? "btn-primary" : ""}`}
+            onClick={() => setCollapseVersions((v) => !v)}
+            title="Agrupa versiones 2025/2026 y revisiones del mismo documento en una sola tarjeta"
+          >
+            <Layers size={13} /> {collapseVersions ? "Versiones agrupadas" : "Ver sueltas"}
+          </button>
         </div>
       </div>
 
@@ -772,7 +802,7 @@ export default function PlannerBoard({
       )}
 
       {/* Cuadrícula visual de tarjetas de material */}
-      {visibleMaterials.length === 0 ? (
+      {groupedMaterials.length === 0 ? (
         <div className="panel panel-pad" style={{ textAlign: "center", padding: 42, color: "var(--ink-500)" }}>
           <p style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>
             No hay materiales con estos filtros en {selectedCurso} · {selectedAsig} ({selectedUnit}).
@@ -797,12 +827,14 @@ export default function PlannerBoard({
         </div>
       ) : (
         <div className="cards-grid">
-          {visibleMaterials.map((m) => (
+          {groupedMaterials.map(({ primary, versions }) => (
             <MaterialCard
-              key={m.id}
-              material={m}
-              isPlanned={plannedIds.has(m.id)}
-              isRelocated={relocatedIds.has(m.id)}
+              key={primary.id}
+              material={primary}
+              versions={versions}
+              isPlanned={plannedIds.has(primary.id)}
+              plannedIds={plannedIds}
+              isRelocated={relocatedIds.has(primary.id)}
               onPreview={onPreview}
               onTogglePlan={onTogglePlan}
               onRelocate={onRelocate}

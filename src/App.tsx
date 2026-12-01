@@ -562,9 +562,17 @@ export default function App() {
 
       <PreviewModal
         material={previewMaterial}
+        versions={
+          previewMaterial && previewMaterial.versionGroup && previewMaterial.siblingIds.length > 1
+            ? previewMaterial.siblingIds
+                .map((sid) => dataset.materials.find((x) => x.id === sid))
+                .filter((x): x is MaterialItem => Boolean(x))
+            : undefined
+        }
         oaCatalog={dataset.oaCatalog}
         isPlanned={previewMaterial ? plannedIds.has(previewMaterial.id) : false}
         onClose={() => setPreviewMaterial(null)}
+        onSelectVersion={setPreviewMaterial}
         onTogglePlan={handleTogglePlan}
         onRelocate={setRelocateTarget}
         onCopyText={handleCopyText}

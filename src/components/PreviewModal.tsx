@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, Copy, Download, ExternalLink, FolderOpen, X } from "lucide-react";
+import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, Copy, Download, ExternalLink, FolderOpen, Layers, X } from "lucide-react";
 import type { MaterialItem, OaEntry } from "../types";
 
 interface PreviewModalProps {
   material: MaterialItem | null;
+  versions?: MaterialItem[];
   oaCatalog: Record<string, OaEntry[]>;
   isPlanned: boolean;
   onClose: () => void;
+  onSelectVersion?: (m: MaterialItem) => void;
   onTogglePlan: (m: MaterialItem) => void;
   onRelocate: (m: MaterialItem) => void;
   onCopyText: (text: string, label: string) => void;
@@ -16,9 +18,11 @@ type ViewerMode = "docs" | "docs-edit" | "drive";
 
 export default function PreviewModal({
   material,
+  versions,
   oaCatalog,
   isPlanned,
   onClose,
+  onSelectVersion,
   onTogglePlan,
   onRelocate,
   onCopyText,
@@ -65,10 +69,32 @@ export default function PreviewModal({
               <span className="badge badge-neutral">{material.curso}</span>
               <span className="badge badge-neutral">{material.asignatura}</span>
               <span className="badge badge-neutral">{material.unidad}</span>
+              {versions && versions.length > 1 && (
+                <span className="badge badge-versions">
+                  <Layers size={11} /> {versions.length} versiones ({material.versionYears.join(" / ")})
+                </span>
+              )}
             </div>
             <h2 style={{ margin: 0, fontSize: 15.5, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis" }}>
               {material.name}
             </h2>
+            {versions && versions.length > 1 && onSelectVersion && (
+              <div className="version-strip" style={{ marginTop: 6 }}>
+                <span className="version-strip-label">Cambiar versión:</span>
+                {versions.map((v, idx) => (
+                  <button
+                    key={v.id}
+                    type="button"
+                    className={`version-pill ${v.id === material.id ? "active" : ""}`}
+                    onClick={() => onSelectVersion(v)}
+                    title={v.name}
+                  >
+                    {v.versionTag || String(v.anio)}
+                    {idx === 0 ? " ★" : ""}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0, flexWrap: "wrap" }}>

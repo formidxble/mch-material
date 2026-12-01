@@ -22,6 +22,12 @@ export interface MaterialItem {
   docsEditPreviewUrl?: string;
   downloadUrl: string;
   searchText: string;
+  versionGroup?: string;
+  versionTag?: string;
+  versionCount: number;
+  versionYears: number[];
+  hasCrossYearVersions: boolean;
+  siblingIds: string[];
 }
 
 export interface OaEntry {
@@ -563,23 +569,37 @@ interface RawPayload {
     fuentes?: string[];
   };
   materials: Array<
-    [string, string, string, FileKind, string, number, number, number, number, number, number, number, string[], string, number?]
+    [string, string, string, FileKind, string, number, number, number, number, number, number, number, string[], string, number?, string?]
   >;
   coverage: CoverageItem[];
   oaCatalog: Record<string, OaEntry[]>;
   folders: FolderEntry[];
 }
 
+function extractShortDate(name: string): string {
+  const m = name.match(/^\s*20[12]\d-(\d{2})-(\d{2})_/);
+  return m ? `${m[2]}/${m[1]}` : "";
+}
+
+function extractSortableDate(name: string): number {
+  const m = name.match(/^\s*(20[12]\d)-(\d{2})-(\d{2})_/);
+  return m ? Number(`${m[1]}${m[2]}${m[3]}`) : 0;
+}
+
+const KIND_PRIO: Record<FileKind, number> = { doc: 0, ppt: 1, xls: 2, pdf: 3, file: 4 };
+const KIND_SHORT: Record<FileKind, string> = { doc: "Word", ppt: "PPT", xls: "Excel", pdf: "PDF", file: "Arch" };
+
 export function unpackDataset(raw: RawPayload): BancoDataset {
   const { ciclos, cursos, asigs, unidades, tipos, fuentes } = raw.dict;
   const materials: MaterialItem[] = raw.materials.map((row) => {
-    const [id, driveId, name, kind, folderId, anio, ci, cui, ai, el, ui, ti, oas, extracto, fi] = row;
+    const [id, driveId, name, kind, folderId, anio, ci, cui, ai, el, ui, ti, oas, extracto, fi, vg] = row;
     const ciclo = ciclos[ci] || "";
     const curso = cursos[cui] || "";
     const asignatura = asigs[ai] || "";
     const unidad = unidades[ui] || "";
     const tipo = tipos[ti] || "";
     const origen = (fuentes && typeof fi === "number" ? fuentes[fi] : "") || "Docentes Colegio";
+    const versionGroup = vg || undefined;
     const drivePreviewUrl = `https://drive.google.com/file/d/${driveId}/preview`;
     const downloadUrl = `https://drive.google.com/uc?export=download&id=${driveId}`;
     let driveUrl = `https://drive.google.com/file/d/${driveId}/view`;
@@ -619,8 +639,70 @@ export function unpackDataset(raw: RawPayload): BancoDataset {
       docsEditPreviewUrl,
       downloadUrl,
       searchText: normText(`${name} ${curso} ${asignatura} ${unidad} ${tipo} ${origen} ${scopeToken} ${oas.join(" ")} ${extracto} ${id}`),
+      versionGroup,
+      versionCount: 1,
+      versionYears: [anio],
+      hasCrossYearVersions: false,
+      siblingIds: [id],
     };
   });
+
+  // Enrich multi-version families with ordered siblingIds & concise human versionTag
+  const groups = new Map<string, MaterialItem[]>();
+  for (const m of materials) {
+    if (!m.versionGroup) continue;
+    const arr = groups.get(m.versionGroup);
+    if (arr) arr.push(m);
+    else groups.set(m.versionGroup, [m]);
+  }
+
+  for (const grp of groups.values()) {
+    if (grp.length < 2) continue;
+    grp.sort((a, b) => {
+      if (b.anio !== a.anio) return b.anio - a.anio;
+      const da = extractSortableDate(a.name);
+      const db = extractSortableDate(b.name);
+      if (db !== da) return db - da;
+      const kp = KIND_PRIO[a.kind] - KIND_PRIO[b.kind];
+      if (kp !== 0) return kp;
+      return a.name.localeCompare(b.name, "es");
+    });
+
+    const years = Array.from(new Set(grp.map((x) => x.anio))).sort((a, b) => b - a);
+    const hasCrossYear = years.length >= 2;
+    const siblingIds = grp.map((x) => x.id);
+    const yearCounts = new Map<number, number>();
+    for (const x of grp) yearCounts.set(x.anio, (yearCounts.get(x.anio) || 0) + 1);
+
+    const usedTags = new Map<string, number>();
+    for (const x of grp) {
+      let tag = String(x.anio);
+      if ((yearCounts.get(x.anio) || 0) > 1) {
+        const sd = extractShortDate(x.name);
+        const sameYearSameDate = grp.filter((y) => y.anio === x.anio && extractShortDate(y.name) === sd);
+        if (sd && sameYearSameDate.length === 1) {
+          tag = `${x.anio} · ${sd}`;
+        } else {
+          const sameKind = sameYearSameDate.filter((y) => y.kind === x.kind);
+          if (sameKind.length === 1) {
+            tag = sd ? `${x.anio} · ${KIND_SHORT[x.kind]}` : `${x.anio} · ${KIND_SHORT[x.kind]}`;
+          } else {
+            tag = sd ? `${x.anio} · ${sd}` : `${x.anio}`;
+          }
+        }
+      }
+      const seen = usedTags.get(tag) || 0;
+      usedTags.set(tag, seen + 1);
+      if (seen > 0) tag = `${tag} (v${seen + 1})`;
+
+      x.versionTag = tag;
+      x.versionCount = grp.length;
+      x.versionYears = years;
+      x.hasCrossYearVersions = hasCrossYear;
+      x.siblingIds = siblingIds;
+      x.searchText = `${x.searchText} versiones ${years.join(" ")}`;
+    }
+  }
 
   return {
     meta: raw.meta,
@@ -629,6 +711,55 @@ export function unpackDataset(raw: RawPayload): BancoDataset {
     oaCatalog: raw.oaCatalog,
     folders: raw.folders,
   };
+}
+
+export interface GroupedMaterialCard {
+  primary: MaterialItem;
+  versions: MaterialItem[];
+}
+
+export function groupMaterialsForDisplay(
+  filtered: MaterialItem[],
+  allMaterialsById: Map<string, MaterialItem>,
+  collapse: boolean,
+): GroupedMaterialCard[] {
+  if (!collapse) {
+    return filtered.map((m) => ({ primary: m, versions: [m] }));
+  }
+
+  const out: GroupedMaterialCard[] = [];
+  const seenGroups = new Set<string>();
+  const filteredByGroup = new Map<string, MaterialItem[]>();
+
+  for (const m of filtered) {
+    if (!m.versionGroup || m.versionCount < 2) continue;
+    const arr = filteredByGroup.get(m.versionGroup);
+    if (arr) arr.push(m);
+    else filteredByGroup.set(m.versionGroup, [m]);
+  }
+
+  for (const m of filtered) {
+    if (!m.versionGroup || m.versionCount < 2) {
+      out.push({ primary: m, versions: [m] });
+      continue;
+    }
+    if (seenGroups.has(m.versionGroup)) continue;
+    seenGroups.add(m.versionGroup);
+
+    // Order sibling versions using canonical siblingIds order (newest first)
+    const allSiblings = m.siblingIds
+      .map((id) => allMaterialsById.get(id))
+      .filter((x): x is MaterialItem => Boolean(x));
+    const matchingSiblings = filteredByGroup.get(m.versionGroup) || [m];
+    const matchingSet = new Set(matchingSiblings.map((x) => x.id));
+    // Primary is the newest sibling that matched the active filters
+    const primary = allSiblings.find((x) => matchingSet.has(x.id)) || matchingSiblings[0];
+    out.push({
+      primary,
+      versions: allSiblings.length >= 2 ? allSiblings : matchingSiblings,
+    });
+  }
+  return out;
 }
 
 export function scanPiiText(filename: string, text: string): {

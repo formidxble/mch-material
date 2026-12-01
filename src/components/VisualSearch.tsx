@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
-import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, ExternalLink, Eye, LayoutGrid, List, RotateCcw, Search } from "lucide-react";
-import { CICLO_ORDER, FUENTE_ORDER, getSourceBadgeClass, isExternalSource, normText, sortCursos, type BancoDataset, type MaterialItem } from "../types";
+import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, ExternalLink, Eye, Layers, LayoutGrid, List, RotateCcw, Search } from "lucide-react";
+import { CICLO_ORDER, FUENTE_ORDER, getSourceBadgeClass, groupMaterialsForDisplay, isExternalSource, normText, sortCursos, type BancoDataset, type MaterialItem } from "../types";
 import MaterialCard from "./MaterialCard";
 
 interface VisualSearchProps {
@@ -28,9 +28,16 @@ export default function VisualSearch({
   const [tipo, setTipo] = useState("");
   const [origen, setOrigen] = useState("");
   const [anio, setAnio] = useState("");
+  const [collapseVersions, setCollapseVersions] = useState(true);
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
   const [page, setPage] = useState(1);
   const pageSize = viewMode === "cards" ? 24 : 35;
+
+  const allMaterialsById = useMemo(() => {
+    const map = new Map<string, MaterialItem>();
+    for (const m of dataset.materials) map.set(m.id, m);
+    return map;
+  }, [dataset.materials]);
 
   const cursosFacet = useMemo(() => {
     const s = new Set<string>();
@@ -76,7 +83,13 @@ export default function VisualSearch({
       } else if (origen && m.origen !== origen) {
         return false;
       }
-      if (anio && String(m.anio) !== anio) return false;
+      if (anio === "__CROSS__") {
+        if (!m.hasCrossYearVersions) return false;
+      } else if (anio === "__MULTI__") {
+        if (m.versionCount < 2) return false;
+      } else if (anio && String(m.anio) !== anio) {
+        return false;
+      }
       for (const tok of tokens) {
         if (!m.searchText.includes(tok)) return false;
       }
@@ -84,9 +97,16 @@ export default function VisualSearch({
     });
   }, [dataset.materials, q, ciclo, curso, asig, unidad, tipo, origen, anio]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const grouped = useMemo(
+    () => groupMaterialsForDisplay(filtered, allMaterialsById, collapseVersions),
+    [filtered, allMaterialsById, collapseVersions],
+  );
+
+  const multiCount = useMemo(() => grouped.filter((g) => g.versions.length > 1).length, [grouped]);
+
+  const totalPages = Math.max(1, Math.ceil(grouped.length / pageSize));
   const safePage = Math.min(page, totalPages);
-  const pageItems = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
+  const pageItems = grouped.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   const reset = () => {
     setQ("");
@@ -109,7 +129,18 @@ export default function VisualSearch({
             Busca por tema, OA (ej. <code>OA 3</code>), contenido del encabezado, curso o tipo de evaluación en todo el colegio.
           </p>
         </div>
-        <div style={{ display: "flex", gap: 6 }}>
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className={`btn btn-sm ${collapseVersions ? "btn-primary" : ""}`}
+            onClick={() => {
+              setCollapseVersions((v) => !v);
+              setPage(1);
+            }}
+            title="Agrupa versiones 2025/2026 y revisiones del mismo documento en una sola tarjeta con selector"
+          >
+            <Layers size={14} /> {collapseVersions ? "Versiones agrupadas" : "Ver versiones sueltas"}
+          </button>
           <button
             type="button"
             className={`btn btn-sm ${viewMode === "cards" ? "btn-primary" : ""}`}
@@ -256,25 +287,38 @@ export default function VisualSearch({
               setPage(1);
             }}
           >
-            <option value="">Año: Todos</option>
-            <option value="2026">2026</option>
-            <option value="2025">2025</option>
+            <option value="">Año / Versiones: Todos</option>
+            <option value="2026">Solo 2026</option>
+            <option value="2025">Solo 2025</option>
+            <option value="__CROSS__">Versiones 2025 + 2026</option>
+            <option value="__MULTI__">Todos con varias versiones</option>
           </select>
         </div>
 
         <div className="tabular" style={{ fontSize: 12.5, color: "var(--ink-500)" }}>
-          <strong>{filtered.length.toLocaleString("es-CL")}</strong> materiales encontrados · Página {safePage} de {totalPages}
+          <strong>{grouped.length.toLocaleString("es-CL")}</strong>{" "}
+          {collapseVersions ? "materiales únicos" : "archivos"} encontrados
+          {collapseVersions && filtered.length > grouped.length && (
+            <>
+              {" "}
+              (<strong>{multiCount.toLocaleString("es-CL")}</strong> con múltiples versiones ·{" "}
+              {filtered.length.toLocaleString("es-CL")} archivos totales)
+            </>
+          )}{" "}
+          · Página {safePage} de {totalPages}
         </div>
       </div>
 
       {viewMode === "cards" ? (
         <div className="cards-grid">
-          {pageItems.map((m) => (
+          {pageItems.map(({ primary, versions }) => (
             <MaterialCard
-              key={m.id}
-              material={m}
-              isPlanned={plannedIds.has(m.id)}
-              isRelocated={relocatedIds.has(m.id)}
+              key={primary.id}
+              material={primary}
+              versions={versions}
+              isPlanned={plannedIds.has(primary.id)}
+              plannedIds={plannedIds}
+              isRelocated={relocatedIds.has(primary.id)}
               onPreview={onPreview}
               onTogglePlan={onTogglePlan}
               onRelocate={onRelocate}
@@ -296,7 +340,7 @@ export default function VisualSearch({
                 </tr>
               </thead>
               <tbody>
-                {pageItems.map((m) => {
+                {pageItems.map(({ primary: m, versions }) => {
                   const planned = plannedIds.has(m.id);
                   const relocated = relocatedIds.has(m.id);
                   return (
@@ -304,8 +348,28 @@ export default function VisualSearch({
                       <td>
                         <div style={{ fontWeight: 700, color: "var(--navy-950)", display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                           {m.name}
+                          {versions.length > 1 && (
+                            <span className="badge badge-versions">
+                              <Layers size={11} /> {versions.length} versiones ({m.versionYears.join(" / ")})
+                            </span>
+                          )}
                           {relocated && <span className="badge badge-warn">Reubicado</span>}
                         </div>
+                        {versions.length > 1 && (
+                          <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 4 }}>
+                            {versions.map((v) => (
+                              <button
+                                key={v.id}
+                                type="button"
+                                className={`version-pill ${v.id === m.id ? "active" : ""}`}
+                                onClick={() => onPreview(v)}
+                                title={`Abrir vista previa de ${v.name}`}
+                              >
+                                {v.versionTag || String(v.anio)}
+                              </button>
+                            ))}
+                          </div>
+                        )}
                         {m.extracto && (
                           <div style={{ fontSize: 11.5, color: "var(--ink-500)", marginTop: 2 }}>
                             {m.extracto.slice(0, 125)}
