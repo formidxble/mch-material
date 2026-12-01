@@ -153,6 +153,93 @@ export interface StandardsDataset {
   unitLinks: Record<string, UnitStandardLink>;
 }
 
+export type AuditSeverity = "critico" | "moderado" | "limpio";
+
+export type AuditErrorCategory =
+  | "oa_incoherente"
+  | "oa_numero_erroneo"
+  | "oa_ausente"
+  | "desfase_curso_asig"
+  | "plantilla_copypaste"
+  | "puntaje_inconsistente"
+  | "error_disciplinar"
+  | "estructura_rota"
+  | "ortografia_redaccion";
+
+export interface TeacherAuditFinding {
+  categoria: AuditErrorCategory;
+  severidad: "critico" | "moderado";
+  titulo: string;
+  evidencia: string;
+}
+
+export interface TeacherAuditDoc {
+  mat_id: string;
+  drive_id: string;
+  name: string;
+  anio: number;
+  curso: string;
+  asignatura: string;
+  unidad: string;
+  tipo: string;
+  teachers: string[];
+  severity: AuditSeverity;
+  objetivo_declarado: string;
+  contenido_real: string;
+  error_categories: AuditErrorCategory[];
+  hallazgos: TeacherAuditFinding[];
+  recomendacion: string;
+  error_copy_ids?: Record<string, string>;
+}
+
+export interface TeacherAuditSummary {
+  teacher: string;
+  folder_id: string;
+  folder_url: string;
+  total_docs: number;
+  docs_2025: number;
+  docs_2026: number;
+  criticos: number;
+  moderados: number;
+  limpios: number;
+  con_errores: number;
+  tasa_error_pct: number;
+  tasa_critico_pct: number;
+  by_category: Record<string, number>;
+  cursos: string[];
+  asignaturas: string[];
+}
+
+export interface TeacherAuditDataset {
+  meta: {
+    generated_at: string;
+    errores_folder_id: string;
+    errores_folder_url: string;
+    total_unique_docs: number;
+    total_con_errores: number;
+    total_criticos: number;
+    total_moderados: number;
+    total_limpios: number;
+  };
+  teachers: TeacherAuditSummary[];
+  items: TeacherAuditDoc[];
+}
+
+export const AUDIT_CATEGORY_META: Record<
+  AuditErrorCategory,
+  { label: string; shortLabel: string; tone: "danger" | "warn" }
+> = {
+  oa_incoherente: { label: "Incoherencia OA ↔ Contenido", shortLabel: "OA incoherente", tone: "danger" },
+  oa_numero_erroneo: { label: "N° de OA erróneo (MINEDUC)", shortLabel: "N° OA erróneo", tone: "danger" },
+  oa_ausente: { label: "Sin OA / objetivo declarado", shortLabel: "Sin OA", tone: "warn" },
+  desfase_curso_asig: { label: "Desfase curso / asignatura", shortLabel: "Desfase curso/asig", tone: "danger" },
+  plantilla_copypaste: { label: "Plantilla mal copiada", shortLabel: "Copy-paste", tone: "warn" },
+  puntaje_inconsistente: { label: "Puntaje inconsistente", shortLabel: "Puntaje erróneo", tone: "danger" },
+  error_disciplinar: { label: "Error conceptual / disciplinar", shortLabel: "Error disciplinar", tone: "danger" },
+  estructura_rota: { label: "Ítems incompletos / duplicados", shortLabel: "Estructura rota", tone: "danger" },
+  ortografia_redaccion: { label: "Ortografía / redacción", shortLabel: "Ortografía", tone: "warn" },
+};
+
 export function buildStandardAnnualBlueprint(params: {
   curso: string;
   asignatura: string;

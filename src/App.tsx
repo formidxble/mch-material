@@ -7,6 +7,7 @@ import {
   ClipboardList,
   ExternalLink,
   Search,
+  ShieldAlert,
 } from "lucide-react";
 import {
   normText,
@@ -18,6 +19,7 @@ import {
   type MaterialItem,
   type RelocationRequest,
   type StandardsDataset,
+  type TeacherAuditDataset,
 } from "./types";
 import PlannerBoard from "./components/PlannerBoard";
 import VisualSearch from "./components/VisualSearch";
@@ -25,10 +27,11 @@ import LessonBasket from "./components/LessonBasket";
 import CoveragePrepView from "./components/CoveragePrepView";
 import RelocationsView from "./components/RelocationsView";
 import StandardsView from "./components/StandardsView";
+import TeacherAuditView from "./components/TeacherAuditView";
 import PreviewModal from "./components/PreviewModal";
 import RelocateModal from "./components/RelocateModal";
 
-type ActiveTab = "planner" | "standards" | "search" | "basket" | "relocations" | "coverage";
+type ActiveTab = "planner" | "standards" | "search" | "basket" | "relocations" | "coverage" | "audit";
 
 const PLAN_STORAGE_KEY = "cmc_banco_docente_plan_v1";
 const REL_STORAGE_KEY = "cmc_banco_docente_relocations_v1";
@@ -53,6 +56,7 @@ function inferDefaultMoment(tipo: string): LessonMoment {
 export default function App() {
   const [baseDataset, setBaseDataset] = useState<BancoDataset | null>(null);
   const [standards, setStandards] = useState<StandardsDataset | null>(null);
+  const [teacherAudit, setTeacherAudit] = useState<TeacherAuditDataset | null>(null);
   const [loadError, setLoadError] = useState("");
   const [tab, setTab] = useState<ActiveTab>("planner");
 
@@ -132,6 +136,15 @@ export default function App() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data: StandardsDataset | null) => {
         if (data) setStandards(data);
+      })
+      .catch(() => {
+        // optional enrichment
+      });
+
+    fetch("./data/auditoria-docentes.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: TeacherAuditDataset | null) => {
+        if (data) setTeacherAudit(data);
       })
       .catch(() => {
         // optional enrichment
@@ -409,6 +422,18 @@ export default function App() {
             >
               <BarChart3 size={15} /> Cobertura OA
             </button>
+            {teacherAudit && (
+              <button
+                type="button"
+                className={`nav-tab ${tab === "audit" ? "active" : ""}`}
+                onClick={() => setTab("audit")}
+              >
+                <ShieldAlert size={15} /> Revisión Docente
+                <span className="nav-pill-count tabular" style={{ background: "#dc2626" }}>
+                  {teacherAudit.meta.total_con_errores}
+                </span>
+              </button>
+            )}
           </nav>
 
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -521,6 +546,15 @@ export default function App() {
           <CoveragePrepView
             dataset={dataset}
             onOpenUnitInPlanner={handleOpenUnitInPlanner}
+            onCopyText={handleCopyText}
+          />
+        )}
+
+        {tab === "audit" && teacherAudit && (
+          <TeacherAuditView
+            audit={teacherAudit}
+            dataset={dataset}
+            onPreview={setPreviewMaterial}
             onCopyText={handleCopyText}
           />
         )}
