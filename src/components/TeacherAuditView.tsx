@@ -31,8 +31,15 @@ interface Props {
 
 type SeverityFilter = "errores" | "critico" | "moderado" | "limpio" | "todos";
 
+function cicloOfCurso(curso: string): "1° Ciclo" | "2° Ciclo" | "Otro" {
+  if (["Kínder", "1° Básico", "2° Básico", "3° Básico", "4° Básico"].includes(curso)) return "1° Ciclo";
+  if (["5° Básico", "6° Básico", "7° Básico", "8° Básico"].includes(curso)) return "2° Ciclo";
+  return "Otro";
+}
+
 export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText }: Props) {
   const [selectedTeacher, setSelectedTeacher] = useState<string>("ALL");
+  const [cicloFilter, setCicloFilter] = useState<string>("");
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("errores");
   const [categoryFilter, setCategoryFilter] = useState<string>("");
   const [anioFilter, setAnioFilter] = useState<string>("");
@@ -56,9 +63,12 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
   );
 
   const teacherScopedItems = useMemo(() => {
-    if (selectedTeacher === "ALL") return audit.items;
-    return audit.items.filter((it) => it.teachers.includes(selectedTeacher));
-  }, [audit.items, selectedTeacher]);
+    return audit.items.filter((it) => {
+      if (selectedTeacher !== "ALL" && !it.teachers.includes(selectedTeacher)) return false;
+      if (cicloFilter && cicloOfCurso(it.curso) !== cicloFilter) return false;
+      return true;
+    });
+  }, [audit.items, selectedTeacher, cicloFilter]);
 
   const availableCursos = useMemo(() => {
     return Array.from(new Set(teacherScopedItems.map((x) => x.curso))).sort((a, b) =>
@@ -291,13 +301,23 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
 
           <div className="no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <a
-              href={activeSummary ? activeSummary.folder_url : audit.meta.errores_folder_url}
+              href={
+                activeSummary && cicloFilter === "2° Ciclo" && activeSummary.folder_2c_url
+                  ? activeSummary.folder_2c_url
+                  : activeSummary
+                    ? activeSummary.folder_url
+                    : audit.meta.errores_folder_url
+              }
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
             >
               <FolderOpen size={14} />{" "}
-              {activeSummary ? `Carpeta errores/${activeSummary.teacher}` : "Abrir carpeta errores/"}
+              {activeSummary && cicloFilter === "2° Ciclo" && activeSummary.folder_2c_url
+                ? `Carpeta errores/${activeSummary.teacher} — 2° Ciclo`
+                : activeSummary
+                  ? `Carpeta errores/${activeSummary.teacher}`
+                  : "Abrir carpeta errores/"}
               <ExternalLink size={12} />
             </a>
             <button type="button" className="btn" onClick={handleCopyFeedbackBrief}>
@@ -319,6 +339,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
             className={`audit-teacher-card ${selectedTeacher === "ALL" ? "active" : ""}`}
             onClick={() => {
               setSelectedTeacher("ALL");
+              setCicloFilter("");
               setCursoFilter("");
               setAsigFilter("");
               setShowLimit(60);
@@ -345,6 +366,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
             const topCatEntries = Object.entries(t.by_category)
               .sort((a, b) => b[1] - a[1])
               .slice(0, 3);
+            const has2c = t.cursos.some((c) => cicloOfCurso(c) === "2° Ciclo");
             return (
               <div
                 key={t.teacher}
@@ -353,6 +375,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 tabIndex={0}
                 onClick={() => {
                   setSelectedTeacher(t.teacher);
+                  setCicloFilter("");
                   setCursoFilter("");
                   setAsigFilter("");
                   setShowLimit(60);
@@ -361,6 +384,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setSelectedTeacher(t.teacher);
+                    setCicloFilter("");
                     setCursoFilter("");
                     setAsigFilter("");
                     setShowLimit(60);
@@ -405,15 +429,34 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                   </div>
                 )}
 
-                <div style={{ marginTop: 8, display: "flex", justifyContent: "flex-end" }}>
+                <div style={{ marginTop: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                  {has2c ? (
+                    <button
+                      type="button"
+                      className={`version-pill ${selectedTeacher === t.teacher && cicloFilter === "2° Ciclo" ? "active" : ""}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedTeacher(t.teacher);
+                        setCicloFilter("2° Ciclo");
+                        setCursoFilter("");
+                        setAsigFilter("");
+                        setShowLimit(60);
+                      }}
+                      title={`Ver solo material de 2° Ciclo (5° a 8° Básico) de ${t.teacher}`}
+                    >
+                      Solo 2° Ciclo
+                    </button>
+                  ) : (
+                    <span />
+                  )}
                   <a
-                    href={t.folder_url}
+                    href={t.folder_2c_url && selectedTeacher === t.teacher && cicloFilter === "2° Ciclo" ? t.folder_2c_url : t.folder_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="audit-folder-link"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <FolderOpen size={12} /> Drive errores/{t.teacher} <ExternalLink size={11} />
+                    <FolderOpen size={12} /> Drive errores <ExternalLink size={11} />
                   </a>
                 </div>
               </div>
@@ -526,6 +569,21 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
 
           <select
             className="select"
+            value={cicloFilter}
+            onChange={(e) => {
+              setCicloFilter(e.target.value);
+              setCursoFilter("");
+              setShowLimit(60);
+            }}
+            aria-label="Filtrar por ciclo"
+          >
+            <option value="">Todos los ciclos</option>
+            <option value="1° Ciclo">1° Ciclo (1°–4° Básico)</option>
+            <option value="2° Ciclo">2° Ciclo (5°–8° Básico)</option>
+          </select>
+
+          <select
+            className="select"
             value={anioFilter}
             onChange={(e) => setAnioFilter(e.target.value)}
             aria-label="Filtrar por año"
@@ -563,12 +621,13 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
             ))}
           </select>
 
-          {(query || categoryFilter || anioFilter || cursoFilter || asigFilter || severityFilter !== "errores") && (
+          {(query || cicloFilter || categoryFilter || anioFilter || cursoFilter || asigFilter || severityFilter !== "errores") && (
             <button
               type="button"
               className="btn"
               onClick={() => {
                 setQuery("");
+                setCicloFilter("");
                 setCategoryFilter("");
                 setAnioFilter("");
                 setCursoFilter("");

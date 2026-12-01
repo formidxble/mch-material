@@ -202,6 +202,8 @@ export interface TeacherAuditSummary {
   teacher: string;
   folder_id: string;
   folder_url: string;
+  folder_2c_id?: string;
+  folder_2c_url?: string;
   total_docs: number;
   docs_2025: number;
   docs_2026: number;
