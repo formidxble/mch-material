@@ -30,16 +30,24 @@ interface Props {
 }
 
 type SeverityFilter = "errores" | "critico" | "moderado" | "limpio" | "todos";
+type TeacherSort = "criticos" | "tasa" | "docs" | "nombre";
 
-function cicloOfCurso(curso: string): "1° Ciclo" | "2° Ciclo" | "Otro" {
-  if (["Kínder", "1° Básico", "2° Básico", "3° Básico", "4° Básico"].includes(curso)) return "1° Ciclo";
-  if (["5° Básico", "6° Básico", "7° Básico", "8° Básico"].includes(curso)) return "2° Ciclo";
-  return "Otro";
+const CYCLES = ["1° Ciclo", "2° Ciclo", "Enseñanza Media"] as const;
+
+function cicloOfDoc(it: { ciclo?: string; curso: string }): string {
+  if (it.ciclo && (CYCLES as readonly string[]).includes(it.ciclo)) return it.ciclo;
+  if (["Kínder", "1° Básico", "2° Básico", "3° Básico", "4° Básico"].includes(it.curso)) return "1° Ciclo";
+  if (["5° Básico", "6° Básico", "7° Básico", "8° Básico"].includes(it.curso)) return "2° Ciclo";
+  if (["1° Medio", "2° Medio", "3° Medio", "4° Medio", "Electivos"].includes(it.curso)) return "Enseñanza Media";
+  return "1° Ciclo";
 }
 
 export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText }: Props) {
   const [selectedTeacher, setSelectedTeacher] = useState<string>("ALL");
   const [cicloFilter, setCicloFilter] = useState<string>("");
+  const [teacherSearch, setTeacherSearch] = useState<string>("");
+  const [teacherSort, setTeacherSort] = useState<TeacherSort>("criticos");
+  const [showAllTeachers, setShowAllTeachers] = useState<boolean>(false);
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("errores");
   const [categoryFilter, setCategoryFilter] = useState<string>("");
   const [anioFilter, setAnioFilter] = useState<string>("");
@@ -57,6 +65,114 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
     return map;
   }, [dataset.materials]);
 
+  // Per-cycle global stats for the cycle tabs
+  const cycleStats = useMemo(() => {
+    const stats: Record<string, { docs: number; crit: number; mod: number; teachers: Set<string> }> = {};
+    for (const c of CYCLES) {
+      stats[c] = { docs: 0, crit: 0, mod: 0, teachers: new Set() };
+    }
+    for (const it of audit.items) {
+      const c = cicloOfDoc(it);
+      if (!stats[c]) stats[c] = { docs: 0, crit: 0, mod: 0, teachers: new Set() };
+      stats[c].docs += 1;
+      if (it.severity === "critico") stats[c].crit += 1;
+      else if (it.severity === "moderado") stats[c].mod += 1;
+      for (const t of it.teachers) stats[c].teachers.add(t);
+    }
+    return stats;
+  }, [audit.items]);
+
+  // Recompute teacher cards scoped to the active cicloFilter
+  const scopedTeachers = useMemo(() => {
+    const summaryByName = new Map(audit.teachers.map((t) => [t.teacher, t]));
+    const map = new Map<
+      string,
+      {
+        teacher: string;
+        total_docs: number;
+        docs_2025: number;
+        docs_2026: number;
+        criticos: number;
+        moderados: number;
+        limpios: number;
+        con_errores: number;
+        tasa_error_pct: number;
+        by_category: Record<string, number>;
+        ciclos: Set<string>;
+        folder_url: string;
+        cycle_folders: Record<string, string>;
+      }
+    >();
+
+    for (const it of audit.items) {
+      const c = cicloOfDoc(it);
+      if (cicloFilter && c !== cicloFilter) continue;
+      for (const t of it.teachers) {
+        let rec = map.get(t);
+        if (!rec) {
+          const base = summaryByName.get(t);
+          const cf = { ...(base?.cycle_folders || {}) };
+          if (base?.folder_2c_url && !cf["2° Ciclo"]) cf["2° Ciclo"] = base.folder_2c_url;
+          rec = {
+            teacher: t,
+            total_docs: 0,
+            docs_2025: 0,
+            docs_2026: 0,
+            criticos: 0,
+            moderados: 0,
+            limpios: 0,
+            con_errores: 0,
+            tasa_error_pct: 0,
+            by_category: {},
+            ciclos: new Set(base?.ciclos || []),
+            folder_url: base?.folder_url || audit.meta.errores_folder_url,
+            cycle_folders: cf,
+          };
+          map.set(t, rec);
+        }
+        rec.total_docs += 1;
+        if (it.anio === 2025) rec.docs_2025 += 1;
+        else rec.docs_2026 += 1;
+        if (it.severity === "critico") {
+          rec.criticos += 1;
+          rec.con_errores += 1;
+        } else if (it.severity === "moderado") {
+          rec.moderados += 1;
+          rec.con_errores += 1;
+        } else {
+          rec.limpios += 1;
+        }
+        rec.ciclos.add(c);
+        for (const cat of it.error_categories) {
+          rec.by_category[cat] = (rec.by_category[cat] || 0) + 1;
+        }
+      }
+    }
+
+    const nq = normText(teacherSearch.trim());
+    const arr = Array.from(map.values())
+      .map((r) => ({
+        ...r,
+        tasa_error_pct: Math.round((1000 * r.con_errores) / Math.max(1, r.total_docs)) / 10,
+      }))
+      .filter((r) => !nq || normText(r.teacher).includes(nq));
+
+    arr.sort((a, b) => {
+      if (teacherSort === "nombre") return a.teacher.localeCompare(b.teacher, "es");
+      if (teacherSort === "docs") return b.total_docs - a.total_docs || b.criticos - a.criticos;
+      if (teacherSort === "tasa") {
+        // Put teachers with >=3 docs ahead when sorting by rate
+        const aSig = a.total_docs >= 3 ? 1 : 0;
+        const bSig = b.total_docs >= 3 ? 1 : 0;
+        if (bSig !== aSig) return bSig - aSig;
+        return b.tasa_error_pct - a.tasa_error_pct || b.criticos - a.criticos;
+      }
+      return b.criticos - a.criticos || b.con_errores - a.con_errores || b.total_docs - a.total_docs || a.teacher.localeCompare(b.teacher, "es");
+    });
+
+    return arr;
+  }, [audit.items, audit.teachers, audit.meta.errores_folder_url, cicloFilter, teacherSearch, teacherSort]);
+
   const activeSummary = useMemo(
     () => audit.teachers.find((t) => t.teacher === selectedTeacher) || null,
     [audit.teachers, selectedTeacher],
@@ -65,7 +181,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
   const teacherScopedItems = useMemo(() => {
     return audit.items.filter((it) => {
       if (selectedTeacher !== "ALL" && !it.teachers.includes(selectedTeacher)) return false;
-      if (cicloFilter && cicloOfCurso(it.curso) !== cicloFilter) return false;
+      if (cicloFilter && cicloOfDoc(it) !== cicloFilter) return false;
       return true;
     });
   }, [audit.items, selectedTeacher, cicloFilter]);
@@ -139,6 +255,36 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
 
   const visibleItems = filteredItems.slice(0, showLimit);
 
+  const resolveActiveFolder = (): { url: string; label: string } => {
+    if (activeSummary) {
+      if (cicloFilter && activeSummary.cycle_folders?.[cicloFilter]) {
+        return {
+          url: activeSummary.cycle_folders[cicloFilter],
+          label: `Carpeta errores/${cicloFilter}/${activeSummary.teacher}`,
+        };
+      }
+      if (cicloFilter === "2° Ciclo" && activeSummary.folder_2c_url) {
+        return {
+          url: activeSummary.folder_2c_url,
+          label: `Carpeta errores/2° Ciclo/${activeSummary.teacher}`,
+        };
+      }
+      return {
+        url: activeSummary.folder_url,
+        label: `Carpeta errores/${activeSummary.teacher}`,
+      };
+    }
+    if (cicloFilter && audit.meta.cycle_folder_urls?.[cicloFilter]) {
+      return {
+        url: audit.meta.cycle_folder_urls[cicloFilter],
+        label: `Carpeta errores/${cicloFilter}`,
+      };
+    }
+    return { url: audit.meta.errores_folder_url, label: "Abrir carpeta errores/" };
+  };
+
+  const activeFolder = resolveActiveFolder();
+
   const handleOpenPreview = (it: TeacherAuditDoc, preferHighlighted = true) => {
     const mat = materialById.get(it.mat_id) || materialById.get(it.drive_id);
     const copyId = copyIdForItem(it);
@@ -167,7 +313,11 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
   };
 
   const handleCopyFeedbackBrief = () => {
-    const label = activeSummary ? activeSummary.teacher : "Las 4 docentes auditadas (2025–2026)";
+    const scopeLabel = activeSummary
+      ? `${activeSummary.teacher}${cicloFilter ? ` (${cicloFilter})` : ""}`
+      : cicloFilter
+        ? `Consolidado ${cicloFilter} (${scopedTeachers.length} docentes)`
+        : `Consolidado institucional (${audit.teachers.length} docentes)`;
     const errs = teacherScopedItems.filter((x) => x.severity !== "limpio");
     const crits = errs.filter((x) => x.severity === "critico");
     const mods = errs.filter((x) => x.severity === "moderado");
@@ -185,11 +335,10 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
       })
       .join("\n");
 
-    const folderUrl = activeSummary ? activeSummary.folder_url : audit.meta.errores_folder_url;
     const brief = [
-      `PAUTA DE RETROALIMENTACIÓN UTP (2025–2026) — ${label}`,
+      `PAUTA DE RETROALIMENTACIÓN UTP (2025–2026) — ${scopeLabel}`,
       `Documentos revisados: ${teacherScopedItems.length} | Críticos: ${crits.length} | Moderados: ${mods.length} | Sin errores: ${teacherScopedItems.length - errs.length}`,
-      `Carpeta Drive con copias de respaldo (errores/): ${folderUrl}`,
+      `Carpeta Drive con copias destacadas (errores/): ${activeFolder.url}`,
       "",
       "PATRONES RECURRENTES DETECTADOS:",
       topCats || "- Sin patrones de error.",
@@ -198,11 +347,12 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
       sampleCrits || "- Sin hallazgos críticos.",
     ].join("\n");
 
-    onCopyText(brief, `Pauta de retroalimentación copiada (${label})`);
+    onCopyText(brief, `Pauta de retroalimentación copiada (${scopeLabel})`);
   };
 
   const handleExportCsv = () => {
     const header = [
+      "Ciclo",
       "Docentes",
       "ID",
       "Año",
@@ -221,6 +371,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
     const esc = (v: string | number) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const rows = filteredItems.map((it) =>
       [
+        cicloOfDoc(it),
         it.teachers.join(" / "),
         it.mat_id,
         it.anio,
@@ -246,7 +397,10 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    const slug = selectedTeacher === "ALL" ? "4_docentes" : selectedTeacher.toLowerCase().replace(/\s+/g, "_");
+    const slug =
+      selectedTeacher === "ALL"
+        ? (cicloFilter || "todos_docentes").toLowerCase().replace(/\s+/g, "_")
+        : selectedTeacher.toLowerCase().replace(/\s+/g, "_");
     a.download = `auditoria_material_${slug}_2025_2026.csv`;
     a.click();
     URL.revokeObjectURL(url);
@@ -260,6 +414,27 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
     const vals = Object.values(it.error_copy_ids);
     return vals[0] || null;
   };
+
+  const TEACHER_GRID_CAP = 11;
+  const visibleTeachers =
+    showAllTeachers || teacherSearch.trim() !== ""
+      ? scopedTeachers
+      : scopedTeachers.slice(0, TEACHER_GRID_CAP);
+
+  const cycleScopedTotal = useMemo(() => {
+    let total = 0;
+    let crit = 0;
+    let mod = 0;
+    let clean = 0;
+    for (const it of audit.items) {
+      if (cicloFilter && cicloOfDoc(it) !== cicloFilter) continue;
+      total += 1;
+      if (it.severity === "critico") crit += 1;
+      else if (it.severity === "moderado") mod += 1;
+      else clean += 1;
+    }
+    return { total, crit, mod, clean, err: crit + mod };
+  }, [audit.items, cicloFilter]);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -280,7 +455,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 <AlertOctagon size={12} /> Auditoría Curricular UTP · 2025–2026
               </span>
               <span className="badge badge-navy tabular">
-                {audit.meta.total_unique_docs} documentos únicos auditados
+                {audit.teachers.length} docentes · {audit.meta.total_unique_docs} documentos únicos auditados
               </span>
               <span className="badge badge-warn tabular">
                 {audit.meta.total_con_errores} con hallazgos ({audit.meta.total_criticos} críticos ·{" "}
@@ -290,35 +465,22 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
             <h2 style={{ margin: "8px 0 4px", fontSize: 19, color: "var(--navy-950)" }}>
               Revisión Exhaustiva de Material Docente — Coherencia OA y Calidad Técnica
             </h2>
-            <p style={{ margin: 0, fontSize: 13, color: "var(--ink-600)", maxWidth: 860 }}>
-              Evaluación documento por documento del material pedagógico (2025–2026) elaborado por{" "}
-              <strong>Docente</strong>, <strong>Docente</strong>, <strong>Docente</strong> y{" "}
-              <strong>Docente</strong>, contrastado contra el catálogo oficial de OA MINEDUC. Todos los
-              documentos con hallazgos fueron <strong>copiados</strong> (sin mover los originales) a la carpeta{" "}
-              <code>errores/</code> en Google Drive.
+            <p style={{ margin: 0, fontSize: 13, color: "var(--ink-600)", maxWidth: 880 }}>
+              Evaluación documento por documento del material pedagógico (2025–2026) por ciclo y docente,
+              contrastado contra el catálogo oficial de OA MINEDUC. Todos los documentos con hallazgos cuentan
+              con <strong>copia destacada en amarillo y portada UTP</strong> (sin mover los originales) en{" "}
+              <code>errores/</code> de Google Drive.
             </p>
           </div>
 
           <div className="no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <a
-              href={
-                activeSummary && cicloFilter === "2° Ciclo" && activeSummary.folder_2c_url
-                  ? activeSummary.folder_2c_url
-                  : activeSummary
-                    ? activeSummary.folder_url
-                    : audit.meta.errores_folder_url
-              }
+              href={activeFolder.url}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
             >
-              <FolderOpen size={14} />{" "}
-              {activeSummary && cicloFilter === "2° Ciclo" && activeSummary.folder_2c_url
-                ? `Carpeta errores/${activeSummary.teacher} — 2° Ciclo`
-                : activeSummary
-                  ? `Carpeta errores/${activeSummary.teacher}`
-                  : "Abrir carpeta errores/"}
-              <ExternalLink size={12} />
+              <FolderOpen size={14} /> {activeFolder.label} <ExternalLink size={12} />
             </a>
             <button type="button" className="btn" onClick={handleCopyFeedbackBrief}>
               <ClipboardCopy size={14} /> Copiar pauta reunión
@@ -332,14 +494,102 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
           </div>
         </div>
 
-        {/* Selector de las 4 docentes */}
-        <div className="audit-teacher-grid" style={{ marginTop: 14 }}>
+        {/* Selector de Ciclo + Buscador y Orden de Docentes */}
+        <div
+          className="no-print"
+          style={{
+            marginTop: 14,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 10,
+            flexWrap: "wrap",
+            paddingTop: 12,
+            borderTop: "1px solid var(--border-200)",
+          }}
+        >
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+            <button
+              type="button"
+              className={`audit-cat-chip ${cicloFilter === "" ? "active" : ""}`}
+              onClick={() => {
+                setCicloFilter("");
+                setSelectedTeacher("ALL");
+                setCursoFilter("");
+                setAsigFilter("");
+                setShowLimit(60);
+              }}
+            >
+              Todos los ciclos <strong className="tabular">({audit.meta.total_unique_docs})</strong>
+            </button>
+            {CYCLES.map((c) => {
+              const st = cycleStats[c];
+              if (!st || st.docs === 0) return null;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  className={`audit-cat-chip ${cicloFilter === c ? "active" : ""}`}
+                  onClick={() => {
+                    setCicloFilter(c);
+                    setSelectedTeacher("ALL");
+                    setCursoFilter("");
+                    setAsigFilter("");
+                    setShowLimit(60);
+                  }}
+                >
+                  {c}{" "}
+                  <strong className="tabular">
+                    ({st.teachers.size} prof. · {st.docs} docs)
+                  </strong>
+                </button>
+              );
+            })}
+          </div>
+
+          <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+            <div style={{ position: "relative" }}>
+              <Search
+                size={13}
+                style={{
+                  position: "absolute",
+                  left: 9,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  color: "var(--ink-400)",
+                }}
+              />
+              <input
+                type="text"
+                className="input"
+                style={{ paddingLeft: 28, width: 210, fontSize: 12.5 }}
+                placeholder="Filtrar docente..."
+                value={teacherSearch}
+                onChange={(e) => setTeacherSearch(e.target.value)}
+              />
+            </div>
+            <select
+              className="select"
+              style={{ fontSize: 12.5 }}
+              value={teacherSort}
+              onChange={(e) => setTeacherSort(e.target.value as TeacherSort)}
+              aria-label="Ordenar docentes"
+            >
+              <option value="criticos">Ordenar: Más críticos</option>
+              <option value="tasa">Ordenar: Mayor % con errores</option>
+              <option value="docs">Ordenar: Más documentos</option>
+              <option value="nombre">Ordenar: Alfabético (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Selector de docentes */}
+        <div className="audit-teacher-grid" style={{ marginTop: 12 }}>
           <button
             type="button"
             className={`audit-teacher-card ${selectedTeacher === "ALL" ? "active" : ""}`}
             onClick={() => {
               setSelectedTeacher("ALL");
-              setCicloFilter("");
               setCursoFilter("");
               setAsigFilter("");
               setShowLimit(60);
@@ -347,26 +597,30 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
           >
             <div className="audit-teacher-top">
               <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 700 }}>
-                <Users size={15} /> Vista consolidada (4 docentes)
+                <Users size={15} /> {cicloFilter ? `Todos · ${cicloFilter}` : "Vista consolidada"} (
+                {scopedTeachers.length} doc.)
               </span>
-              <span className="badge badge-navy tabular">{audit.meta.total_unique_docs} docs</span>
+              <span className="badge badge-navy tabular">{cycleScopedTotal.total} docs</span>
             </div>
             <div className="audit-kpi-row tabular">
-              <span className="audit-pill crit">{audit.meta.total_criticos} críticos</span>
-              <span className="audit-pill mod">{audit.meta.total_moderados} moderados</span>
-              <span className="audit-pill clean">{audit.meta.total_limpios} limpios</span>
+              <span className="audit-pill crit">{cycleScopedTotal.crit} críticos</span>
+              <span className="audit-pill mod">{cycleScopedTotal.mod} moderados</span>
+              <span className="audit-pill clean">{cycleScopedTotal.clean} limpios</span>
             </div>
             <div style={{ fontSize: 11.5, color: "var(--ink-500)", marginTop: 6 }}>
-              {Math.round((100 * audit.meta.total_con_errores) / Math.max(1, audit.meta.total_unique_docs))}% con
+              {Math.round((100 * cycleScopedTotal.err) / Math.max(1, cycleScopedTotal.total))}% con
               observaciones (incluye trabajos en dupla)
             </div>
           </button>
 
-          {audit.teachers.map((t) => {
+          {visibleTeachers.map((t) => {
             const topCatEntries = Object.entries(t.by_category)
               .sort((a, b) => b[1] - a[1])
               .slice(0, 3);
-            const has2c = t.cursos.some((c) => cicloOfCurso(c) === "2° Ciclo");
+            const tCiclos = Array.from(t.ciclos);
+            const cardFolderUrl =
+              (cicloFilter && t.cycle_folders[cicloFilter]) ||
+              t.folder_url;
             return (
               <div
                 key={t.teacher}
@@ -375,7 +629,6 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 tabIndex={0}
                 onClick={() => {
                   setSelectedTeacher(t.teacher);
-                  setCicloFilter("");
                   setCursoFilter("");
                   setAsigFilter("");
                   setShowLimit(60);
@@ -384,7 +637,6 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setSelectedTeacher(t.teacher);
-                    setCicloFilter("");
                     setCursoFilter("");
                     setAsigFilter("");
                     setShowLimit(60);
@@ -392,7 +644,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 }}
               >
                 <div className="audit-teacher-top">
-                  <span style={{ fontWeight: 700, fontSize: 14, color: "var(--navy-950)" }}>
+                  <span style={{ fontWeight: 700, fontSize: 13.5, color: "var(--navy-950)" }}>
                     {t.teacher}
                   </span>
                   <span className="badge badge-navy tabular">{t.total_docs} docs</span>
@@ -430,39 +682,61 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 )}
 
                 <div style={{ marginTop: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                  {has2c ? (
-                    <button
-                      type="button"
-                      className={`version-pill ${selectedTeacher === t.teacher && cicloFilter === "2° Ciclo" ? "active" : ""}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedTeacher(t.teacher);
-                        setCicloFilter("2° Ciclo");
-                        setCursoFilter("");
-                        setAsigFilter("");
-                        setShowLimit(60);
-                      }}
-                      title={`Ver solo material de 2° Ciclo (5° a 8° Básico) de ${t.teacher}`}
+                  <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+                    {!cicloFilter && tCiclos.length > 1 && tCiclos.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        className="version-pill"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedTeacher(t.teacher);
+                          setCicloFilter(c);
+                          setCursoFilter("");
+                          setAsigFilter("");
+                          setShowLimit(60);
+                        }}
+                        title={`Ver solo ${c} de ${t.teacher}`}
+                      >
+                        {c === "Enseñanza Media" ? "Media" : c}
+                      </button>
+                    ))}
+                    {!cicloFilter && tCiclos.length === 1 && (
+                      <span style={{ fontSize: 10.5, color: "var(--ink-500)", fontWeight: 600 }}>
+                        {tCiclos[0]}
+                      </span>
+                    )}
+                  </div>
+                  {t.con_errores > 0 && (
+                    <a
+                      href={cardFolderUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="audit-folder-link"
+                      onClick={(e) => e.stopPropagation()}
                     >
-                      Solo 2° Ciclo
-                    </button>
-                  ) : (
-                    <span />
+                      <FolderOpen size={12} /> Drive errores <ExternalLink size={11} />
+                    </a>
                   )}
-                  <a
-                    href={t.folder_2c_url && selectedTeacher === t.teacher && cicloFilter === "2° Ciclo" ? t.folder_2c_url : t.folder_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="audit-folder-link"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <FolderOpen size={12} /> Drive errores <ExternalLink size={11} />
-                  </a>
                 </div>
               </div>
             );
           })}
         </div>
+
+        {scopedTeachers.length > TEACHER_GRID_CAP && teacherSearch.trim() === "" && (
+          <div className="no-print" style={{ marginTop: 10, textAlign: "center" }}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setShowAllTeachers((v) => !v)}
+            >
+              {showAllTeachers
+                ? `Mostrar resumen (${TEACHER_GRID_CAP} principales)`
+                : `Ver todos los docentes (${scopedTeachers.length})`}
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Panel de patrones recurrentes y tendencia 2025 vs 2026 */}
@@ -479,7 +753,11 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
         >
           <h3 style={{ margin: 0, fontSize: 15, color: "var(--navy-900)" }}>
             Patrones de error detectados —{" "}
-            {selectedTeacher === "ALL" ? "Consolidado 4 docentes" : selectedTeacher}
+            {selectedTeacher === "ALL"
+              ? cicloFilter
+                ? `Consolidado ${cicloFilter}`
+                : `Consolidado (${audit.teachers.length} docentes)`
+              : `${selectedTeacher}${cicloFilter ? ` · ${cicloFilter}` : ""}`}
           </h3>
           <div style={{ display: "flex", gap: 10, fontSize: 12.5, color: "var(--ink-600)", flexWrap: "wrap" }}>
             <span className="tabular">
@@ -542,7 +820,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
               type="text"
               className="input"
               style={{ paddingLeft: 32, width: "100%" }}
-              placeholder="Buscar por archivo, OA, tema o palabra clave del error..."
+              placeholder="Buscar por archivo, docente, OA, tema o palabra clave del error..."
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -578,8 +856,9 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
             aria-label="Filtrar por ciclo"
           >
             <option value="">Todos los ciclos</option>
-            <option value="1° Ciclo">1° Ciclo (1°–4° Básico)</option>
+            <option value="1° Ciclo">1° Ciclo (Kínder–4° Básico)</option>
             <option value="2° Ciclo">2° Ciclo (5°–8° Básico)</option>
+            <option value="Enseñanza Media">Enseñanza Media (1°–4° Medio)</option>
           </select>
 
           <select

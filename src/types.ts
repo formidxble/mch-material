@@ -184,6 +184,7 @@ export interface TeacherAuditDoc {
   drive_id: string;
   name: string;
   anio: number;
+  ciclo?: string;
   curso: string;
   asignatura: string;
   unidad: string;
@@ -204,6 +205,8 @@ export interface TeacherAuditSummary {
   folder_url: string;
   folder_2c_id?: string;
   folder_2c_url?: string;
+  cycle_folders?: Record<string, string>;
+  ciclos?: string[];
   total_docs: number;
   docs_2025: number;
   docs_2026: number;
@@ -223,11 +226,13 @@ export interface TeacherAuditDataset {
     generated_at: string;
     errores_folder_id: string;
     errores_folder_url: string;
+    cycle_folder_urls?: Record<string, string>;
     total_unique_docs: number;
     total_con_errores: number;
     total_criticos: number;
     total_moderados: number;
     total_limpios: number;
+    total_teachers?: number;
   };
   teachers: TeacherAuditSummary[];
   items: TeacherAuditDoc[];
