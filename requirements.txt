@@ -1,0 +1,3 @@
+# Opcionales recomendados (sin ellos funciona igual para DOCX/PPTX/XLSX/ODT/DOC en macOS)
+pypdf>=4.0
+pyspellchecker>=0.8
