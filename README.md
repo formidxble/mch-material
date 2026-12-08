@@ -36,7 +36,32 @@ Herramienta en Python para **macOS** (compatible también con Linux/Windows) que
 
 ---
 
-## Uso diario
+## Modo 1: App de escritorio para preparar descargas antes de subir a Drive (macOS)
+
+Ideal cuando descargas guías, pruebas o presentaciones de internet y quieres **revisarlas, limpiarles el nombre, detectar su curso/asignatura/unidad/OA y dejarlas listas para Drive + IA** sin gastar tokens en pre-procesamiento.
+
+### Cómo abrirla
+- **Doble clic** en **`Preparador Material.command`** desde Finder, o desde Terminal:
+  ```bash
+  python3 app.py
+  ```
+- **Opcional — instalar como app nativa en tu Mac / Dock**:
+  ```bash
+  ./instalar_app_macos.sh
+  ```
+  Crea `~/Applications/Preparador Material.app` (puedes arrastrarla al Dock y además **soltar archivos o carpetas directamente encima del ícono**).
+
+### Flujo en la app
+1. **Arrastra archivos o carpetas** descargadas de internet (o usa el botón **Elegir archivos / Elegir carpeta** de Finder).
+2. La app analiza todo localmente (0 tokens), sugiere **nombre limpio (`YYYY-MM-DD_Tema.ext`)** y **ruta exacta de Drive** (`Material/<Curso>/<Asignatura>/<Unidad>/` o `Material por ubicar/`), deduciendo incluso la **Unidad** a partir de los OA MINEDUC detectados, y alerta si hay **PII/RUT** o errores mecánicos.
+3. Ajusta lo que quieras en los desplegables y haz clic en:
+   - **📦 Preparar carpeta + Paquete IA**: crea una carpeta ya ordenada con copias limpias (sin tocar tus originales) + `para_ia.md` (fichas comprimidas y anonimizadas) + `manifiesto.json` + `resumen_preparacion.csv`.
+   - **☁️ Copiar directo a Google Drive**: si tienes Google Drive para escritorio, aparece automáticamente para copiarlos directo a `Banco Material/`.
+4. **Ordenar con IA en 1 clic**: copia `para_ia.md` con el botón de la app, pégalo en el chat de IA, y pega el `jsonl` que te devuelva en **"Aplicar respuesta de la IA"** — la app mueve y renombra automáticamente los archivos según las correcciones de la IA (y separa los descartados en `_descartados_por_IA/`).
+
+---
+
+## Modo 2: Revisar todo tu Google Drive completo (línea de comandos)
 
 ### 1. Catalogar, revisar localmente y generar lotes semánticos
 
