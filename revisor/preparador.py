@@ -104,8 +104,10 @@ def inferir_unidad_por_oa(curso: str, asignatura: str, oas: list[dict]) -> str:
     return cont.most_common(1)[0][0]
 
 
-def analizar_archivo(path: str, nombre_original: str | None = None, diccionario=None) -> dict:
-    """Analiza un archivo individual (descargado o local) sin usar IA."""
+def analizar_archivo(path: str, nombre_original: str | None = None, diccionario=None,
+                     drive_id: str = "", drive_parents: list[str] | None = None,
+                     google_nativo: bool = False) -> dict:
+    """Analiza un archivo individual (local o descargado desde Drive) sin usar IA."""
     nombre = nombre_original or os.path.basename(path)
     doc = extraer(path)
     meta = inferir(nombre, doc.texto)
@@ -118,9 +120,7 @@ def analizar_archivo(path: str, nombre_original: str | None = None, diccionario=
             meta["unidad"] = u_oa
 
     st = os.stat(path)
-    fecha_str = f"{meta['anio']}-01-01" if meta["anio"] and not re.match(r"^20\d{2}-\d{2}-\d{2}", nombre) else time.strftime("%Y-%m-%d")
-    if not re.match(r"^20\d{2}-\d{2}-\d{2}", nombre):
-        fecha_str = time.strftime("%Y-%m-%d")
+    fecha_str = time.strftime("%Y-%m-%d")
     nombre_limpio = limpiar_nombre(nombre, meta["tipo"], fecha_str)
     ruta_dest = ruta_drive_sugerida(meta["curso"], meta["asignatura"], meta["unidad"])
 
@@ -133,10 +133,14 @@ def analizar_archivo(path: str, nombre_original: str | None = None, diccionario=
     # Detectar si tiene PII crítico para alertar antes de subir a Drive
     tiene_pii = any(h["categoria"] == "pii_nee" and h["severidad"] == "critico" for h in res["hallazgos"])
 
-    uid = hashlib.sha1(f"{path}:{st.st_size}:{st.st_mtime}".encode()).hexdigest()[:8]
+    clave_id = f"drive:{drive_id}" if drive_id else f"{path}:{st.st_size}:{st.st_mtime}"
+    uid = hashlib.sha1(clave_id.encode()).hexdigest()[:8]
     return {
         "id": f"PREP-{uid}",
         "origen": os.path.abspath(path),
+        "drive_id": drive_id,
+        "drive_parents": list(drive_parents or []),
+        "google_nativo": google_nativo,
         "nombre_original": nombre,
         "nombre_limpio": nombre_limpio,
         "ext": os.path.splitext(nombre)[1].lower(),
@@ -351,3 +355,58 @@ def aplicar_decision_ia(carpeta_preparada: str, texto_jsonl: str) -> dict:
     with open(man_path, "w", encoding="utf-8") as f:
         json.dump(man, f, ensure_ascii=False, indent=2)
     return {"actualizados": actualizados, "movidos": movidos, "descartados": descartados, "errores": errores}
+
+
+def generar_prompt_ia(items: list[dict], max_chars: int = 5000) -> str:
+    """Genera el texto compacto `para_ia.md` directo desde la bandeja en memoria."""
+    elegidos = [it for it in items if it.get("incluir", True) and it.get("_texto")]
+    plantilla = lineas_plantilla(elegidos) if len(elegidos) >= 4 else set()
+    return PROMPT_ORDENAR_IA + "\n".join(_ficha_preparacion(it, plantilla, max_chars) for it in elegidos)
+
+
+def aplicar_decision_ia_en_bandeja(items_por_id: dict[str, dict], texto_jsonl: str) -> dict:
+    """Aplica las correcciones JSONL de la IA directamente sobre los items de la bandeja."""
+    actualizados, descartados, errores = 0, 0, []
+    for linea in texto_jsonl.splitlines():
+        linea = linea.strip().rstrip(",")
+        if not (linea.startswith("{") and '"id"' in linea):
+            continue
+        try:
+            r = json.loads(linea)
+        except json.JSONDecodeError:
+            errores.append(f"Línea JSON inválida: {linea[:60]}…")
+            continue
+        it = items_por_id.get(r.get("id"))
+        if not it:
+            continue
+        actualizados += 1
+        if r.get("curso"):
+            it["curso"] = r["curso"]
+        if r.get("asignatura"):
+            it["asignatura"] = r["asignatura"]
+        if r.get("unidad"):
+            it["unidad"] = r["unidad"]
+        if r.get("tipo"):
+            it["tipo"] = r["tipo"]
+        if r.get("nombre_sugerido"):
+            nombre = re.sub(r"[/\\:*?\"<>|]", " ", r["nombre_sugerido"]).strip()
+            ext = os.path.splitext(it["nombre_limpio"])[1]
+            if ext and not nombre.lower().endswith(ext.lower()):
+                nombre += ext
+            it["nombre_limpio"] = nombre
+        if "apto_drive" in r and not r["apto_drive"]:
+            it["incluir"] = False
+            descartados += 1
+        it["ruta_drive"] = ruta_drive_sugerida(it["curso"], it["asignatura"], it["unidad"])
+        it["confianza"] = "alta" if (it["curso"] and it["asignatura"]) else "revisar"
+        it["contenido_real"] = r.get("contenido_real", "")
+        it["recomendacion"] = r.get("recomendacion", "")
+        if r.get("hallazgos"):
+            for h in r["hallazgos"]:
+                h.setdefault("severidad", "moderado")
+                h["regla"] = "semantica"
+                h["confianza"] = "ia"
+            it["hallazgos"] = [h for h in it["hallazgos"] if h.get("confianza") != "ia"] + r["hallazgos"]
+            it["severity"] = severidad_doc(it["hallazgos"])
+    return {"actualizados": actualizados, "descartados": descartados, "errores": errores}
+

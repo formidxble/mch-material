@@ -52,12 +52,23 @@ Ideal cuando descargas guías, pruebas o presentaciones de internet y quieres **
   Crea `~/Applications/Preparador Material.app` (puedes arrastrarla al Dock y además **soltar archivos o carpetas directamente encima del ícono**).
 
 ### Flujo en la app
-1. **Arrastra archivos o carpetas** descargadas de internet (o usa el botón **Elegir archivos / Elegir carpeta** de Finder).
+1. **Ingresa archivos** de cualquiera de estas formas:
+   - **☁️ Desde Google Drive (nube)**: haz clic en **Explorar Google Drive** para navegar tus carpetas (`Banco Material`, `Material por ubicar`, `Material`, o cualquier enlace de carpeta). Lee `.docx`, `.doc`, `.pdf`, `.pptx`, `.xlsx`, `.odt` **y también documentos nativos de Google (Docs, Sheets y Slides)**.
+   - **Arrastra archivos o carpetas locales** descargadas de internet (o usa los botones nativos de Finder).
 2. La app analiza todo localmente (0 tokens), sugiere **nombre limpio (`YYYY-MM-DD_Tema.ext`)** y **ruta exacta de Drive** (`Material/<Curso>/<Asignatura>/<Unidad>/` o `Material por ubicar/`), deduciendo incluso la **Unidad** a partir de los OA MINEDUC detectados, y alerta si hay **PII/RUT** o errores mecánicos.
-3. Ajusta lo que quieras en los desplegables y haz clic en:
-   - **📦 Preparar carpeta + Paquete IA**: crea una carpeta ya ordenada con copias limpias (sin tocar tus originales) + `para_ia.md` (fichas comprimidas y anonimizadas) + `manifiesto.json` + `resumen_preparacion.csv`.
-   - **☁️ Copiar directo a Google Drive**: si tienes Google Drive para escritorio, aparece automáticamente para copiarlos directo a `Banco Material/`.
-4. **Ordenar con IA en 1 clic**: copia `para_ia.md` con el botón de la app, pégalo en el chat de IA, y pega el `jsonl` que te devuelva en **"Aplicar respuesta de la IA"** — la app mueve y renombra automáticamente los archivos según las correcciones de la IA (y separa los descartados en `_descartados_por_IA/`).
+3. **(Opcional) Revisión semántica y clasificación asistida por IA**:
+   - Haz clic en **📋 Copiar paquete compacto para IA (`para_ia.md`)** y pégalo en el chat de IA.
+   - Pega el bloque `jsonl` que te devuelva en **✨ Pegar respuesta JSONL de la IA** → la app actualiza toda la bandeja automáticamente.
+4. **Guardar / Ordenar**:
+   - **☁️ Subir / Mover directo en Google Drive**: sube tus descargas locales a la carpeta exacta de `Banco Material/Material/...` y **mueve/renombra en el lugar** los archivos que ya estaban en Drive (por ejemplo, sacándolos de `Material por ubicar/` sin duplicarlos).
+   - **📦 Guardar carpeta local + `para_ia.md`**: crea una copia local ordenada si prefieres subirla manualmente.
+
+### Configuración única para conectar la API de Google Drive (2 minutos)
+1. Asegúrate de haber ejecutado `pip3 install -r requirements.txt`.
+2. Abre [Google Cloud Console → Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com), crea un proyecto (ej. `Preparador Material`) y haz clic en **Habilitar**.
+3. En **APIs y servicios → Pantalla de consentimiento OAuth** elige **Externo** y agrega tu correo en **Usuarios de prueba**.
+4. En **Credenciales → Crear credenciales → ID de cliente de OAuth** elige **Aplicación de escritorio** y descarga el archivo JSON.
+5. En la app, abre **☁️ Explorar Google Drive**, haz clic en **📄 Cargar `credentials.json`** y luego en **🔐 Conectar mi cuenta de Google Drive**. El token queda guardado localmente en `~/.revisor-material/token.json`.
 
 ---
 
