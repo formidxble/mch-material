@@ -23,7 +23,7 @@ interface RelocationsViewProps {
   onCopyText: (text: string, label: string) => void;
 }
 
-const GITHUB_REPO = "for-mi-da-ble/banco-material-docente";
+const GITHUB_REPO = "formidxble/mch-material";
 
 export default function RelocationsView({
   requests,

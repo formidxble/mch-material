@@ -14,8 +14,9 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-SRC_BANCO = Path("/home/antigravity/for-mi-da-ble/banco-material-docente/public/data/banco-docente.json")
-SRC_STD = Path("/home/antigravity/for-mi-da-ble/banco-material-docente/public/data/estandares-oa.json")
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+SRC_BANCO = REPO_ROOT / "public" / "data" / "banco-docente.json"
+SRC_STD = REPO_ROOT / "public" / "data" / "estandares-oa.json"
 OUT_JSON = Path(__file__).resolve().parent.parent / "public" / "data" / "trayectorias-simce.json"
 
 # Definición de los 10 hitos SIMCE con sus cursos de cobertura oficial y tramo inmediato
@@ -543,7 +544,7 @@ def main() -> None:
     payload = {
         "meta": {
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            "banco_app_url": "https://for-mi-da-ble.github.io/banco-material-docente/",
+            "banco_app_url": "../",
             "sheet_matrix_url": std["meta"]["sheet_matrix_url"],
             "source_folder_url": std["meta"]["source_folder_url"],
             "totals": {

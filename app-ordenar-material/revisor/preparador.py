@@ -76,14 +76,14 @@ def limpiar_nombre(nombre: str, tipo: str = "", fecha_str: str = "") -> str:
 
 
 def ruta_drive_sugerida(curso: str, asignatura: str, unidad: str) -> str:
-    """Devuelve la ruta relativa exacta dentro de `Banco Material/`."""
+    """Devuelve la ruta relativa exacta dentro de `mch-material/`."""
     if not curso or not asignatura:
-        return "Material por ubicar"
+        return "archivos x ubicar"
     if curso == "Transversal":
-        return os.path.join("Material", "Transversal", asignatura)
+        return os.path.join("archivos", "Transversal y Gestión", asignatura)
     if unidad and unidad != "Transversal":
-        return os.path.join("Material", curso, asignatura, unidad)
-    return os.path.join("Material", curso, asignatura)
+        return os.path.join("archivos", curso, asignatura, unidad)
+    return os.path.join("archivos", curso, asignatura)
 
 
 def inferir_unidad_por_oa(curso: str, asignatura: str, oas: list[dict]) -> str:

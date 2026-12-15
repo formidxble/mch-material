@@ -2,7 +2,7 @@
 
 Ejemplos:
   python3 revisar.py revisar                         # autodetecta Google Drive en macOS
-  python3 revisar.py revisar "/ruta/a/Banco Material/Material"
+  python3 revisar.py revisar "/ruta/a/mch-material/archivos"
   python3 revisar.py integrar ./salida_revisor/revision_semantica/respuestas
 """
 from __future__ import annotations
@@ -15,14 +15,22 @@ from . import paquete, principal
 
 
 def detectar_drive_macos() -> str | None:
-    """Busca la carpeta 'Banco Material/Material' en Google Drive para escritorio (macOS)."""
+    """Busca la carpeta 'mch-material/archivos' (o 'Banco Material/Material') en Google Drive para escritorio (macOS)."""
     patrones = [
+        "~/Library/CloudStorage/GoogleDrive-*/Mi unidad/mch-material/archivos",
+        "~/Library/CloudStorage/GoogleDrive-*/My Drive/mch-material/archivos",
+        "~/Library/CloudStorage/GoogleDrive-*/Mi unidad/mch-material",
+        "~/Library/CloudStorage/GoogleDrive-*/My Drive/mch-material",
         "~/Library/CloudStorage/GoogleDrive-*/Mi unidad/Banco Material/Material",
         "~/Library/CloudStorage/GoogleDrive-*/My Drive/Banco Material/Material",
+        "~/Library/CloudStorage/GoogleDrive-*/Unidades compartidas/*/archivos",
+        "~/Library/CloudStorage/GoogleDrive-*/Shared drives/*/archivos",
         "~/Library/CloudStorage/GoogleDrive-*/Unidades compartidas/*/Material",
         "~/Library/CloudStorage/GoogleDrive-*/Shared drives/*/Material",
         "~/Library/CloudStorage/GoogleDrive-*/Mi unidad/Banco Material",
         "~/Library/CloudStorage/GoogleDrive-*/My Drive/Banco Material",
+        "/Volumes/GoogleDrive/Mi unidad/mch-material/archivos",
+        "/Volumes/GoogleDrive/My Drive/mch-material/archivos",
         "/Volumes/GoogleDrive/Mi unidad/Banco Material/Material",
         "/Volumes/GoogleDrive/My Drive/Banco Material/Material",
     ]

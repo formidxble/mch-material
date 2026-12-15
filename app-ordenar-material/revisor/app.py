@@ -54,7 +54,7 @@ def _detectar_banco_drive() -> str | None:
     p = detectar_drive_macos()
     if not p:
         return None
-    if os.path.basename(p) == "Material":
+    if os.path.basename(p) in ("archivos", "Material"):
         return os.path.dirname(p)
     return p
 
@@ -515,9 +515,9 @@ async function cargarAccesosDrive(){
     `<button class="btn sm" onclick="abrirCarpetaDrive('${esc(s.id)}')">📁 ${esc(s.etiqueta)}</button>`
   ).join("");
   if(sc.length){
-    const banco = sc.find(x=>x.etiqueta==="Banco Material") || sc[0];
+    const banco = sc.find(x=>x.id==="1Glwq7I7BMc8FINIfLqglivgJFJgKlYLl" || x.etiqueta==="mch-material" || x.etiqueta==="Banco Material") || sc[0];
     if(banco && banco.id !== "root") document.getElementById("driveRaizId").value = banco.id;
-    const ini = sc.find(x=>x.etiqueta==="Material por ubicar") || sc[0];
+    const ini = sc.find(x=>x.id==="14nexQIhiE12lqVyi80LZAfl6CbHWxWCv" || x.etiqueta==="archivos x ubicar" || x.etiqueta==="Material por ubicar") || sc[0];
     await abrirCarpetaDrive(ini.id);
   }
 }
