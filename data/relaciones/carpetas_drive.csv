@@ -1,0 +1,763 @@
+folder_key,drive_folder_id,ciclo,curso,asignatura,es_electivo,unidad,ruta_completa,estado
+1° Ciclo|1° Básico||,10Amd1oXE4BLP2FwZCWrG1eWeO3uIUdpA,1° Ciclo,1° Básico,,NO,,Material/1° Básico,activa
+1° Ciclo|1° Básico|Artes Visuales|,1LP3x3C7-PY_4FOJsSW37wIRvyw4MrKoE,1° Ciclo,1° Básico,Artes Visuales,NO,,Material/1° Básico/Artes Visuales,activa
+1° Ciclo|1° Básico|Artes Visuales|Unidad 1,1okVAdH9gwZovPNYW6Z_vJzRF_Hg5Pd6S,1° Ciclo,1° Básico,Artes Visuales,NO,Unidad 1,Material/1° Básico/Artes Visuales/Unidad 1,activa
+1° Ciclo|1° Básico|Artes Visuales|Unidad 2,1SDINSUP0UgxYctDHoFZeaviic7cHwmnd,1° Ciclo,1° Básico,Artes Visuales,NO,Unidad 2,Material/1° Básico/Artes Visuales/Unidad 2,activa
+1° Ciclo|1° Básico|Artes Visuales|Unidad 3,1AQ_vN_iS_0PlXg7ZWz2SFgZSO0UP22dv,1° Ciclo,1° Básico,Artes Visuales,NO,Unidad 3,Material/1° Básico/Artes Visuales/Unidad 3,activa
+1° Ciclo|1° Básico|Artes Visuales|Unidad 4,1qff7VYJw1zlGs5utG2WydCdPravxRHua,1° Ciclo,1° Básico,Artes Visuales,NO,Unidad 4,Material/1° Básico/Artes Visuales/Unidad 4,activa
+1° Ciclo|1° Básico|Ciencias Naturales|,14FfGu9AOh_MKHVJCaXVNqG_S9X3bGKlA,1° Ciclo,1° Básico,Ciencias Naturales,NO,,Material/1° Básico/Ciencias Naturales,activa
+1° Ciclo|1° Básico|Ciencias Naturales|Unidad 1,1xqflDnPq05qTqp433_FvI-1ZXwbpmm-E,1° Ciclo,1° Básico,Ciencias Naturales,NO,Unidad 1,Material/1° Básico/Ciencias Naturales/Unidad 1,activa
+1° Ciclo|1° Básico|Ciencias Naturales|Unidad 2,1XicbgDztx-4kRHgo5zRMmeuDrizSmv-0,1° Ciclo,1° Básico,Ciencias Naturales,NO,Unidad 2,Material/1° Básico/Ciencias Naturales/Unidad 2,activa
+1° Ciclo|1° Básico|Ciencias Naturales|Unidad 3,1d1jGkUwKrDDCjNPWkPHv1flQ3_yov7uS,1° Ciclo,1° Básico,Ciencias Naturales,NO,Unidad 3,Material/1° Básico/Ciencias Naturales/Unidad 3,activa
+1° Ciclo|1° Básico|Ciencias Naturales|Unidad 4,1fWLwVDPHHWTsn3tojNL1kKj3w3pKZSf0,1° Ciclo,1° Básico,Ciencias Naturales,NO,Unidad 4,Material/1° Básico/Ciencias Naturales/Unidad 4,activa
+1° Ciclo|1° Básico|Educación Física y Salud|,1v8ht9GbNZxgjMfRH0HI3m59r1KQRnIYJ,1° Ciclo,1° Básico,Educación Física y Salud,NO,,Material/1° Básico/Educación Física y Salud,activa
+1° Ciclo|1° Básico|Educación Física y Salud|Unidad 1,1MTnkYV1QGhwD7mUXK4JfEFsdrb_qEnEm,1° Ciclo,1° Básico,Educación Física y Salud,NO,Unidad 1,Material/1° Básico/Educación Física y Salud/Unidad 1,activa
+1° Ciclo|1° Básico|Educación Física y Salud|Unidad 2,1jQhpSiDo9L4PB1CHELoqnYu4r0Br7nv2,1° Ciclo,1° Básico,Educación Física y Salud,NO,Unidad 2,Material/1° Básico/Educación Física y Salud/Unidad 2,activa
+1° Ciclo|1° Básico|Educación Física y Salud|Unidad 3,1jtMtNeeWOFLbJZr6dvf05nkqYHIg78mN,1° Ciclo,1° Básico,Educación Física y Salud,NO,Unidad 3,Material/1° Básico/Educación Física y Salud/Unidad 3,activa
+1° Ciclo|1° Básico|Educación Física y Salud|Unidad 4,16wk5lILYgEE1hw0RmU9HPjOXgBUeqlEO,1° Ciclo,1° Básico,Educación Física y Salud,NO,Unidad 4,Material/1° Básico/Educación Física y Salud/Unidad 4,activa
+"1° Ciclo|1° Básico|Historia, Geografía y Ciencias Sociales|",1rJaWbm3YO-CvqX2a8J8by67oGSPBOXBo,1° Ciclo,1° Básico,"Historia, Geografía y Ciencias Sociales",NO,,"Material/1° Básico/Historia, Geografía y Ciencias Sociales",activa
+"1° Ciclo|1° Básico|Historia, Geografía y Ciencias Sociales|Unidad 1",1DJj6jhoCiMJCaXTTc06OES9bOE5pxxDw,1° Ciclo,1° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/1° Básico/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"1° Ciclo|1° Básico|Historia, Geografía y Ciencias Sociales|Unidad 2",1jILJj025Tdl4GVy80ZJKYIT6ilBcO0iJ,1° Ciclo,1° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/1° Básico/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"1° Ciclo|1° Básico|Historia, Geografía y Ciencias Sociales|Unidad 3",1DEXDVyMg-qnimcyiYAbFHeQZyRr9chmO,1° Ciclo,1° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/1° Básico/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"1° Ciclo|1° Básico|Historia, Geografía y Ciencias Sociales|Unidad 4",13XeOg4D5BRh3cSMU7ampsSm8MJkUMyiJ,1° Ciclo,1° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/1° Básico/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+1° Ciclo|1° Básico|Inglés|,1tzkQL-mkWEp9AJe3x-zVYEikpnc5T6wu,1° Ciclo,1° Básico,Inglés,NO,,Material/1° Básico/Inglés,activa
+1° Ciclo|1° Básico|Inglés|Unidad 1,1Qo-2ghi-G173gYcdpojEGYUZePZVHVSH,1° Ciclo,1° Básico,Inglés,NO,Unidad 1,Material/1° Básico/Inglés/Unidad 1,activa
+1° Ciclo|1° Básico|Inglés|Unidad 2,1ZAVRIKrnkrD9R2t6Y9ZJjNVMC5hrEtwf,1° Ciclo,1° Básico,Inglés,NO,Unidad 2,Material/1° Básico/Inglés/Unidad 2,activa
+1° Ciclo|1° Básico|Inglés|Unidad 3,1ETG1BbJbpLbbaz5q_b_7fu6bT147CC3B,1° Ciclo,1° Básico,Inglés,NO,Unidad 3,Material/1° Básico/Inglés/Unidad 3,activa
+1° Ciclo|1° Básico|Inglés|Unidad 4,1jL9MVCqoL5fAh6HbXpn53p1ymt0shuzo,1° Ciclo,1° Básico,Inglés,NO,Unidad 4,Material/1° Básico/Inglés/Unidad 4,activa
+1° Ciclo|1° Básico|Lenguaje y Comunicación|,1DSfoI55QypLmc2s_WigLrMybdKqIBrlh,1° Ciclo,1° Básico,Lenguaje y Comunicación,NO,,Material/1° Básico/Lenguaje y Comunicación,activa
+1° Ciclo|1° Básico|Lenguaje y Comunicación|Unidad 1,1BSTWwYG2pB29LnUdMrONLUOteOenrkYw,1° Ciclo,1° Básico,Lenguaje y Comunicación,NO,Unidad 1,Material/1° Básico/Lenguaje y Comunicación/Unidad 1,activa
+1° Ciclo|1° Básico|Lenguaje y Comunicación|Unidad 2,1XYRQghlhkIBub1l-Y6aYIz82c9roqIXZ,1° Ciclo,1° Básico,Lenguaje y Comunicación,NO,Unidad 2,Material/1° Básico/Lenguaje y Comunicación/Unidad 2,activa
+1° Ciclo|1° Básico|Lenguaje y Comunicación|Unidad 3,1hc6Zz4RNcgVkNfQUXHhutVOOJF-fxld_,1° Ciclo,1° Básico,Lenguaje y Comunicación,NO,Unidad 3,Material/1° Básico/Lenguaje y Comunicación/Unidad 3,activa
+1° Ciclo|1° Básico|Lenguaje y Comunicación|Unidad 4,1DH4V-IKkWntZCkiJKmI1l1smyE2qNrCE,1° Ciclo,1° Básico,Lenguaje y Comunicación,NO,Unidad 4,Material/1° Básico/Lenguaje y Comunicación/Unidad 4,activa
+1° Ciclo|1° Básico|Matemática|,1iQz0HOAfrD3Gozz7vtMYn5295JIztSDu,1° Ciclo,1° Básico,Matemática,NO,,Material/1° Básico/Matemática,activa
+1° Ciclo|1° Básico|Matemática|Unidad 1,1YKQYnvCvN3QgRoPSjiwDYp0Kkncax7pd,1° Ciclo,1° Básico,Matemática,NO,Unidad 1,Material/1° Básico/Matemática/Unidad 1,activa
+1° Ciclo|1° Básico|Matemática|Unidad 2,1y0Q-Hwuo37C7ybvNT1VOca0jLumgCYBK,1° Ciclo,1° Básico,Matemática,NO,Unidad 2,Material/1° Básico/Matemática/Unidad 2,activa
+1° Ciclo|1° Básico|Matemática|Unidad 3,1Q_wZl8wyIX3__f38enG0MAMsZzRcoYtf,1° Ciclo,1° Básico,Matemática,NO,Unidad 3,Material/1° Básico/Matemática/Unidad 3,activa
+1° Ciclo|1° Básico|Matemática|Unidad 4,1esrpEypv2RO9aoOyEhsI2D64Sw7TLxWm,1° Ciclo,1° Básico,Matemática,NO,Unidad 4,Material/1° Básico/Matemática/Unidad 4,activa
+1° Ciclo|1° Básico|Música|,1Dmzs8IFiT0SC6arxO4jW8CJYI6jnkHY_,1° Ciclo,1° Básico,Música,NO,,Material/1° Básico/Música,activa
+1° Ciclo|1° Básico|Música|Unidad 1,1Lw_bEKfeBgGKOMi6e4_m58pdanWWrXXB,1° Ciclo,1° Básico,Música,NO,Unidad 1,Material/1° Básico/Música/Unidad 1,activa
+1° Ciclo|1° Básico|Música|Unidad 2,1eBxmiFRKlbkQbNgUEh1zxHy0EpycIcoV,1° Ciclo,1° Básico,Música,NO,Unidad 2,Material/1° Básico/Música/Unidad 2,activa
+1° Ciclo|1° Básico|Música|Unidad 3,1MXHv-o8uNSZxFVvvtxUgUFQkbv3tKjAU,1° Ciclo,1° Básico,Música,NO,Unidad 3,Material/1° Básico/Música/Unidad 3,activa
+1° Ciclo|1° Básico|Música|Unidad 4,1QwpDTEMtAOPN_GN8VlQWXfuIkD4l-hnN,1° Ciclo,1° Básico,Música,NO,Unidad 4,Material/1° Básico/Música/Unidad 4,activa
+1° Ciclo|1° Básico|Orientación|,1WrQSzxLMKuY2flYN95WnIOwRhGEOQepf,1° Ciclo,1° Básico,Orientación,NO,,Material/1° Básico/Orientación,activa
+1° Ciclo|1° Básico|Orientación|Unidad 1,1aC-7qD6u-94sCpOvpOiIK7qFRMB3cVKQ,1° Ciclo,1° Básico,Orientación,NO,Unidad 1,Material/1° Básico/Orientación/Unidad 1,activa
+1° Ciclo|1° Básico|Orientación|Unidad 2,1715Rv91kwonMpqZWaUIVR7pG3jKPVMik,1° Ciclo,1° Básico,Orientación,NO,Unidad 2,Material/1° Básico/Orientación/Unidad 2,activa
+1° Ciclo|1° Básico|Orientación|Unidad 3,1pbMNPlo-Sm3wvIAbfaYm3OYLnP9JY9BW,1° Ciclo,1° Básico,Orientación,NO,Unidad 3,Material/1° Básico/Orientación/Unidad 3,activa
+1° Ciclo|1° Básico|Orientación|Unidad 4,1kfXHT6FM2N3dzydBPP5nXd1tEUxTbfGs,1° Ciclo,1° Básico,Orientación,NO,Unidad 4,Material/1° Básico/Orientación/Unidad 4,activa
+1° Ciclo|1° Básico|Tecnología|,1NNuIFhFdIkLTHb6LF9Nea2BiklmZ6xoz,1° Ciclo,1° Básico,Tecnología,NO,,Material/1° Básico/Tecnología,activa
+1° Ciclo|1° Básico|Tecnología|Unidad 1,1EJV6tRLBLp2JtnFPoUiPGjYIs-hMRzm2,1° Ciclo,1° Básico,Tecnología,NO,Unidad 1,Material/1° Básico/Tecnología/Unidad 1,activa
+1° Ciclo|1° Básico|Tecnología|Unidad 2,1zn4UDibRaJ7p8UmQB12uEHDf76z8Fq6k,1° Ciclo,1° Básico,Tecnología,NO,Unidad 2,Material/1° Básico/Tecnología/Unidad 2,activa
+1° Ciclo|1° Básico|Tecnología|Unidad 3,1_C0z2IPAO_1mwa-OF1lXhpGnMlL3YfpC,1° Ciclo,1° Básico,Tecnología,NO,Unidad 3,Material/1° Básico/Tecnología/Unidad 3,activa
+1° Ciclo|1° Básico|Tecnología|Unidad 4,1rmSmG2JiBbgGTDH1Tu1AzAv6pyMzUshK,1° Ciclo,1° Básico,Tecnología,NO,Unidad 4,Material/1° Básico/Tecnología/Unidad 4,activa
+1° Ciclo|2° Básico||,1BybP1m2bg3veUsKBJQELxh4kjE5DeCtn,1° Ciclo,2° Básico,,NO,,Material/2° Básico,activa
+1° Ciclo|2° Básico|Artes Visuales|,1bdYIHYhjex0Ajmcp66YR_8lycBPt1wMY,1° Ciclo,2° Básico,Artes Visuales,NO,,Material/2° Básico/Artes Visuales,activa
+1° Ciclo|2° Básico|Artes Visuales|Unidad 1,1jcvCHMsIZiTbMgCfgJsW9cjrGBqcFvs1,1° Ciclo,2° Básico,Artes Visuales,NO,Unidad 1,Material/2° Básico/Artes Visuales/Unidad 1,activa
+1° Ciclo|2° Básico|Artes Visuales|Unidad 2,1ie48obkVXmfw85BNrb_s5U52WNjKWw78,1° Ciclo,2° Básico,Artes Visuales,NO,Unidad 2,Material/2° Básico/Artes Visuales/Unidad 2,activa
+1° Ciclo|2° Básico|Artes Visuales|Unidad 3,1MwWAsdveAYk-rp7pRP3lDPtKMQpzCGyu,1° Ciclo,2° Básico,Artes Visuales,NO,Unidad 3,Material/2° Básico/Artes Visuales/Unidad 3,activa
+1° Ciclo|2° Básico|Artes Visuales|Unidad 4,18hr1Kjx94EtvWvNm9P91_Zj-TgEfldm-,1° Ciclo,2° Básico,Artes Visuales,NO,Unidad 4,Material/2° Básico/Artes Visuales/Unidad 4,activa
+1° Ciclo|2° Básico|Ciencias Naturales|,1D-b0Cv6YG994-z12kesujXaFxhzmsuui,1° Ciclo,2° Básico,Ciencias Naturales,NO,,Material/2° Básico/Ciencias Naturales,activa
+1° Ciclo|2° Básico|Ciencias Naturales|Unidad 1,1_ld4Eo6laO8WwOkfLNgzXztDoqJHaO5Q,1° Ciclo,2° Básico,Ciencias Naturales,NO,Unidad 1,Material/2° Básico/Ciencias Naturales/Unidad 1,activa
+1° Ciclo|2° Básico|Ciencias Naturales|Unidad 2,1ZgdRHgeGkfSUqID_Kdhh3mlOleARQZs5,1° Ciclo,2° Básico,Ciencias Naturales,NO,Unidad 2,Material/2° Básico/Ciencias Naturales/Unidad 2,activa
+1° Ciclo|2° Básico|Ciencias Naturales|Unidad 3,1GVXZ05LarCMR2UHKXxJb-9xk_0rRRBb_,1° Ciclo,2° Básico,Ciencias Naturales,NO,Unidad 3,Material/2° Básico/Ciencias Naturales/Unidad 3,activa
+1° Ciclo|2° Básico|Ciencias Naturales|Unidad 4,1KhSsGh-_2doMsjBOkfvoLBLoiPHv7ISj,1° Ciclo,2° Básico,Ciencias Naturales,NO,Unidad 4,Material/2° Básico/Ciencias Naturales/Unidad 4,activa
+1° Ciclo|2° Básico|Educación Física y Salud|,1zgGk0dzTRy3q5Cu5ISjObrpoCnaBxG1j,1° Ciclo,2° Básico,Educación Física y Salud,NO,,Material/2° Básico/Educación Física y Salud,activa
+1° Ciclo|2° Básico|Educación Física y Salud|Unidad 1,1jaSVWWqgTEzRm-5L_RgIKsVAsqze4xP6,1° Ciclo,2° Básico,Educación Física y Salud,NO,Unidad 1,Material/2° Básico/Educación Física y Salud/Unidad 1,activa
+1° Ciclo|2° Básico|Educación Física y Salud|Unidad 2,1h3xewFw3jrjbTyBopY0W-xdXF_Vto2oT,1° Ciclo,2° Básico,Educación Física y Salud,NO,Unidad 2,Material/2° Básico/Educación Física y Salud/Unidad 2,activa
+1° Ciclo|2° Básico|Educación Física y Salud|Unidad 3,1Ahi76xPmF1s8mlFyhzevvR9kjk8SV7GJ,1° Ciclo,2° Básico,Educación Física y Salud,NO,Unidad 3,Material/2° Básico/Educación Física y Salud/Unidad 3,activa
+1° Ciclo|2° Básico|Educación Física y Salud|Unidad 4,1MbJApTPsYAlus5rBLcz0eKSreINuW0EK,1° Ciclo,2° Básico,Educación Física y Salud,NO,Unidad 4,Material/2° Básico/Educación Física y Salud/Unidad 4,activa
+"1° Ciclo|2° Básico|Historia, Geografía y Ciencias Sociales|",1lm-yvuoouWOplk7_7PUYLMsnNMWOmSZ3,1° Ciclo,2° Básico,"Historia, Geografía y Ciencias Sociales",NO,,"Material/2° Básico/Historia, Geografía y Ciencias Sociales",activa
+"1° Ciclo|2° Básico|Historia, Geografía y Ciencias Sociales|Unidad 1",1M1migQ2hNUnb6Zc60mk9qxaCHMYh20qI,1° Ciclo,2° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/2° Básico/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"1° Ciclo|2° Básico|Historia, Geografía y Ciencias Sociales|Unidad 2",1J-I11OIfrS8uDpccsXPUOvQFfwDlFXFl,1° Ciclo,2° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/2° Básico/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"1° Ciclo|2° Básico|Historia, Geografía y Ciencias Sociales|Unidad 3",1Sam7imVP4DlE2VAjNbvcwFfnK2VJTKBu,1° Ciclo,2° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/2° Básico/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"1° Ciclo|2° Básico|Historia, Geografía y Ciencias Sociales|Unidad 4",11zGE_uAOwKxreZh1k3LCQX-KlHY7UyP0,1° Ciclo,2° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/2° Básico/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+1° Ciclo|2° Básico|Inglés|,1I5Tc_7AWw6CHF5ejGpNNnp8ZmKQ7778V,1° Ciclo,2° Básico,Inglés,NO,,Material/2° Básico/Inglés,activa
+1° Ciclo|2° Básico|Inglés|Unidad 1,1a3tUait9HWyMRrEEtLzGx8UoRv7ZQ2TN,1° Ciclo,2° Básico,Inglés,NO,Unidad 1,Material/2° Básico/Inglés/Unidad 1,activa
+1° Ciclo|2° Básico|Inglés|Unidad 2,1V37brR1uEV9w5a_N2VC1QXf8C5qAcGE6,1° Ciclo,2° Básico,Inglés,NO,Unidad 2,Material/2° Básico/Inglés/Unidad 2,activa
+1° Ciclo|2° Básico|Inglés|Unidad 3,1qztBYxT--fsEuMQ5RxoJ3_BCiyrotoyX,1° Ciclo,2° Básico,Inglés,NO,Unidad 3,Material/2° Básico/Inglés/Unidad 3,activa
+1° Ciclo|2° Básico|Inglés|Unidad 4,1MSpUhmhXZwFyWvd06hR8fLu7XMls0kGq,1° Ciclo,2° Básico,Inglés,NO,Unidad 4,Material/2° Básico/Inglés/Unidad 4,activa
+1° Ciclo|2° Básico|Lenguaje y Comunicación|,1-7lBZHK6arHX7g0ZEJTL1dvDMQZs1zhp,1° Ciclo,2° Básico,Lenguaje y Comunicación,NO,,Material/2° Básico/Lenguaje y Comunicación,activa
+1° Ciclo|2° Básico|Lenguaje y Comunicación|Unidad 1,1C-1DDEjeLcC4XnW0r-D1eFUYpBE_pe26,1° Ciclo,2° Básico,Lenguaje y Comunicación,NO,Unidad 1,Material/2° Básico/Lenguaje y Comunicación/Unidad 1,activa
+1° Ciclo|2° Básico|Lenguaje y Comunicación|Unidad 2,1vz40Ii4q8plAp1HJcYPL1yZxzx7gjHOk,1° Ciclo,2° Básico,Lenguaje y Comunicación,NO,Unidad 2,Material/2° Básico/Lenguaje y Comunicación/Unidad 2,activa
+1° Ciclo|2° Básico|Lenguaje y Comunicación|Unidad 3,1J9MQeaqE6QhxEdaxfXE0lwHbdc3iSBay,1° Ciclo,2° Básico,Lenguaje y Comunicación,NO,Unidad 3,Material/2° Básico/Lenguaje y Comunicación/Unidad 3,activa
+1° Ciclo|2° Básico|Lenguaje y Comunicación|Unidad 4,1WVIr5X0uKOJfpHNMoUrKfM_Z5TFMhCaw,1° Ciclo,2° Básico,Lenguaje y Comunicación,NO,Unidad 4,Material/2° Básico/Lenguaje y Comunicación/Unidad 4,activa
+1° Ciclo|2° Básico|Matemática|,1tgXxg91eS6gdJFEM6jqiqph1z9tQMSN6,1° Ciclo,2° Básico,Matemática,NO,,Material/2° Básico/Matemática,activa
+1° Ciclo|2° Básico|Matemática|Unidad 1,1K2c1jkCKbB-tbMJ9trxturO6EEwsYMlW,1° Ciclo,2° Básico,Matemática,NO,Unidad 1,Material/2° Básico/Matemática/Unidad 1,activa
+1° Ciclo|2° Básico|Matemática|Unidad 2,1e5_K35ujYM0CT3lWpAVlpfm9X1MwYG-I,1° Ciclo,2° Básico,Matemática,NO,Unidad 2,Material/2° Básico/Matemática/Unidad 2,activa
+1° Ciclo|2° Básico|Matemática|Unidad 3,1VvQ-0x-bWLx1JxAuJF5wAPmDoBuyGpF9,1° Ciclo,2° Básico,Matemática,NO,Unidad 3,Material/2° Básico/Matemática/Unidad 3,activa
+1° Ciclo|2° Básico|Matemática|Unidad 4,1V3zb52Q-ZIPHlwxxdJ12h0g3CkMhWbzm,1° Ciclo,2° Básico,Matemática,NO,Unidad 4,Material/2° Básico/Matemática/Unidad 4,activa
+1° Ciclo|2° Básico|Música|,19TDTr7_rGyoKcfLxGokq-2HI_jgGXNmW,1° Ciclo,2° Básico,Música,NO,,Material/2° Básico/Música,activa
+1° Ciclo|2° Básico|Música|Unidad 1,1tavdL3CdmQwaIRWVyHe7grb6Bzp9oLSz,1° Ciclo,2° Básico,Música,NO,Unidad 1,Material/2° Básico/Música/Unidad 1,activa
+1° Ciclo|2° Básico|Música|Unidad 2,13aV5ehpHqHbdlQvwjYoJ1w5nZU8u-kxu,1° Ciclo,2° Básico,Música,NO,Unidad 2,Material/2° Básico/Música/Unidad 2,activa
+1° Ciclo|2° Básico|Música|Unidad 3,1ECkDDPABGByLjgCmf1uWSKdS0W-L581W,1° Ciclo,2° Básico,Música,NO,Unidad 3,Material/2° Básico/Música/Unidad 3,activa
+1° Ciclo|2° Básico|Música|Unidad 4,1OvhcFgtElMM0nXNfmNSPCUNdpJ0shJt2,1° Ciclo,2° Básico,Música,NO,Unidad 4,Material/2° Básico/Música/Unidad 4,activa
+1° Ciclo|2° Básico|Religión|,10AhtX3kB94RNYSGzc3miRZX47g0DFSpM,1° Ciclo,2° Básico,Religión,NO,,Material/2° Básico/Religión,activa
+1° Ciclo|2° Básico|Religión|Unidad 1,1OxGshJLMMPO1qP_4SUXSvFAKIfjmC-hj,1° Ciclo,2° Básico,Religión,NO,Unidad 1,Material/2° Básico/Religión/Unidad 1,activa
+1° Ciclo|2° Básico|Religión|Unidad 2,1wa6V_kvi32J21_sLEW8Zi4dAw_n0YRm3,1° Ciclo,2° Básico,Religión,NO,Unidad 2,Material/2° Básico/Religión/Unidad 2,activa
+1° Ciclo|2° Básico|Religión|Unidad 3,1K95Eb7udgD-Sq1aSOBohlzS2hsh9yGe9,1° Ciclo,2° Básico,Religión,NO,Unidad 3,Material/2° Básico/Religión/Unidad 3,activa
+1° Ciclo|2° Básico|Religión|Unidad 4,1kEOOt9nf0K1ricYrlu5tBm9yngGiTZSR,1° Ciclo,2° Básico,Religión,NO,Unidad 4,Material/2° Básico/Religión/Unidad 4,activa
+1° Ciclo|2° Básico|Tecnología|,1MABgkuxRSdwG-638zzhwCaxE9h1TWgZu,1° Ciclo,2° Básico,Tecnología,NO,,Material/2° Básico/Tecnología,activa
+1° Ciclo|2° Básico|Tecnología|Unidad 1,1XNivUTBoHK1KRW68vd3Wkw5hxMJPadmL,1° Ciclo,2° Básico,Tecnología,NO,Unidad 1,Material/2° Básico/Tecnología/Unidad 1,activa
+1° Ciclo|2° Básico|Tecnología|Unidad 2,1zFdWpy7vCNL7n2nCOiPtMqt1aX6AvLZV,1° Ciclo,2° Básico,Tecnología,NO,Unidad 2,Material/2° Básico/Tecnología/Unidad 2,activa
+1° Ciclo|2° Básico|Tecnología|Unidad 3,1--pagC__EJHOdbqwwyevnpMaFawjusgl,1° Ciclo,2° Básico,Tecnología,NO,Unidad 3,Material/2° Básico/Tecnología/Unidad 3,activa
+1° Ciclo|2° Básico|Tecnología|Unidad 4,1i978kTRDo51zXtkyOOuJiU7jp8ADjpp4,1° Ciclo,2° Básico,Tecnología,NO,Unidad 4,Material/2° Básico/Tecnología/Unidad 4,activa
+1° Ciclo|3° Básico||,1Y6qYiHZbogE202w0FQuOdYpO2-HmdxVV,1° Ciclo,3° Básico,,NO,,Material/3° Básico,activa
+1° Ciclo|3° Básico|Artes Visuales|,1eS4YhiIu_4SxpYjBGGMccJxt0n3n9lDv,1° Ciclo,3° Básico,Artes Visuales,NO,,Material/3° Básico/Artes Visuales,activa
+1° Ciclo|3° Básico|Artes Visuales|Unidad 1,1THTUQIgeFlqr61n9CjsJVKdTNKcaJqnD,1° Ciclo,3° Básico,Artes Visuales,NO,Unidad 1,Material/3° Básico/Artes Visuales/Unidad 1,activa
+1° Ciclo|3° Básico|Artes Visuales|Unidad 2,1WA8mMZD7H40Baj8UsRSMpeF4_j4mUOky,1° Ciclo,3° Básico,Artes Visuales,NO,Unidad 2,Material/3° Básico/Artes Visuales/Unidad 2,activa
+1° Ciclo|3° Básico|Artes Visuales|Unidad 3,16TQW2Pv69BlIIpoeAXzObXpkkouAZW_h,1° Ciclo,3° Básico,Artes Visuales,NO,Unidad 3,Material/3° Básico/Artes Visuales/Unidad 3,activa
+1° Ciclo|3° Básico|Artes Visuales|Unidad 4,1kQp3_M3fZy_1b99rzrst1_SHu1ILW-TJ,1° Ciclo,3° Básico,Artes Visuales,NO,Unidad 4,Material/3° Básico/Artes Visuales/Unidad 4,activa
+1° Ciclo|3° Básico|Ciencias Naturales|,1J05izERIABZmYhqiNg0yvxx5mFsF7YBW,1° Ciclo,3° Básico,Ciencias Naturales,NO,,Material/3° Básico/Ciencias Naturales,activa
+1° Ciclo|3° Básico|Ciencias Naturales|Unidad 1,1ZYm4-_OR9_eTTivsxqB9X4WV5SdTfoBG,1° Ciclo,3° Básico,Ciencias Naturales,NO,Unidad 1,Material/3° Básico/Ciencias Naturales/Unidad 1,activa
+1° Ciclo|3° Básico|Ciencias Naturales|Unidad 2,1Om5E78Mgz3AZH6HUZ5DHCsxv1KBf38Gw,1° Ciclo,3° Básico,Ciencias Naturales,NO,Unidad 2,Material/3° Básico/Ciencias Naturales/Unidad 2,activa
+1° Ciclo|3° Básico|Ciencias Naturales|Unidad 3,18Cg8_2e6WxcvB3WJ0qtWwrNVVpl3IcFf,1° Ciclo,3° Básico,Ciencias Naturales,NO,Unidad 3,Material/3° Básico/Ciencias Naturales/Unidad 3,activa
+1° Ciclo|3° Básico|Ciencias Naturales|Unidad 4,1-rNNFYWgB5R5dJpXXzz1Lj0GJhmE203X,1° Ciclo,3° Básico,Ciencias Naturales,NO,Unidad 4,Material/3° Básico/Ciencias Naturales/Unidad 4,activa
+1° Ciclo|3° Básico|Educación Física y Salud|,1nhKeXXqOTL9ZcXrAxhrRiRGyP8ITCeQV,1° Ciclo,3° Básico,Educación Física y Salud,NO,,Material/3° Básico/Educación Física y Salud,activa
+1° Ciclo|3° Básico|Educación Física y Salud|Unidad 1,1qwQvUnYMS6j4ytkxwN0dLshdbSh7aY6H,1° Ciclo,3° Básico,Educación Física y Salud,NO,Unidad 1,Material/3° Básico/Educación Física y Salud/Unidad 1,activa
+1° Ciclo|3° Básico|Educación Física y Salud|Unidad 2,1Z71acAIb2NNgPc7rvgaMAmZEMUqNdohe,1° Ciclo,3° Básico,Educación Física y Salud,NO,Unidad 2,Material/3° Básico/Educación Física y Salud/Unidad 2,activa
+1° Ciclo|3° Básico|Educación Física y Salud|Unidad 3,1OIocDuqF7MVGrvnziAv0TaA2yeTFeDug,1° Ciclo,3° Básico,Educación Física y Salud,NO,Unidad 3,Material/3° Básico/Educación Física y Salud/Unidad 3,activa
+1° Ciclo|3° Básico|Educación Física y Salud|Unidad 4,1F1zlarZSrk9_PHgHY1eZXxV-gJMgcrix,1° Ciclo,3° Básico,Educación Física y Salud,NO,Unidad 4,Material/3° Básico/Educación Física y Salud/Unidad 4,activa
+"1° Ciclo|3° Básico|Historia, Geografía y Ciencias Sociales|",1X44qFC6UcN3coPfaV591q2UlZdnBirfP,1° Ciclo,3° Básico,"Historia, Geografía y Ciencias Sociales",NO,,"Material/3° Básico/Historia, Geografía y Ciencias Sociales",activa
+"1° Ciclo|3° Básico|Historia, Geografía y Ciencias Sociales|Unidad 1",1zk4vzwx3ojdkmvfZ-gCdrk6AymB0UONs,1° Ciclo,3° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/3° Básico/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"1° Ciclo|3° Básico|Historia, Geografía y Ciencias Sociales|Unidad 2",1fcRFs9qJg6qEO5F21zzjeweMs1YHqsa2,1° Ciclo,3° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/3° Básico/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"1° Ciclo|3° Básico|Historia, Geografía y Ciencias Sociales|Unidad 3",1-VSx8BVq6yYL_UdBY9JRmu451za-kYLk,1° Ciclo,3° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/3° Básico/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"1° Ciclo|3° Básico|Historia, Geografía y Ciencias Sociales|Unidad 4",1BgVPMUJ9fhocRUKmK4_zWOwv1HVcEoCd,1° Ciclo,3° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/3° Básico/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+1° Ciclo|3° Básico|Inglés|,1KmRQkDf4tcdDqUmXALFgdPaDcI7Jxsnh,1° Ciclo,3° Básico,Inglés,NO,,Material/3° Básico/Inglés,activa
+1° Ciclo|3° Básico|Inglés|Unidad 1,1hwPKQ0QOJxv0N6wfjKjrSepBSXXpl2Ay,1° Ciclo,3° Básico,Inglés,NO,Unidad 1,Material/3° Básico/Inglés/Unidad 1,activa
+1° Ciclo|3° Básico|Inglés|Unidad 2,1_JsHJo2a1DD8jn3lG3VVlvNXSSu33W7G,1° Ciclo,3° Básico,Inglés,NO,Unidad 2,Material/3° Básico/Inglés/Unidad 2,activa
+1° Ciclo|3° Básico|Inglés|Unidad 3,1ze2m3DS0diu9WRxAemQdsP1b_pIgusnR,1° Ciclo,3° Básico,Inglés,NO,Unidad 3,Material/3° Básico/Inglés/Unidad 3,activa
+1° Ciclo|3° Básico|Inglés|Unidad 4,1xXlTdYxlnvYLkG6JBjXJsJ-ryILIY3o0,1° Ciclo,3° Básico,Inglés,NO,Unidad 4,Material/3° Básico/Inglés/Unidad 4,activa
+1° Ciclo|3° Básico|Lenguaje y Comunicación|,1NSkGRN69Wut7UzEYoqQd89YAC564HbWO,1° Ciclo,3° Básico,Lenguaje y Comunicación,NO,,Material/3° Básico/Lenguaje y Comunicación,activa
+1° Ciclo|3° Básico|Lenguaje y Comunicación|Unidad 1,1gMHmX_OLB5_n8MvsD51uiBgArNuG31fu,1° Ciclo,3° Básico,Lenguaje y Comunicación,NO,Unidad 1,Material/3° Básico/Lenguaje y Comunicación/Unidad 1,activa
+1° Ciclo|3° Básico|Lenguaje y Comunicación|Unidad 2,1RWyRqn2AjxtiqQO3feoCZes5A4yppjCW,1° Ciclo,3° Básico,Lenguaje y Comunicación,NO,Unidad 2,Material/3° Básico/Lenguaje y Comunicación/Unidad 2,activa
+1° Ciclo|3° Básico|Lenguaje y Comunicación|Unidad 3,15HPy94jt7wgu9aqPQTPC83qLMjRAiE-Q,1° Ciclo,3° Básico,Lenguaje y Comunicación,NO,Unidad 3,Material/3° Básico/Lenguaje y Comunicación/Unidad 3,activa
+1° Ciclo|3° Básico|Lenguaje y Comunicación|Unidad 4,1pxCO6heJUQ0RqDKbFCo3LqxzDsR2Rw2g,1° Ciclo,3° Básico,Lenguaje y Comunicación,NO,Unidad 4,Material/3° Básico/Lenguaje y Comunicación/Unidad 4,activa
+1° Ciclo|3° Básico|Matemática|,1XlOmOpi80wXiLpXgNKn5mtvv-1_qL-Qq,1° Ciclo,3° Básico,Matemática,NO,,Material/3° Básico/Matemática,activa
+1° Ciclo|3° Básico|Matemática|Unidad 1,1Vp4zqA10Q02SI3aMyNNPlKIa3lBcyPob,1° Ciclo,3° Básico,Matemática,NO,Unidad 1,Material/3° Básico/Matemática/Unidad 1,activa
+1° Ciclo|3° Básico|Matemática|Unidad 2,1-bBxKfaDYwSBqRo--DW4JdiX5WV25CpF,1° Ciclo,3° Básico,Matemática,NO,Unidad 2,Material/3° Básico/Matemática/Unidad 2,activa
+1° Ciclo|3° Básico|Matemática|Unidad 3,1TjBSvg1VQQ20wMhxKzI3hMZvc1pbgvD4,1° Ciclo,3° Básico,Matemática,NO,Unidad 3,Material/3° Básico/Matemática/Unidad 3,activa
+1° Ciclo|3° Básico|Matemática|Unidad 4,129QI8cRMG5kmDKZZyczHCypKZjtGfGYD,1° Ciclo,3° Básico,Matemática,NO,Unidad 4,Material/3° Básico/Matemática/Unidad 4,activa
+1° Ciclo|3° Básico|Música|,1rNU27YOtqZqZl2e-OEsYLBY_RjHaeIit,1° Ciclo,3° Básico,Música,NO,,Material/3° Básico/Música,activa
+1° Ciclo|3° Básico|Música|Unidad 1,1OgTHST-tu9NLJ1sbF7toZRYaQV3M1cx7,1° Ciclo,3° Básico,Música,NO,Unidad 1,Material/3° Básico/Música/Unidad 1,activa
+1° Ciclo|3° Básico|Música|Unidad 2,1o8LKHxs0VixWRtvGods_GNAon-HBhTgV,1° Ciclo,3° Básico,Música,NO,Unidad 2,Material/3° Básico/Música/Unidad 2,activa
+1° Ciclo|3° Básico|Música|Unidad 3,1PncAmY-Eji3zZrkGxirjiZl6O8YFfAJi,1° Ciclo,3° Básico,Música,NO,Unidad 3,Material/3° Básico/Música/Unidad 3,activa
+1° Ciclo|3° Básico|Música|Unidad 4,1Oym3tQ3leCQnX5F11S-XebK8Lf2q4-Vt,1° Ciclo,3° Básico,Música,NO,Unidad 4,Material/3° Básico/Música/Unidad 4,activa
+1° Ciclo|3° Básico|Religión|,17yoaXXa9-FeHNJX2cVhc_iXK3-OPIY4r,1° Ciclo,3° Básico,Religión,NO,,Material/3° Básico/Religión,activa
+1° Ciclo|3° Básico|Religión|Unidad 1,1GWG_S_nU_tBhppabp7XYrNQN8U_T52aK,1° Ciclo,3° Básico,Religión,NO,Unidad 1,Material/3° Básico/Religión/Unidad 1,activa
+1° Ciclo|3° Básico|Religión|Unidad 2,12fLGCanmiziWzGw4pemhSz2B1-jk5gsS,1° Ciclo,3° Básico,Religión,NO,Unidad 2,Material/3° Básico/Religión/Unidad 2,activa
+1° Ciclo|3° Básico|Religión|Unidad 3,1GdckANYhXmawRHS4EDCgkzKFs4iAoG0V,1° Ciclo,3° Básico,Religión,NO,Unidad 3,Material/3° Básico/Religión/Unidad 3,activa
+1° Ciclo|3° Básico|Religión|Unidad 4,1CY8OJtbIRW3kfBCvxss05oH8aFrcL6yj,1° Ciclo,3° Básico,Religión,NO,Unidad 4,Material/3° Básico/Religión/Unidad 4,activa
+1° Ciclo|3° Básico|Tecnología|,1YZxF9UjmkQWTB1b79dhtSIN7C0klMWVh,1° Ciclo,3° Básico,Tecnología,NO,,Material/3° Básico/Tecnología,activa
+1° Ciclo|3° Básico|Tecnología|Unidad 1,1CVsnXubVe1aVQ62K13KF9glY-1twfw7O,1° Ciclo,3° Básico,Tecnología,NO,Unidad 1,Material/3° Básico/Tecnología/Unidad 1,activa
+1° Ciclo|3° Básico|Tecnología|Unidad 2,1tXtDWtDCTQX_Vil1s-fMTos8jPcg5MeX,1° Ciclo,3° Básico,Tecnología,NO,Unidad 2,Material/3° Básico/Tecnología/Unidad 2,activa
+1° Ciclo|3° Básico|Tecnología|Unidad 3,13Bkd8GQs1PtzJ9G0RPQEWZy8RW3lBLcl,1° Ciclo,3° Básico,Tecnología,NO,Unidad 3,Material/3° Básico/Tecnología/Unidad 3,activa
+1° Ciclo|3° Básico|Tecnología|Unidad 4,10LrjTw4ZVxbAHILJqbflQ3fsVBAKbEXO,1° Ciclo,3° Básico,Tecnología,NO,Unidad 4,Material/3° Básico/Tecnología/Unidad 4,activa
+1° Ciclo|4° Básico||,1gCiOP1JgMsCFu52W-5b3KPyP-uMNxj20,1° Ciclo,4° Básico,,NO,,Material/4° Básico,activa
+1° Ciclo|4° Básico|Artes Visuales|,1QMBlEa4PHBFvn3nwKxqikSevz6noOOWI,1° Ciclo,4° Básico,Artes Visuales,NO,,Material/4° Básico/Artes Visuales,activa
+1° Ciclo|4° Básico|Artes Visuales|Unidad 1,1EIq-abHNLNAdAEw7XozDRuyJU6qh8P8Y,1° Ciclo,4° Básico,Artes Visuales,NO,Unidad 1,Material/4° Básico/Artes Visuales/Unidad 1,activa
+1° Ciclo|4° Básico|Artes Visuales|Unidad 2,1L36es57m6u3Z-yV0_exBR5Of1r4HEy_0,1° Ciclo,4° Básico,Artes Visuales,NO,Unidad 2,Material/4° Básico/Artes Visuales/Unidad 2,activa
+1° Ciclo|4° Básico|Artes Visuales|Unidad 3,1F5Wd0j2cGo5g6fykR1gSKmijJXzWjMbD,1° Ciclo,4° Básico,Artes Visuales,NO,Unidad 3,Material/4° Básico/Artes Visuales/Unidad 3,activa
+1° Ciclo|4° Básico|Artes Visuales|Unidad 4,13zKD6mAndlqLWKiG2yxjIKOn-P6OhKxe,1° Ciclo,4° Básico,Artes Visuales,NO,Unidad 4,Material/4° Básico/Artes Visuales/Unidad 4,activa
+1° Ciclo|4° Básico|Ciencias Naturales|,15X37IWbgzk9grVrCerBxBAToX-vxpv8H,1° Ciclo,4° Básico,Ciencias Naturales,NO,,Material/4° Básico/Ciencias Naturales,activa
+1° Ciclo|4° Básico|Ciencias Naturales|Unidad 1,1ioGKnE5EG4Gf9fN9mQMwUEziOmvdy_r_,1° Ciclo,4° Básico,Ciencias Naturales,NO,Unidad 1,Material/4° Básico/Ciencias Naturales/Unidad 1,activa
+1° Ciclo|4° Básico|Ciencias Naturales|Unidad 2,1yYLPU6BfAFDgvyfEMcTLdJJHZ4dhGpRW,1° Ciclo,4° Básico,Ciencias Naturales,NO,Unidad 2,Material/4° Básico/Ciencias Naturales/Unidad 2,activa
+1° Ciclo|4° Básico|Ciencias Naturales|Unidad 3,1c2xdbfx_nVQRpzzK1g0C7x8bmAIswD3j,1° Ciclo,4° Básico,Ciencias Naturales,NO,Unidad 3,Material/4° Básico/Ciencias Naturales/Unidad 3,activa
+1° Ciclo|4° Básico|Ciencias Naturales|Unidad 4,1BZ8nL-TJAL1xlwbXI4Cvvdog1UhjpbLA,1° Ciclo,4° Básico,Ciencias Naturales,NO,Unidad 4,Material/4° Básico/Ciencias Naturales/Unidad 4,activa
+1° Ciclo|4° Básico|Educación Física y Salud|,1Jklq3dc8QH93Nl1sm3ooBOsTL8-8tHat,1° Ciclo,4° Básico,Educación Física y Salud,NO,,Material/4° Básico/Educación Física y Salud,activa
+1° Ciclo|4° Básico|Educación Física y Salud|Unidad 1,17W22i4U6XHKZWNsbcq06wTtkX3X02-OR,1° Ciclo,4° Básico,Educación Física y Salud,NO,Unidad 1,Material/4° Básico/Educación Física y Salud/Unidad 1,activa
+1° Ciclo|4° Básico|Educación Física y Salud|Unidad 2,1WNYpstU0Z2JTijdwAs5JUXecZ-O8gL0k,1° Ciclo,4° Básico,Educación Física y Salud,NO,Unidad 2,Material/4° Básico/Educación Física y Salud/Unidad 2,activa
+1° Ciclo|4° Básico|Educación Física y Salud|Unidad 3,1Uj5WI_YVEDZk3TtVE0WNPYCDQwjPJwio,1° Ciclo,4° Básico,Educación Física y Salud,NO,Unidad 3,Material/4° Básico/Educación Física y Salud/Unidad 3,activa
+1° Ciclo|4° Básico|Educación Física y Salud|Unidad 4,16slx-PNxGGpmMMNfWU1Qmx0_HEXaECrV,1° Ciclo,4° Básico,Educación Física y Salud,NO,Unidad 4,Material/4° Básico/Educación Física y Salud/Unidad 4,activa
+"1° Ciclo|4° Básico|Historia, Geografía y Ciencias Sociales|",1rbwCTYuwh5kL1p6ctRNFyT6xhYGsMVlQ,1° Ciclo,4° Básico,"Historia, Geografía y Ciencias Sociales",NO,,"Material/4° Básico/Historia, Geografía y Ciencias Sociales",activa
+"1° Ciclo|4° Básico|Historia, Geografía y Ciencias Sociales|Unidad 1",1BMbzLLzVN1VbGoxYcYBCtk0IKKNFfqPU,1° Ciclo,4° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/4° Básico/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"1° Ciclo|4° Básico|Historia, Geografía y Ciencias Sociales|Unidad 2",1ql48Vof2H4uTkI-Y2Om9bTs7qGNprNgn,1° Ciclo,4° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/4° Básico/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"1° Ciclo|4° Básico|Historia, Geografía y Ciencias Sociales|Unidad 3",17OXl-R31wxnZhG6Rh7tBZdGR2T4oaukP,1° Ciclo,4° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/4° Básico/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"1° Ciclo|4° Básico|Historia, Geografía y Ciencias Sociales|Unidad 4",18_ADr5qpQr985-dDYg-KoZrE8DxhNV3P,1° Ciclo,4° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/4° Básico/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+1° Ciclo|4° Básico|Inglés|,1UCtt9teZ3mUf9NCzhC5jMG5HtXuV_z2J,1° Ciclo,4° Básico,Inglés,NO,,Material/4° Básico/Inglés,activa
+1° Ciclo|4° Básico|Inglés|Unidad 1,103LnXeZNw36x1NuXg9i8QEjVpixPf-l2,1° Ciclo,4° Básico,Inglés,NO,Unidad 1,Material/4° Básico/Inglés/Unidad 1,activa
+1° Ciclo|4° Básico|Inglés|Unidad 2,18zdbUzKyIGzJrhgD_O_6cFGvjc6Y_J2g,1° Ciclo,4° Básico,Inglés,NO,Unidad 2,Material/4° Básico/Inglés/Unidad 2,activa
+1° Ciclo|4° Básico|Inglés|Unidad 3,1CINcZ38sRfzqrfcBMZ7dHo3t5ZKcqEYz,1° Ciclo,4° Básico,Inglés,NO,Unidad 3,Material/4° Básico/Inglés/Unidad 3,activa
+1° Ciclo|4° Básico|Inglés|Unidad 4,1wKEm0OlLVwkwLuxm_TrifkRRh8RgQIO6,1° Ciclo,4° Básico,Inglés,NO,Unidad 4,Material/4° Básico/Inglés/Unidad 4,activa
+1° Ciclo|4° Básico|Lenguaje y Comunicación|,1msvnxCUdvT0sLb7EfIerYIkYbeA7uBh_,1° Ciclo,4° Básico,Lenguaje y Comunicación,NO,,Material/4° Básico/Lenguaje y Comunicación,activa
+1° Ciclo|4° Básico|Lenguaje y Comunicación|Unidad 1,1Bgk1Xf5iMbQtaDmXaCEcAsjQwhS91Afv,1° Ciclo,4° Básico,Lenguaje y Comunicación,NO,Unidad 1,Material/4° Básico/Lenguaje y Comunicación/Unidad 1,activa
+1° Ciclo|4° Básico|Lenguaje y Comunicación|Unidad 2,1aaz8mUt__ldhu8WRjehBJv1iFDMhvPJ7,1° Ciclo,4° Básico,Lenguaje y Comunicación,NO,Unidad 2,Material/4° Básico/Lenguaje y Comunicación/Unidad 2,activa
+1° Ciclo|4° Básico|Lenguaje y Comunicación|Unidad 3,1RrcjIsPWa9WaURXn4w-YsDHTDwJq_vxM,1° Ciclo,4° Básico,Lenguaje y Comunicación,NO,Unidad 3,Material/4° Básico/Lenguaje y Comunicación/Unidad 3,activa
+1° Ciclo|4° Básico|Lenguaje y Comunicación|Unidad 4,1QOI5m48uai80MEo7AnuxCfpUPeRIFlgn,1° Ciclo,4° Básico,Lenguaje y Comunicación,NO,Unidad 4,Material/4° Básico/Lenguaje y Comunicación/Unidad 4,activa
+1° Ciclo|4° Básico|Matemática|,1GYELGXroSuJpIxEWXoN6DyScY3X_zVs6,1° Ciclo,4° Básico,Matemática,NO,,Material/4° Básico/Matemática,activa
+1° Ciclo|4° Básico|Matemática|Unidad 1,1X1MfugAGYALdLonNEUTKVAAKtzZj236M,1° Ciclo,4° Básico,Matemática,NO,Unidad 1,Material/4° Básico/Matemática/Unidad 1,activa
+1° Ciclo|4° Básico|Matemática|Unidad 2,124Px1aMrjutwGltd0PgBac-pxI-txuQm,1° Ciclo,4° Básico,Matemática,NO,Unidad 2,Material/4° Básico/Matemática/Unidad 2,activa
+1° Ciclo|4° Básico|Matemática|Unidad 3,10C17YM_uzlc-FSVZ5kgKBQ_xsNK688Aa,1° Ciclo,4° Básico,Matemática,NO,Unidad 3,Material/4° Básico/Matemática/Unidad 3,activa
+1° Ciclo|4° Básico|Matemática|Unidad 4,1Wz0QximniQ1USrN3RG9INumX5QwDuLaQ,1° Ciclo,4° Básico,Matemática,NO,Unidad 4,Material/4° Básico/Matemática/Unidad 4,activa
+1° Ciclo|4° Básico|Música|,1oqOuitzO7hII4FyHrD6wRaMOt9rmlvY4,1° Ciclo,4° Básico,Música,NO,,Material/4° Básico/Música,activa
+1° Ciclo|4° Básico|Música|Unidad 1,181LmOS1iCas7s9AmLNdSLhrbdv0-T7xO,1° Ciclo,4° Básico,Música,NO,Unidad 1,Material/4° Básico/Música/Unidad 1,activa
+1° Ciclo|4° Básico|Música|Unidad 2,1ClecyxQbWgPo5xPFeRORXcRTHAKVp4M7,1° Ciclo,4° Básico,Música,NO,Unidad 2,Material/4° Básico/Música/Unidad 2,activa
+1° Ciclo|4° Básico|Música|Unidad 3,1Vt92d70gSDU1eNkjFKUilQca73RYuZBs,1° Ciclo,4° Básico,Música,NO,Unidad 3,Material/4° Básico/Música/Unidad 3,activa
+1° Ciclo|4° Básico|Música|Unidad 4,1uUNa5Vcj-EOE1wpjchjJd5nALVEFtwrr,1° Ciclo,4° Básico,Música,NO,Unidad 4,Material/4° Básico/Música/Unidad 4,activa
+1° Ciclo|4° Básico|Orientación|,1MTKyZCl-gTn3BaAAtI15VhLSMM3VBsY9,1° Ciclo,4° Básico,Orientación,NO,,Material/4° Básico/Orientación,activa
+1° Ciclo|4° Básico|Orientación|Unidad 1,1wI1PAYgKu4I5_MVdB2UPXPcX8AHLr0Og,1° Ciclo,4° Básico,Orientación,NO,Unidad 1,Material/4° Básico/Orientación/Unidad 1,activa
+1° Ciclo|4° Básico|Orientación|Unidad 2,15iZtDEqRS8zEfwwwtKaazpKFOZA0nprL,1° Ciclo,4° Básico,Orientación,NO,Unidad 2,Material/4° Básico/Orientación/Unidad 2,activa
+1° Ciclo|4° Básico|Orientación|Unidad 3,1H35qqce8qMw0MN3dscIiC0pAE3lDDomz,1° Ciclo,4° Básico,Orientación,NO,Unidad 3,Material/4° Básico/Orientación/Unidad 3,activa
+1° Ciclo|4° Básico|Orientación|Unidad 4,1F3mEkRncAlzIx2HxZb0d1Il5M6SKNCdn,1° Ciclo,4° Básico,Orientación,NO,Unidad 4,Material/4° Básico/Orientación/Unidad 4,activa
+1° Ciclo|4° Básico|Religión|,1VAGPi1yBwo9FlT3-HHnaP4Ai6QvzRVAy,1° Ciclo,4° Básico,Religión,NO,,Material/4° Básico/Religión,activa
+1° Ciclo|4° Básico|Religión|Unidad 1,1DrOpqLN9SZEHWMT-HZF9KNPCi1St98oe,1° Ciclo,4° Básico,Religión,NO,Unidad 1,Material/4° Básico/Religión/Unidad 1,activa
+1° Ciclo|4° Básico|Religión|Unidad 2,1v-zcxr2mNDmWgmedOWGhNt4Qmm68HOoB,1° Ciclo,4° Básico,Religión,NO,Unidad 2,Material/4° Básico/Religión/Unidad 2,activa
+1° Ciclo|4° Básico|Religión|Unidad 3,1x26-TafvQ3I3vFJRNRzN7u6QpHi-8MI2,1° Ciclo,4° Básico,Religión,NO,Unidad 3,Material/4° Básico/Religión/Unidad 3,activa
+1° Ciclo|4° Básico|Religión|Unidad 4,1NpJM66uwhD5j7Qu0bEWCdn0MetXOT3Om,1° Ciclo,4° Básico,Religión,NO,Unidad 4,Material/4° Básico/Religión/Unidad 4,activa
+1° Ciclo|4° Básico|Tecnología|,1IoXa4dsUug34x083LuJGKTOaCzFhER61,1° Ciclo,4° Básico,Tecnología,NO,,Material/4° Básico/Tecnología,activa
+1° Ciclo|4° Básico|Tecnología|Unidad 1,1Qj3R8A1al6s1qSnUZNryCuiB8ZgjVEfI,1° Ciclo,4° Básico,Tecnología,NO,Unidad 1,Material/4° Básico/Tecnología/Unidad 1,activa
+1° Ciclo|4° Básico|Tecnología|Unidad 2,1fdU4falKHGzUQ7inM8SrfDSL6_EImdHU,1° Ciclo,4° Básico,Tecnología,NO,Unidad 2,Material/4° Básico/Tecnología/Unidad 2,activa
+1° Ciclo|4° Básico|Tecnología|Unidad 3,1fgPw_I-cR0ntYSL1ySjRWewT27RdRsfx,1° Ciclo,4° Básico,Tecnología,NO,Unidad 3,Material/4° Básico/Tecnología/Unidad 3,activa
+1° Ciclo|4° Básico|Tecnología|Unidad 4,1Mpyz7i9ETRbRN_a7p2LsNY5nbu0hXOs7,1° Ciclo,4° Básico,Tecnología,NO,Unidad 4,Material/4° Básico/Tecnología/Unidad 4,activa
+1° Ciclo|Kínder||,1EW_tcD7PtSgovof2hieb1l4IwXYgJSFy,1° Ciclo,Kínder,,NO,,Material/Kínder,activa
+1° Ciclo|Kínder|Educación Física y Salud|,18ErikEXHkqKX6XI7dNmG5C0yHeiK6BR2,1° Ciclo,Kínder,Educación Física y Salud,NO,,Material/Kínder/Educación Física y Salud,activa
+1° Ciclo|Kínder|Educación Física y Salud|Unidad 1,1kkuR26d5112jF_PwLCrQFt8PfvTRp6zM,1° Ciclo,Kínder,Educación Física y Salud,NO,Unidad 1,Material/Kínder/Educación Física y Salud/Unidad 1,activa
+1° Ciclo|Kínder|Educación Física y Salud|Unidad 2,1g3Uz4PifMTZVbq8oCWsgGkays-BPfy87,1° Ciclo,Kínder,Educación Física y Salud,NO,Unidad 2,Material/Kínder/Educación Física y Salud/Unidad 2,activa
+1° Ciclo|Kínder|Educación Física y Salud|Unidad 3,1xH5wrbAhxbRpcb7frSlK3L4FrkSNmwMb,1° Ciclo,Kínder,Educación Física y Salud,NO,Unidad 3,Material/Kínder/Educación Física y Salud/Unidad 3,activa
+1° Ciclo|Kínder|Educación Física y Salud|Unidad 4,19PpTE6xbSFwfm3qRP-s5AvrQi8v8DaT3,1° Ciclo,Kínder,Educación Física y Salud,NO,Unidad 4,Material/Kínder/Educación Física y Salud/Unidad 4,activa
+1° Ciclo|Kínder|Inglés|,1H-wO9cG8xPFGjvpOWr7nnwh7Lbztlb5F,1° Ciclo,Kínder,Inglés,NO,,Material/Kínder/Inglés,activa
+1° Ciclo|Kínder|Inglés|Unidad 1,1lC88V1HIYmnYhzti_kqpayvicR1NaZsD,1° Ciclo,Kínder,Inglés,NO,Unidad 1,Material/Kínder/Inglés/Unidad 1,activa
+1° Ciclo|Kínder|Inglés|Unidad 2,1cWz5splLQlWVhoG345b6Ou9WKoOdf1oA,1° Ciclo,Kínder,Inglés,NO,Unidad 2,Material/Kínder/Inglés/Unidad 2,activa
+1° Ciclo|Kínder|Inglés|Unidad 3,11VBr9ZKVyDbPfltnvLyxaMAqL7ZZCzBe,1° Ciclo,Kínder,Inglés,NO,Unidad 3,Material/Kínder/Inglés/Unidad 3,activa
+1° Ciclo|Kínder|Inglés|Unidad 4,1CykCsYGDSzeU1vmTb6RNozX08OLCH-Qc,1° Ciclo,Kínder,Inglés,NO,Unidad 4,Material/Kínder/Inglés/Unidad 4,activa
+1° Ciclo|Kínder|Lenguaje y Comunicación|,16i0SUmxFB2XMMtZzGJHOFAFVuv3akGHx,1° Ciclo,Kínder,Lenguaje y Comunicación,NO,,Material/Kínder/Lenguaje y Comunicación,activa
+1° Ciclo|Kínder|Lenguaje y Comunicación|Unidad 1,1boyY0R1HzhpDgMWhMHT4w53GPGjEpSNf,1° Ciclo,Kínder,Lenguaje y Comunicación,NO,Unidad 1,Material/Kínder/Lenguaje y Comunicación/Unidad 1,activa
+1° Ciclo|Kínder|Lenguaje y Comunicación|Unidad 2,1BDbccg_G54EojqCgxU1CjaOVDXDJJKzL,1° Ciclo,Kínder,Lenguaje y Comunicación,NO,Unidad 2,Material/Kínder/Lenguaje y Comunicación/Unidad 2,activa
+1° Ciclo|Kínder|Lenguaje y Comunicación|Unidad 3,1SzxMq6ewOje2nQ5Xf2mnThKqJbivSOUc,1° Ciclo,Kínder,Lenguaje y Comunicación,NO,Unidad 3,Material/Kínder/Lenguaje y Comunicación/Unidad 3,activa
+1° Ciclo|Kínder|Lenguaje y Comunicación|Unidad 4,1fMwsme3VJWIkj-GBK0gik6v2t-vzZYLn,1° Ciclo,Kínder,Lenguaje y Comunicación,NO,Unidad 4,Material/Kínder/Lenguaje y Comunicación/Unidad 4,activa
+1° Ciclo|Transversal y Gestión|Transversal 1° Ciclo y Gestión|,1eGZEJNn-WfOXq3BMzKAb3wFNhLIrA1ch,1° Ciclo,Transversal y Gestión,Transversal 1° Ciclo y Gestión,NO,,Material/Transversal y Gestión/Transversal 1° Ciclo y Gestión,activa
+2° Ciclo|5° Básico||,1PvT8unwxfFgDak4P4nM4cNuDoHQLNQo6,2° Ciclo,5° Básico,,NO,,Material/5° Básico,activa
+2° Ciclo|5° Básico|Artes Visuales|,1dUfG2X6Gvs3JD2Bz3EVdggw1fK4GpaYK,2° Ciclo,5° Básico,Artes Visuales,NO,,Material/5° Básico/Artes Visuales,activa
+2° Ciclo|5° Básico|Artes Visuales|Unidad 1,1fvAPMLMxyZuUexDCYhX9JB7meCZvVpr7,2° Ciclo,5° Básico,Artes Visuales,NO,Unidad 1,Material/5° Básico/Artes Visuales/Unidad 1,activa
+2° Ciclo|5° Básico|Artes Visuales|Unidad 2,1sc5NqcYXwPKpHjB589o-DRiFmm8-rP55,2° Ciclo,5° Básico,Artes Visuales,NO,Unidad 2,Material/5° Básico/Artes Visuales/Unidad 2,activa
+2° Ciclo|5° Básico|Artes Visuales|Unidad 3,1ueFAeXVxk32c6kRJ6YJzrr2i72DxC63W,2° Ciclo,5° Básico,Artes Visuales,NO,Unidad 3,Material/5° Básico/Artes Visuales/Unidad 3,activa
+2° Ciclo|5° Básico|Artes Visuales|Unidad 4,1rdqy1AydVFRBdaOFiVgt_vJlhmoF_cy3,2° Ciclo,5° Básico,Artes Visuales,NO,Unidad 4,Material/5° Básico/Artes Visuales/Unidad 4,activa
+2° Ciclo|5° Básico|Ciencias Naturales|,1Su881RHiJO5bdYFn7W7q-I0hZv7WTrnA,2° Ciclo,5° Básico,Ciencias Naturales,NO,,Material/5° Básico/Ciencias Naturales,activa
+2° Ciclo|5° Básico|Ciencias Naturales|Unidad 1,1Wv0JwvjxGGRJoRBLNgJ0oFPCwYn0wJzi,2° Ciclo,5° Básico,Ciencias Naturales,NO,Unidad 1,Material/5° Básico/Ciencias Naturales/Unidad 1,activa
+2° Ciclo|5° Básico|Ciencias Naturales|Unidad 2,1HpM--7mib5cNIFI0sDERqx_z_Qostz1r,2° Ciclo,5° Básico,Ciencias Naturales,NO,Unidad 2,Material/5° Básico/Ciencias Naturales/Unidad 2,activa
+2° Ciclo|5° Básico|Ciencias Naturales|Unidad 3,1m2Wu6lXeFQ0_zLM7xCM06AF_VBqQhJno,2° Ciclo,5° Básico,Ciencias Naturales,NO,Unidad 3,Material/5° Básico/Ciencias Naturales/Unidad 3,activa
+2° Ciclo|5° Básico|Ciencias Naturales|Unidad 4,1GgAI-0l7zRSx9UCmVGyosBKEFVdXRVLR,2° Ciclo,5° Básico,Ciencias Naturales,NO,Unidad 4,Material/5° Básico/Ciencias Naturales/Unidad 4,activa
+2° Ciclo|5° Básico|Educación Física y Salud|,1WQflCpZrrFDRGXlcKgdFn6KDztb-K2XG,2° Ciclo,5° Básico,Educación Física y Salud,NO,,Material/5° Básico/Educación Física y Salud,activa
+2° Ciclo|5° Básico|Educación Física y Salud|Unidad 1,1BkydVhmQROn_XZ0mhDgF97YMvxLElx0D,2° Ciclo,5° Básico,Educación Física y Salud,NO,Unidad 1,Material/5° Básico/Educación Física y Salud/Unidad 1,activa
+2° Ciclo|5° Básico|Educación Física y Salud|Unidad 2,1--lBtHaLL7RQj_9EcrJH6ZUUGsMJqzaN,2° Ciclo,5° Básico,Educación Física y Salud,NO,Unidad 2,Material/5° Básico/Educación Física y Salud/Unidad 2,activa
+2° Ciclo|5° Básico|Educación Física y Salud|Unidad 3,15R4a2pWeuuecACbVcNANop21jfo1SltU,2° Ciclo,5° Básico,Educación Física y Salud,NO,Unidad 3,Material/5° Básico/Educación Física y Salud/Unidad 3,activa
+2° Ciclo|5° Básico|Educación Física y Salud|Unidad 4,1n8RxdZZeHBFPNkDl6RV7egamLAuQ9tK_,2° Ciclo,5° Básico,Educación Física y Salud,NO,Unidad 4,Material/5° Básico/Educación Física y Salud/Unidad 4,activa
+"2° Ciclo|5° Básico|Historia, Geografía y Ciencias Sociales|",17lKUdxJ6fp_5bEZUjhRUWqWd80h9LTJX,2° Ciclo,5° Básico,"Historia, Geografía y Ciencias Sociales",NO,,"Material/5° Básico/Historia, Geografía y Ciencias Sociales",activa
+"2° Ciclo|5° Básico|Historia, Geografía y Ciencias Sociales|Unidad 1",11iNxDvsFD7cn2_of6_d7psoUrFidCWAk,2° Ciclo,5° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/5° Básico/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"2° Ciclo|5° Básico|Historia, Geografía y Ciencias Sociales|Unidad 2",1ZqcHZH9rJjBgiWYQh2YJiW30EG8F26x9,2° Ciclo,5° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/5° Básico/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"2° Ciclo|5° Básico|Historia, Geografía y Ciencias Sociales|Unidad 3",1MDZ0th8-5HkvfcRUFdjdIfUNtkvJvLyE,2° Ciclo,5° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/5° Básico/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"2° Ciclo|5° Básico|Historia, Geografía y Ciencias Sociales|Unidad 4",1G65uBZ71GpaXWEcBIQtAjQd4clBG9fzA,2° Ciclo,5° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/5° Básico/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+2° Ciclo|5° Básico|Inglés|,1unvmtppXYE7FAzVetUeRJBdm0GCyc_d_,2° Ciclo,5° Básico,Inglés,NO,,Material/5° Básico/Inglés,activa
+2° Ciclo|5° Básico|Inglés|Unidad 1,1y3pUCZYT9CAkMLL2dt-G9M4u-DFo4Lwb,2° Ciclo,5° Básico,Inglés,NO,Unidad 1,Material/5° Básico/Inglés/Unidad 1,activa
+2° Ciclo|5° Básico|Inglés|Unidad 2,1aT8A_PyCC_oNgVlNNEEJbYaCRDVsjzhR,2° Ciclo,5° Básico,Inglés,NO,Unidad 2,Material/5° Básico/Inglés/Unidad 2,activa
+2° Ciclo|5° Básico|Inglés|Unidad 3,1UpjedibFHcXs2DxkvTUVf2zcbsbCxMhX,2° Ciclo,5° Básico,Inglés,NO,Unidad 3,Material/5° Básico/Inglés/Unidad 3,activa
+2° Ciclo|5° Básico|Inglés|Unidad 4,1fS-rwsaFS66Rsv7CF8vaP5x0YusVPwWI,2° Ciclo,5° Básico,Inglés,NO,Unidad 4,Material/5° Básico/Inglés/Unidad 4,activa
+2° Ciclo|5° Básico|Lenguaje y Comunicación|,1PFUIBisBzkbY0WRpFE3QiTrds0aH0gEl,2° Ciclo,5° Básico,Lenguaje y Comunicación,NO,,Material/5° Básico/Lenguaje y Comunicación,activa
+2° Ciclo|5° Básico|Lenguaje y Comunicación|Unidad 1,1_B7QPXYfTF51C4ZhZ5CHsOwmv5l9wbLk,2° Ciclo,5° Básico,Lenguaje y Comunicación,NO,Unidad 1,Material/5° Básico/Lenguaje y Comunicación/Unidad 1,activa
+2° Ciclo|5° Básico|Lenguaje y Comunicación|Unidad 2,1NH_MFqkwHrx3LrMAILW8YOcNSsO1_x1i,2° Ciclo,5° Básico,Lenguaje y Comunicación,NO,Unidad 2,Material/5° Básico/Lenguaje y Comunicación/Unidad 2,activa
+2° Ciclo|5° Básico|Lenguaje y Comunicación|Unidad 3,1f-DRKX5cmqSxqv4SCYuy78ANN29UQIp7,2° Ciclo,5° Básico,Lenguaje y Comunicación,NO,Unidad 3,Material/5° Básico/Lenguaje y Comunicación/Unidad 3,activa
+2° Ciclo|5° Básico|Lenguaje y Comunicación|Unidad 4,1lRMTknwKgCM3uaLHwNBhLpT9PRYjGrkD,2° Ciclo,5° Básico,Lenguaje y Comunicación,NO,Unidad 4,Material/5° Básico/Lenguaje y Comunicación/Unidad 4,activa
+2° Ciclo|5° Básico|Matemática|,1RQgR5C7mYBspCd44QrOWTGvFXGprYCwi,2° Ciclo,5° Básico,Matemática,NO,,Material/5° Básico/Matemática,activa
+2° Ciclo|5° Básico|Matemática|Unidad 1,1uHjIKK9Y9S2y9V3a-ucFCfrbAMJbsWE6,2° Ciclo,5° Básico,Matemática,NO,Unidad 1,Material/5° Básico/Matemática/Unidad 1,activa
+2° Ciclo|5° Básico|Matemática|Unidad 2,1amcPDL2X6H599su9OdSoDfO3vZgajp0l,2° Ciclo,5° Básico,Matemática,NO,Unidad 2,Material/5° Básico/Matemática/Unidad 2,activa
+2° Ciclo|5° Básico|Matemática|Unidad 3,1mn4BYwOUrDLxCDEDvJyRghqOQeMZoz0O,2° Ciclo,5° Básico,Matemática,NO,Unidad 3,Material/5° Básico/Matemática/Unidad 3,activa
+2° Ciclo|5° Básico|Matemática|Unidad 4,1sJGDFyumNQ79UxDQHRncZdToJnbs26Xe,2° Ciclo,5° Básico,Matemática,NO,Unidad 4,Material/5° Básico/Matemática/Unidad 4,activa
+2° Ciclo|5° Básico|Música|,1aXEENNsT9k73AO9VN43riTURmQn1nkZL,2° Ciclo,5° Básico,Música,NO,,Material/5° Básico/Música,activa
+2° Ciclo|5° Básico|Música|Unidad 1,1JIxE844SXbhzfPbtYF96zsI2kPr366MQ,2° Ciclo,5° Básico,Música,NO,Unidad 1,Material/5° Básico/Música/Unidad 1,activa
+2° Ciclo|5° Básico|Música|Unidad 2,1zj_UstxP3eq30ScRurQdGHmHBK2NA58P,2° Ciclo,5° Básico,Música,NO,Unidad 2,Material/5° Básico/Música/Unidad 2,activa
+2° Ciclo|5° Básico|Música|Unidad 3,17_V7u-04tNGlOh67dz-GwZ5pdlwFWQYp,2° Ciclo,5° Básico,Música,NO,Unidad 3,Material/5° Básico/Música/Unidad 3,activa
+2° Ciclo|5° Básico|Música|Unidad 4,1uHeoYlroQDkten_6OYQJWYwNN-kkCdbT,2° Ciclo,5° Básico,Música,NO,Unidad 4,Material/5° Básico/Música/Unidad 4,activa
+2° Ciclo|5° Básico|Religión|,1RUuzI69MC5KPTyWI9GRPYBjm9OuhdFHj,2° Ciclo,5° Básico,Religión,NO,,Material/5° Básico/Religión,activa
+2° Ciclo|5° Básico|Religión|Unidad 1,14_o8MqaIj8_KQ4j9gzayfTVYGADJYiyK,2° Ciclo,5° Básico,Religión,NO,Unidad 1,Material/5° Básico/Religión/Unidad 1,activa
+2° Ciclo|5° Básico|Religión|Unidad 2,1xJz-5w5Adk_d_T9VugEE_5ENOdjEI3OG,2° Ciclo,5° Básico,Religión,NO,Unidad 2,Material/5° Básico/Religión/Unidad 2,activa
+2° Ciclo|5° Básico|Religión|Unidad 3,11OMWUyXV2w0z0zPxSSVQc6l58t1zu7Bl,2° Ciclo,5° Básico,Religión,NO,Unidad 3,Material/5° Básico/Religión/Unidad 3,activa
+2° Ciclo|5° Básico|Religión|Unidad 4,16MI115p2borc6vf0q87p7tPku_NIFwlw,2° Ciclo,5° Básico,Religión,NO,Unidad 4,Material/5° Básico/Religión/Unidad 4,activa
+2° Ciclo|5° Básico||Unidad 1,1ylA9oSjp5tcaFCeRlFGfK6qCFZduNlQI,2° Ciclo,5° Básico,,NO,Unidad 1,Material/5° Básico/Unidad 1,legacy_migrar
+2° Ciclo|6° Básico||,14OofSZWDc2DnLgCbdt6ohTq3tIkPYMMv,2° Ciclo,6° Básico,,NO,,Material/6° Básico,activa
+2° Ciclo|6° Básico|Artes Visuales|,1nLpHUX4eBdCNvVfDtDspNDrRzpQqKMWH,2° Ciclo,6° Básico,Artes Visuales,NO,,Material/6° Básico/Artes Visuales,activa
+2° Ciclo|6° Básico|Artes Visuales|Unidad 1,1M9bQxy3bjGMaT79mXmj8Mkuk6Js8IiKk,2° Ciclo,6° Básico,Artes Visuales,NO,Unidad 1,Material/6° Básico/Artes Visuales/Unidad 1,activa
+2° Ciclo|6° Básico|Artes Visuales|Unidad 2,1zyDwC4iT5rkhzGq-L-lxBPkK_Io2uqmz,2° Ciclo,6° Básico,Artes Visuales,NO,Unidad 2,Material/6° Básico/Artes Visuales/Unidad 2,activa
+2° Ciclo|6° Básico|Artes Visuales|Unidad 3,1gwW-btoAqYtfh9Gkf2T4SvLLv76_4w3A,2° Ciclo,6° Básico,Artes Visuales,NO,Unidad 3,Material/6° Básico/Artes Visuales/Unidad 3,activa
+2° Ciclo|6° Básico|Artes Visuales|Unidad 4,1sj6gkkW1XnlWbgulSle7i6QVRtKTsHgb,2° Ciclo,6° Básico,Artes Visuales,NO,Unidad 4,Material/6° Básico/Artes Visuales/Unidad 4,activa
+2° Ciclo|6° Básico|Ciencias Naturales|,1J43HvY34XhkQm2WAgtat-_y9BKw9bWiz,2° Ciclo,6° Básico,Ciencias Naturales,NO,,Material/6° Básico/Ciencias Naturales,activa
+2° Ciclo|6° Básico|Ciencias Naturales|Unidad 1,1k_li85bbDTIYECivtmtW0ytbpxsN_uDM,2° Ciclo,6° Básico,Ciencias Naturales,NO,Unidad 1,Material/6° Básico/Ciencias Naturales/Unidad 1,activa
+2° Ciclo|6° Básico|Ciencias Naturales|Unidad 2,1LhAIFKk25pLah7qmjfJ81pFz8mSg7SVb,2° Ciclo,6° Básico,Ciencias Naturales,NO,Unidad 2,Material/6° Básico/Ciencias Naturales/Unidad 2,activa
+2° Ciclo|6° Básico|Ciencias Naturales|Unidad 3,1A6Bp0-xgDujpFpSJmuuDmAOeUgquTKrY,2° Ciclo,6° Básico,Ciencias Naturales,NO,Unidad 3,Material/6° Básico/Ciencias Naturales/Unidad 3,activa
+2° Ciclo|6° Básico|Ciencias Naturales|Unidad 4,1Vc1v4Jr-ff_k19L0wPfLOOe3BNCdSMgC,2° Ciclo,6° Básico,Ciencias Naturales,NO,Unidad 4,Material/6° Básico/Ciencias Naturales/Unidad 4,activa
+2° Ciclo|6° Básico|Educación Física y Salud|,1LdYSrHKiNC7LHAhGJbNlZgYl7O452FpG,2° Ciclo,6° Básico,Educación Física y Salud,NO,,Material/6° Básico/Educación Física y Salud,activa
+2° Ciclo|6° Básico|Educación Física y Salud|Unidad 1,1WHp3RGs-HSM9GAw5c5kVg5IudtFyyYkw,2° Ciclo,6° Básico,Educación Física y Salud,NO,Unidad 1,Material/6° Básico/Educación Física y Salud/Unidad 1,activa
+2° Ciclo|6° Básico|Educación Física y Salud|Unidad 2,1NkLN5-B1zSKyc67tBH3DfwBylXVQbDcF,2° Ciclo,6° Básico,Educación Física y Salud,NO,Unidad 2,Material/6° Básico/Educación Física y Salud/Unidad 2,activa
+2° Ciclo|6° Básico|Educación Física y Salud|Unidad 3,1-A0uulogB6DO76__rOWSIp6HDRoNXzTs,2° Ciclo,6° Básico,Educación Física y Salud,NO,Unidad 3,Material/6° Básico/Educación Física y Salud/Unidad 3,activa
+2° Ciclo|6° Básico|Educación Física y Salud|Unidad 4,1Kacal2iA-Y3q-VT2uFyfq4zZcc7bONMP,2° Ciclo,6° Básico,Educación Física y Salud,NO,Unidad 4,Material/6° Básico/Educación Física y Salud/Unidad 4,activa
+"2° Ciclo|6° Básico|Historia, Geografía y Ciencias Sociales|",1mBup2m_Dmd9_z8ecQxiLLCf8yv7ye2UY,2° Ciclo,6° Básico,"Historia, Geografía y Ciencias Sociales",NO,,"Material/6° Básico/Historia, Geografía y Ciencias Sociales",activa
+"2° Ciclo|6° Básico|Historia, Geografía y Ciencias Sociales|Unidad 1",1DEC2ePXpVKG9Y63WB2NRtEtJqov2TDRW,2° Ciclo,6° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/6° Básico/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"2° Ciclo|6° Básico|Historia, Geografía y Ciencias Sociales|Unidad 2",1RYaHjzxy2nwuV-y_Ow1GvO_JRoYDGATq,2° Ciclo,6° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/6° Básico/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"2° Ciclo|6° Básico|Historia, Geografía y Ciencias Sociales|Unidad 3",1UO6xeq9_LWBGlw6S7LLEaSEGoxxb-XM9,2° Ciclo,6° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/6° Básico/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"2° Ciclo|6° Básico|Historia, Geografía y Ciencias Sociales|Unidad 4",1mTRmHDdKapyUYywVjU-3_dIaL74jJZLz,2° Ciclo,6° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/6° Básico/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+2° Ciclo|6° Básico|Inglés|,1aJLK0WKwApmGZm3F693nnurndeF9AoIx,2° Ciclo,6° Básico,Inglés,NO,,Material/6° Básico/Inglés,activa
+2° Ciclo|6° Básico|Inglés|Unidad 1,1KdgKkiumCQWksbHzboDaZzegf5EiQbl7,2° Ciclo,6° Básico,Inglés,NO,Unidad 1,Material/6° Básico/Inglés/Unidad 1,activa
+2° Ciclo|6° Básico|Inglés|Unidad 2,1Hglf3yLthw8DA8qXM7QHPMf8QEKfBCwI,2° Ciclo,6° Básico,Inglés,NO,Unidad 2,Material/6° Básico/Inglés/Unidad 2,activa
+2° Ciclo|6° Básico|Inglés|Unidad 3,1ZOaD2yH6ytHBQqTi71A5mUro52qPhzca,2° Ciclo,6° Básico,Inglés,NO,Unidad 3,Material/6° Básico/Inglés/Unidad 3,activa
+2° Ciclo|6° Básico|Inglés|Unidad 4,1wO7ykYFyZAswjWrDJUuV5DvCyJAAwmuu,2° Ciclo,6° Básico,Inglés,NO,Unidad 4,Material/6° Básico/Inglés/Unidad 4,activa
+2° Ciclo|6° Básico|Lenguaje y Comunicación|,10X6Shmlqv_MmAgA9M0_znyoWgqUrs8qT,2° Ciclo,6° Básico,Lenguaje y Comunicación,NO,,Material/6° Básico/Lenguaje y Comunicación,activa
+2° Ciclo|6° Básico|Lenguaje y Comunicación|Unidad 1,1fBXp61itAsmAMO7t6Z21hmvJ5y7YICtV,2° Ciclo,6° Básico,Lenguaje y Comunicación,NO,Unidad 1,Material/6° Básico/Lenguaje y Comunicación/Unidad 1,activa
+2° Ciclo|6° Básico|Lenguaje y Comunicación|Unidad 2,1t97DziaxqtYVD6JlvZI9rPTzQOwnIkel,2° Ciclo,6° Básico,Lenguaje y Comunicación,NO,Unidad 2,Material/6° Básico/Lenguaje y Comunicación/Unidad 2,activa
+2° Ciclo|6° Básico|Lenguaje y Comunicación|Unidad 3,1fkKf76L9hfR_nVNMcXRUqWrRRyQlUOnx,2° Ciclo,6° Básico,Lenguaje y Comunicación,NO,Unidad 3,Material/6° Básico/Lenguaje y Comunicación/Unidad 3,activa
+2° Ciclo|6° Básico|Lenguaje y Comunicación|Unidad 4,1NQIIiljttZgQsDZOEat1Q3Kh63ytM6IH,2° Ciclo,6° Básico,Lenguaje y Comunicación,NO,Unidad 4,Material/6° Básico/Lenguaje y Comunicación/Unidad 4,activa
+2° Ciclo|6° Básico|Matemática|,1tTKkCQn0zoiTr3mDDbE4srLt0xgy_Gb3,2° Ciclo,6° Básico,Matemática,NO,,Material/6° Básico/Matemática,activa
+2° Ciclo|6° Básico|Matemática|Unidad 1,1ul259PS5okAksSR8SkYut5zP_-tF-R9k,2° Ciclo,6° Básico,Matemática,NO,Unidad 1,Material/6° Básico/Matemática/Unidad 1,activa
+2° Ciclo|6° Básico|Matemática|Unidad 2,1nbI17TefQ7h2tLzbcovUjC-wu3i8H01o,2° Ciclo,6° Básico,Matemática,NO,Unidad 2,Material/6° Básico/Matemática/Unidad 2,activa
+2° Ciclo|6° Básico|Matemática|Unidad 3,14sZtnQGwxjcPstthbOdMMDRvkm2-zwqc,2° Ciclo,6° Básico,Matemática,NO,Unidad 3,Material/6° Básico/Matemática/Unidad 3,activa
+2° Ciclo|6° Básico|Matemática|Unidad 4,1SHEGQw1OIFyF95iJHF8SCNCWG_k3MHxm,2° Ciclo,6° Básico,Matemática,NO,Unidad 4,Material/6° Básico/Matemática/Unidad 4,activa
+2° Ciclo|6° Básico|Música|,1mgNU9Q-tufvqERinTaLFTdjGhJZIAtqm,2° Ciclo,6° Básico,Música,NO,,Material/6° Básico/Música,activa
+2° Ciclo|6° Básico|Música|Unidad 1,15rOgQHdNfGvnzR5EdSgNx5ZNZ9q4mvKj,2° Ciclo,6° Básico,Música,NO,Unidad 1,Material/6° Básico/Música/Unidad 1,activa
+2° Ciclo|6° Básico|Música|Unidad 2,1kptS9t0Hj6T80kYYsVcmkO02XEkSzVmQ,2° Ciclo,6° Básico,Música,NO,Unidad 2,Material/6° Básico/Música/Unidad 2,activa
+2° Ciclo|6° Básico|Música|Unidad 3,1T6PbWY7mFK-fAQY-iPtQgDYbAhRqwfeK,2° Ciclo,6° Básico,Música,NO,Unidad 3,Material/6° Básico/Música/Unidad 3,activa
+2° Ciclo|6° Básico|Música|Unidad 4,1o_DJcKfnjtBRXI-NOuR1ydcXBpLZYn9v,2° Ciclo,6° Básico,Música,NO,Unidad 4,Material/6° Básico/Música/Unidad 4,activa
+2° Ciclo|6° Básico|Tecnología|,1cesUic-568LjFLRqcN7VnjrkBbs8fQMK,2° Ciclo,6° Básico,Tecnología,NO,,Material/6° Básico/Tecnología,activa
+2° Ciclo|6° Básico|Tecnología|Unidad 1,11bnl4YBFBey_KZ_dKYvhUlkdme9uvHxh,2° Ciclo,6° Básico,Tecnología,NO,Unidad 1,Material/6° Básico/Tecnología/Unidad 1,activa
+2° Ciclo|6° Básico|Tecnología|Unidad 2,1kI30zhtTZZcDyWlsQXbUn96VtH31-nZ-,2° Ciclo,6° Básico,Tecnología,NO,Unidad 2,Material/6° Básico/Tecnología/Unidad 2,activa
+2° Ciclo|6° Básico|Tecnología|Unidad 3,1wkN07Z7j4W8n_SfZsLu9929xwMNdTi27,2° Ciclo,6° Básico,Tecnología,NO,Unidad 3,Material/6° Básico/Tecnología/Unidad 3,activa
+2° Ciclo|6° Básico|Tecnología|Unidad 4,1g4KkO12XUU4AYp2ShmcDAVO-v8_-xMiw,2° Ciclo,6° Básico,Tecnología,NO,Unidad 4,Material/6° Básico/Tecnología/Unidad 4,activa
+2° Ciclo|7° Básico||,1191yNk8GwFQdrpLcsLdQn1O_qrlWb5gF,2° Ciclo,7° Básico,,NO,,Material/7° Básico,activa
+2° Ciclo|7° Básico|Artes Visuales|,1Pu-w_IXiuxmKgt3yp3WB2vE1Mqybr7_P,2° Ciclo,7° Básico,Artes Visuales,NO,,Material/7° Básico/Artes Visuales,activa
+2° Ciclo|7° Básico|Artes Visuales|Unidad 1,1S_abSlEuFHqWPAPh3afHObOkMjpnkZMh,2° Ciclo,7° Básico,Artes Visuales,NO,Unidad 1,Material/7° Básico/Artes Visuales/Unidad 1,activa
+2° Ciclo|7° Básico|Artes Visuales|Unidad 2,1WeMmyIOENX5EpnjZiwxsx2sJv8Hg8Yhd,2° Ciclo,7° Básico,Artes Visuales,NO,Unidad 2,Material/7° Básico/Artes Visuales/Unidad 2,activa
+2° Ciclo|7° Básico|Artes Visuales|Unidad 3,1I537UVH9CXYX75svhtg0lpDEaeSsmEie,2° Ciclo,7° Básico,Artes Visuales,NO,Unidad 3,Material/7° Básico/Artes Visuales/Unidad 3,activa
+2° Ciclo|7° Básico|Artes Visuales|Unidad 4,1YF7FMenEAFdRREj0NnmKnTOv6Aulz8-1,2° Ciclo,7° Básico,Artes Visuales,NO,Unidad 4,Material/7° Básico/Artes Visuales/Unidad 4,activa
+2° Ciclo|7° Básico|Ciencias Naturales|,1LC5jqsNyEdPIOyKxGsi66lUdkfAq_q0d,2° Ciclo,7° Básico,Ciencias Naturales,NO,,Material/7° Básico/Ciencias Naturales,activa
+2° Ciclo|7° Básico|Ciencias Naturales|Unidad 1,1-ghtxL9w913nUyrzaDcRUmIdMrmiKhLH,2° Ciclo,7° Básico,Ciencias Naturales,NO,Unidad 1,Material/7° Básico/Ciencias Naturales/Unidad 1,activa
+2° Ciclo|7° Básico|Ciencias Naturales|Unidad 2,1R89AjvPCF0OzDQPxyY14_nhEoYOncxl2,2° Ciclo,7° Básico,Ciencias Naturales,NO,Unidad 2,Material/7° Básico/Ciencias Naturales/Unidad 2,activa
+2° Ciclo|7° Básico|Ciencias Naturales|Unidad 3,1eTi2EO3qyLOhnDoQY-LWlbArGBYof9LH,2° Ciclo,7° Básico,Ciencias Naturales,NO,Unidad 3,Material/7° Básico/Ciencias Naturales/Unidad 3,activa
+2° Ciclo|7° Básico|Ciencias Naturales|Unidad 4,1aalTD3gJrSu_AXC0mhezlINnrVJbEuuJ,2° Ciclo,7° Básico,Ciencias Naturales,NO,Unidad 4,Material/7° Básico/Ciencias Naturales/Unidad 4,activa
+2° Ciclo|7° Básico|Educación Física y Salud|,1SG5yJCeybCTBLaKCLGjt3F8nBaIq7hrN,2° Ciclo,7° Básico,Educación Física y Salud,NO,,Material/7° Básico/Educación Física y Salud,activa
+2° Ciclo|7° Básico|Educación Física y Salud|Unidad 1,13MSwUvVOYhrXPMVTMpEEhX9mY_-C5Fuj,2° Ciclo,7° Básico,Educación Física y Salud,NO,Unidad 1,Material/7° Básico/Educación Física y Salud/Unidad 1,activa
+2° Ciclo|7° Básico|Educación Física y Salud|Unidad 2,1vCTqSFZoVEXq3roFiC4kuxq8IJs3qRkx,2° Ciclo,7° Básico,Educación Física y Salud,NO,Unidad 2,Material/7° Básico/Educación Física y Salud/Unidad 2,activa
+2° Ciclo|7° Básico|Educación Física y Salud|Unidad 3,1-0Wx5hJGFUDGZSjiMgy6sxTdHXoiLtCy,2° Ciclo,7° Básico,Educación Física y Salud,NO,Unidad 3,Material/7° Básico/Educación Física y Salud/Unidad 3,activa
+2° Ciclo|7° Básico|Educación Física y Salud|Unidad 4,1bWAKbNe36lZUEIiQM-wbiFy0m9Pwm_h9,2° Ciclo,7° Básico,Educación Física y Salud,NO,Unidad 4,Material/7° Básico/Educación Física y Salud/Unidad 4,activa
+"2° Ciclo|7° Básico|Historia, Geografía y Ciencias Sociales|",1Ae_YVusRteVY6tTvMcEjHNosnMF_V_-T,2° Ciclo,7° Básico,"Historia, Geografía y Ciencias Sociales",NO,,"Material/7° Básico/Historia, Geografía y Ciencias Sociales",activa
+"2° Ciclo|7° Básico|Historia, Geografía y Ciencias Sociales|Unidad 1",10LAsYg3dn4KmWh52Wi3WeIUl6Hh9luRY,2° Ciclo,7° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/7° Básico/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"2° Ciclo|7° Básico|Historia, Geografía y Ciencias Sociales|Unidad 2",1RTg_vazHKhicxT9b0HeS5nO6199AT0Qa,2° Ciclo,7° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/7° Básico/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"2° Ciclo|7° Básico|Historia, Geografía y Ciencias Sociales|Unidad 3",1DhrQ1t8r5kRX0LQbyW_5r5RpRBhwaAKS,2° Ciclo,7° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/7° Básico/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"2° Ciclo|7° Básico|Historia, Geografía y Ciencias Sociales|Unidad 4",14rpz4Yzj0NuHWl3RIJdOF23kC0TK_fyz,2° Ciclo,7° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/7° Básico/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+2° Ciclo|7° Básico|Inglés|,10-GBGEOvOeJdz-JDOoU8K-bcFl27zboR,2° Ciclo,7° Básico,Inglés,NO,,Material/7° Básico/Inglés,activa
+2° Ciclo|7° Básico|Inglés|Unidad 1,1TJAVMbngmuHle9YT5_GyJEXaOdPGW5mQ,2° Ciclo,7° Básico,Inglés,NO,Unidad 1,Material/7° Básico/Inglés/Unidad 1,activa
+2° Ciclo|7° Básico|Inglés|Unidad 2,1-mJvx6KqrIHNxbISfRZ6JTx9TtyOXoKB,2° Ciclo,7° Básico,Inglés,NO,Unidad 2,Material/7° Básico/Inglés/Unidad 2,activa
+2° Ciclo|7° Básico|Inglés|Unidad 3,1VraiKkFSD53cWDHMEheu3dPc4MPs8BuF,2° Ciclo,7° Básico,Inglés,NO,Unidad 3,Material/7° Básico/Inglés/Unidad 3,activa
+2° Ciclo|7° Básico|Inglés|Unidad 4,1kUjSRaoflYPJG8_VnTOxHGnN8jf5zAe-,2° Ciclo,7° Básico,Inglés,NO,Unidad 4,Material/7° Básico/Inglés/Unidad 4,activa
+2° Ciclo|7° Básico|Lengua y Literatura|,1wGpzBIULsTYrI2TlhQypiE73zIDLh-UW,2° Ciclo,7° Básico,Lengua y Literatura,NO,,Material/7° Básico/Lengua y Literatura,activa
+2° Ciclo|7° Básico|Lengua y Literatura|Unidad 1,1lPhBRRYcy2lP1siQViXWgxDPkg2BAUqQ,2° Ciclo,7° Básico,Lengua y Literatura,NO,Unidad 1,Material/7° Básico/Lengua y Literatura/Unidad 1,activa
+2° Ciclo|7° Básico|Lengua y Literatura|Unidad 2,1qIqB2aHW2Ntnt8DizmxxdCv66eApz0T8,2° Ciclo,7° Básico,Lengua y Literatura,NO,Unidad 2,Material/7° Básico/Lengua y Literatura/Unidad 2,activa
+2° Ciclo|7° Básico|Lengua y Literatura|Unidad 3,1bTcoqMSrJeW95Zyk6dpSsb58PlIm8IW8,2° Ciclo,7° Básico,Lengua y Literatura,NO,Unidad 3,Material/7° Básico/Lengua y Literatura/Unidad 3,activa
+2° Ciclo|7° Básico|Lengua y Literatura|Unidad 4,1cRs_RB4WWVClfwKt_OBr0M6LTV8zstXK,2° Ciclo,7° Básico,Lengua y Literatura,NO,Unidad 4,Material/7° Básico/Lengua y Literatura/Unidad 4,activa
+2° Ciclo|7° Básico|Matemática|,1tObl6H3V6uI23F3rIgi8172l-3710xuK,2° Ciclo,7° Básico,Matemática,NO,,Material/7° Básico/Matemática,activa
+2° Ciclo|7° Básico|Matemática|Unidad 1,1sFjjyTV-z2VUOBxl9oC73mh2I1cWDSWc,2° Ciclo,7° Básico,Matemática,NO,Unidad 1,Material/7° Básico/Matemática/Unidad 1,activa
+2° Ciclo|7° Básico|Matemática|Unidad 2,1vj3OB9T9-eKdRRkAY13q8D09CUtBm4O5,2° Ciclo,7° Básico,Matemática,NO,Unidad 2,Material/7° Básico/Matemática/Unidad 2,activa
+2° Ciclo|7° Básico|Matemática|Unidad 3,1Buu4G-zpdwud1Q_lRjXnNBWktMr36-kx,2° Ciclo,7° Básico,Matemática,NO,Unidad 3,Material/7° Básico/Matemática/Unidad 3,activa
+2° Ciclo|7° Básico|Matemática|Unidad 4,1Ppds8n6M9Z3Z7YU8WU3pg3cqTwfrR8-u,2° Ciclo,7° Básico,Matemática,NO,Unidad 4,Material/7° Básico/Matemática/Unidad 4,activa
+2° Ciclo|7° Básico|Música|,1yB_60j0DY7HRs_64QLdoCYUggI_WHXi0,2° Ciclo,7° Básico,Música,NO,,Material/7° Básico/Música,activa
+2° Ciclo|7° Básico|Música|Unidad 1,11iTamX6OSC6qZNFGANIHY0hdTt--iofT,2° Ciclo,7° Básico,Música,NO,Unidad 1,Material/7° Básico/Música/Unidad 1,activa
+2° Ciclo|7° Básico|Música|Unidad 2,12GR0udfbqvt0-ozn_JfVLuo7f4vZpUNV,2° Ciclo,7° Básico,Música,NO,Unidad 2,Material/7° Básico/Música/Unidad 2,activa
+2° Ciclo|7° Básico|Música|Unidad 3,1qmzNgYUgHdF-wqo9yOLwNqbrquuU4_0a,2° Ciclo,7° Básico,Música,NO,Unidad 3,Material/7° Básico/Música/Unidad 3,activa
+2° Ciclo|7° Básico|Música|Unidad 4,1eGWncVyEuaIVQ3rg6YOHXKseIQpU9uKN,2° Ciclo,7° Básico,Música,NO,Unidad 4,Material/7° Básico/Música/Unidad 4,activa
+2° Ciclo|7° Básico|Religión|,1rWZG8tHfvPg-8-OLB3REnhIZh-GWOP4m,2° Ciclo,7° Básico,Religión,NO,,Material/7° Básico/Religión,activa
+2° Ciclo|7° Básico|Religión|Unidad 1,14ZFi7wtNS2JcJX9u4eM3IbTdbGK64Vm8,2° Ciclo,7° Básico,Religión,NO,Unidad 1,Material/7° Básico/Religión/Unidad 1,activa
+2° Ciclo|7° Básico|Religión|Unidad 2,1kUUcY--1Fw11HsqYUbww9J5O5mP1mjag,2° Ciclo,7° Básico,Religión,NO,Unidad 2,Material/7° Básico/Religión/Unidad 2,activa
+2° Ciclo|7° Básico|Religión|Unidad 3,1tNhCstqyl0XGrfK9cOJRY-xUM-vJiK74,2° Ciclo,7° Básico,Religión,NO,Unidad 3,Material/7° Básico/Religión/Unidad 3,activa
+2° Ciclo|7° Básico|Religión|Unidad 4,1xXbB9KzawQAMc7EQonMYePic_Wo75M2d,2° Ciclo,7° Básico,Religión,NO,Unidad 4,Material/7° Básico/Religión/Unidad 4,activa
+2° Ciclo|7° Básico|Tecnología|,1raaf1oGmKBsX7HYMpVm2kbSgzM9rbD5X,2° Ciclo,7° Básico,Tecnología,NO,,Material/7° Básico/Tecnología,activa
+2° Ciclo|7° Básico|Tecnología|Unidad 1,1H7MokXJtMgvjxvzixqOQffN80tHFjYkX,2° Ciclo,7° Básico,Tecnología,NO,Unidad 1,Material/7° Básico/Tecnología/Unidad 1,activa
+2° Ciclo|7° Básico|Tecnología|Unidad 2,1osAWGVyAV2Rvyhf96RGOcPnuoMMB8Sn6,2° Ciclo,7° Básico,Tecnología,NO,Unidad 2,Material/7° Básico/Tecnología/Unidad 2,activa
+2° Ciclo|7° Básico|Tecnología|Unidad 3,10DdHIe4vuXfPXH-X_RnhTjK2d0mdC1op,2° Ciclo,7° Básico,Tecnología,NO,Unidad 3,Material/7° Básico/Tecnología/Unidad 3,activa
+2° Ciclo|7° Básico|Tecnología|Unidad 4,1i2AN5xYJ-r9IrmcZGDCITV6PvsKa7RV7,2° Ciclo,7° Básico,Tecnología,NO,Unidad 4,Material/7° Básico/Tecnología/Unidad 4,activa
+2° Ciclo|8° Básico||,1KcN47_flp8We9vBL6tBO5yCyq31saFZ2,2° Ciclo,8° Básico,,NO,,Material/8° Básico,activa
+2° Ciclo|8° Básico|Artes Visuales|,17icXfnxYDaVgJ4nkJ0-VwrAXmz1yBYIj,2° Ciclo,8° Básico,Artes Visuales,NO,,Material/8° Básico/Artes Visuales,activa
+2° Ciclo|8° Básico|Artes Visuales|Unidad 1,1BpkRtSROr-G6VK-b43SC-3p90Rq1wnyS,2° Ciclo,8° Básico,Artes Visuales,NO,Unidad 1,Material/8° Básico/Artes Visuales/Unidad 1,activa
+2° Ciclo|8° Básico|Artes Visuales|Unidad 2,1FLh-TKNZFF3O1Z2ZNMBeIF3Dw_mNwDyB,2° Ciclo,8° Básico,Artes Visuales,NO,Unidad 2,Material/8° Básico/Artes Visuales/Unidad 2,activa
+2° Ciclo|8° Básico|Artes Visuales|Unidad 3,1mLTilAuOV4G7Qnu9yBE0_PUszNtJwLdr,2° Ciclo,8° Básico,Artes Visuales,NO,Unidad 3,Material/8° Básico/Artes Visuales/Unidad 3,activa
+2° Ciclo|8° Básico|Artes Visuales|Unidad 4,1nXARJP6EvOr8QieCQj_o67sUxVyKXZ70,2° Ciclo,8° Básico,Artes Visuales,NO,Unidad 4,Material/8° Básico/Artes Visuales/Unidad 4,activa
+2° Ciclo|8° Básico|Ciencias Naturales|,1szjUpESgHJN4xu03pB_L6EPlnGlF7Lbp,2° Ciclo,8° Básico,Ciencias Naturales,NO,,Material/8° Básico/Ciencias Naturales,activa
+2° Ciclo|8° Básico|Ciencias Naturales|Unidad 1,1pRfDx9aWOBw88igzJ67SnIJFloTqnwH2,2° Ciclo,8° Básico,Ciencias Naturales,NO,Unidad 1,Material/8° Básico/Ciencias Naturales/Unidad 1,activa
+2° Ciclo|8° Básico|Ciencias Naturales|Unidad 2,1c-83_NJpfGnv33AcORikH8Ed9TWYSuAF,2° Ciclo,8° Básico,Ciencias Naturales,NO,Unidad 2,Material/8° Básico/Ciencias Naturales/Unidad 2,activa
+2° Ciclo|8° Básico|Ciencias Naturales|Unidad 3,1krTJlWl7zP26ebpYy2a2rmCulTyu_ks9,2° Ciclo,8° Básico,Ciencias Naturales,NO,Unidad 3,Material/8° Básico/Ciencias Naturales/Unidad 3,activa
+2° Ciclo|8° Básico|Ciencias Naturales|Unidad 4,1V2S-8P1gNYZWZtQtXfxU6B5rP_LB0miC,2° Ciclo,8° Básico,Ciencias Naturales,NO,Unidad 4,Material/8° Básico/Ciencias Naturales/Unidad 4,activa
+2° Ciclo|8° Básico|Educación Física y Salud|,1Ls2PRv1hXL6Ns0HxRRL7SZPdZ_XAmC25,2° Ciclo,8° Básico,Educación Física y Salud,NO,,Material/8° Básico/Educación Física y Salud,activa
+2° Ciclo|8° Básico|Educación Física y Salud|Unidad 1,1Cj6PbJAwfp_RCIzeIy07hTaB6t8EwM17,2° Ciclo,8° Básico,Educación Física y Salud,NO,Unidad 1,Material/8° Básico/Educación Física y Salud/Unidad 1,activa
+2° Ciclo|8° Básico|Educación Física y Salud|Unidad 2,180MXb5fLKb_GtJFlHSrXIlFJsKeVVqwh,2° Ciclo,8° Básico,Educación Física y Salud,NO,Unidad 2,Material/8° Básico/Educación Física y Salud/Unidad 2,activa
+2° Ciclo|8° Básico|Educación Física y Salud|Unidad 3,1SrVo0D7OiwnQYPok_uBFOXssEO6dnphf,2° Ciclo,8° Básico,Educación Física y Salud,NO,Unidad 3,Material/8° Básico/Educación Física y Salud/Unidad 3,activa
+2° Ciclo|8° Básico|Educación Física y Salud|Unidad 4,1BYZdLWgZYcy2BHTjA56zA5sWRoNbgquK,2° Ciclo,8° Básico,Educación Física y Salud,NO,Unidad 4,Material/8° Básico/Educación Física y Salud/Unidad 4,activa
+"2° Ciclo|8° Básico|Historia, Geografía y Ciencias Sociales|",1DAw8FiV54UZ5tmNzXTk4Dvj03qKCu12Q,2° Ciclo,8° Básico,"Historia, Geografía y Ciencias Sociales",NO,,"Material/8° Básico/Historia, Geografía y Ciencias Sociales",activa
+"2° Ciclo|8° Básico|Historia, Geografía y Ciencias Sociales|Unidad 1",1bbfVh4t65nVnE0RaqXVHlhEn79NM85Qz,2° Ciclo,8° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/8° Básico/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"2° Ciclo|8° Básico|Historia, Geografía y Ciencias Sociales|Unidad 2",1P06Fwt4QrMEFyciCMBv6AsfoCDhiF85n,2° Ciclo,8° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/8° Básico/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"2° Ciclo|8° Básico|Historia, Geografía y Ciencias Sociales|Unidad 3",1tBNLn5Qlpl62_n7oxCASw5D3TOVMC2PC,2° Ciclo,8° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/8° Básico/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"2° Ciclo|8° Básico|Historia, Geografía y Ciencias Sociales|Unidad 4",1ATbkC-C-gLM5OXg1gzixdlmLfidiBv3p,2° Ciclo,8° Básico,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/8° Básico/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+2° Ciclo|8° Básico|Inglés|,1-p7tDe7EQbwsgB8VMzmb_iQ9i8sM8t46,2° Ciclo,8° Básico,Inglés,NO,,Material/8° Básico/Inglés,activa
+2° Ciclo|8° Básico|Inglés|Unidad 1,1O-Wc4zhNal9F-pn2mWdVT87kfoNrOYJB,2° Ciclo,8° Básico,Inglés,NO,Unidad 1,Material/8° Básico/Inglés/Unidad 1,activa
+2° Ciclo|8° Básico|Inglés|Unidad 2,1gCWLAbBdqmpTJSpZ3w9gLbOeQSziGAp7,2° Ciclo,8° Básico,Inglés,NO,Unidad 2,Material/8° Básico/Inglés/Unidad 2,activa
+2° Ciclo|8° Básico|Inglés|Unidad 3,1pZeHzTeFz90fKvfMoTO0DadiIM9JQWdx,2° Ciclo,8° Básico,Inglés,NO,Unidad 3,Material/8° Básico/Inglés/Unidad 3,activa
+2° Ciclo|8° Básico|Inglés|Unidad 4,1I2rhU30eVR-IdWjEpZj_IOjI3DabnYM9,2° Ciclo,8° Básico,Inglés,NO,Unidad 4,Material/8° Básico/Inglés/Unidad 4,activa
+2° Ciclo|8° Básico|Lengua y Literatura|,1o-4LzgwTatLbz04KEX6WNO5qga5iaqPM,2° Ciclo,8° Básico,Lengua y Literatura,NO,,Material/8° Básico/Lengua y Literatura,activa
+2° Ciclo|8° Básico|Lengua y Literatura|Unidad 1,1-lJwknrVLSaYOL_6vqi8u8-1RMH9esVC,2° Ciclo,8° Básico,Lengua y Literatura,NO,Unidad 1,Material/8° Básico/Lengua y Literatura/Unidad 1,activa
+2° Ciclo|8° Básico|Lengua y Literatura|Unidad 2,10EayZ76eAlyTpNdNCtsNIgiwmKyxppL5,2° Ciclo,8° Básico,Lengua y Literatura,NO,Unidad 2,Material/8° Básico/Lengua y Literatura/Unidad 2,activa
+2° Ciclo|8° Básico|Lengua y Literatura|Unidad 3,1PSeZcP3LqDByOPWPM0mHISKdOM5ypfcL,2° Ciclo,8° Básico,Lengua y Literatura,NO,Unidad 3,Material/8° Básico/Lengua y Literatura/Unidad 3,activa
+2° Ciclo|8° Básico|Lengua y Literatura|Unidad 4,18cHaIpGnuCyWFRC4jS49NNClOlzE6h_z,2° Ciclo,8° Básico,Lengua y Literatura,NO,Unidad 4,Material/8° Básico/Lengua y Literatura/Unidad 4,activa
+2° Ciclo|8° Básico|Matemática|,1wFy6U9P5MBVRBTm-IsjIm8jksMowGDI2,2° Ciclo,8° Básico,Matemática,NO,,Material/8° Básico/Matemática,activa
+2° Ciclo|8° Básico|Matemática|Unidad 1,1vJBH2t_vIK_Xhu36tp6nCX0URQsSM3qE,2° Ciclo,8° Básico,Matemática,NO,Unidad 1,Material/8° Básico/Matemática/Unidad 1,activa
+2° Ciclo|8° Básico|Matemática|Unidad 2,1LFxOGEaAmgV6PKsrO34C5a8Jfkkhgh6x,2° Ciclo,8° Básico,Matemática,NO,Unidad 2,Material/8° Básico/Matemática/Unidad 2,activa
+2° Ciclo|8° Básico|Matemática|Unidad 3,1ieMXotk51nH8LL6sBn_9ryE7Dl6WZcsb,2° Ciclo,8° Básico,Matemática,NO,Unidad 3,Material/8° Básico/Matemática/Unidad 3,activa
+2° Ciclo|8° Básico|Matemática|Unidad 4,1cwainCt0iobANtuWGCigRpIdK2evn7n2,2° Ciclo,8° Básico,Matemática,NO,Unidad 4,Material/8° Básico/Matemática/Unidad 4,activa
+2° Ciclo|8° Básico|Música|,1T-vwMy782tvhzNFyWzkNFDnUQLNxFeLm,2° Ciclo,8° Básico,Música,NO,,Material/8° Básico/Música,activa
+2° Ciclo|8° Básico|Música|Unidad 1,1rsYGH-6atqhUoPkOBRrf0soYcm1LHCbO,2° Ciclo,8° Básico,Música,NO,Unidad 1,Material/8° Básico/Música/Unidad 1,activa
+2° Ciclo|8° Básico|Música|Unidad 2,1DqWlT3mvQE42euyhrkC4HSnP6Bl6Hqm6,2° Ciclo,8° Básico,Música,NO,Unidad 2,Material/8° Básico/Música/Unidad 2,activa
+2° Ciclo|8° Básico|Música|Unidad 3,1RoKwBcWHLTErkZ0MnSCIBhUkw8q37EN2,2° Ciclo,8° Básico,Música,NO,Unidad 3,Material/8° Básico/Música/Unidad 3,activa
+2° Ciclo|8° Básico|Música|Unidad 4,1JkyKqM2s5Yt1iN0R8Wyq6oJeyRJyXLhN,2° Ciclo,8° Básico,Música,NO,Unidad 4,Material/8° Básico/Música/Unidad 4,activa
+2° Ciclo|8° Básico|Religión|,18EVx6BTi6p6KcNpO7nhyr49VPDoH0HJj,2° Ciclo,8° Básico,Religión,NO,,Material/8° Básico/Religión,activa
+2° Ciclo|8° Básico|Religión|Unidad 1,1a5KB7jFqJpvOMgYLVvI0upS1D7Ks6O9p,2° Ciclo,8° Básico,Religión,NO,Unidad 1,Material/8° Básico/Religión/Unidad 1,activa
+2° Ciclo|8° Básico|Religión|Unidad 2,1OoolJh-FsC5ybFVpUv_BBsMrYu0tw-rs,2° Ciclo,8° Básico,Religión,NO,Unidad 2,Material/8° Básico/Religión/Unidad 2,activa
+2° Ciclo|8° Básico|Religión|Unidad 3,1TBlE3szIb2WDDSQqtgP2W0_8vz39rUQV,2° Ciclo,8° Básico,Religión,NO,Unidad 3,Material/8° Básico/Religión/Unidad 3,activa
+2° Ciclo|8° Básico|Religión|Unidad 4,119hUW-LeIxIeyRgoJmPx4laVbyzEBrIH,2° Ciclo,8° Básico,Religión,NO,Unidad 4,Material/8° Básico/Religión/Unidad 4,activa
+2° Ciclo|8° Básico|Tecnología|,1QiLhvsC6Bs99z6I-6hcAKpYCDLHcmEnE,2° Ciclo,8° Básico,Tecnología,NO,,Material/8° Básico/Tecnología,activa
+2° Ciclo|8° Básico|Tecnología|Unidad 1,1BSaf0mvEgJxkvVuSnWJ2q13xNfrFm_KZ,2° Ciclo,8° Básico,Tecnología,NO,Unidad 1,Material/8° Básico/Tecnología/Unidad 1,activa
+2° Ciclo|8° Básico|Tecnología|Unidad 2,1Chr1Wb_iaHSe6otPHhXu-Q-Dr3OLj5oc,2° Ciclo,8° Básico,Tecnología,NO,Unidad 2,Material/8° Básico/Tecnología/Unidad 2,activa
+2° Ciclo|8° Básico|Tecnología|Unidad 3,1FxdzGXSqmXneAH2LcFMq_iVh_TpnJX7R,2° Ciclo,8° Básico,Tecnología,NO,Unidad 3,Material/8° Básico/Tecnología/Unidad 3,activa
+2° Ciclo|8° Básico|Tecnología|Unidad 4,1UGOZW3ckf83P4lhoQ_kDZw5nb2AvQUcK,2° Ciclo,8° Básico,Tecnología,NO,Unidad 4,Material/8° Básico/Tecnología/Unidad 4,activa
+2° Ciclo|8° Básico||Unidad 1,10cK2ZHf_IHaLh-h1oUTjI4TXoBfJFZkq,2° Ciclo,8° Básico,,NO,Unidad 1,Material/8° Básico/Unidad 1,legacy_migrar
+2° Ciclo|Transversal y Gestión|Transversal 2° Ciclo y Gestión|,16SA2JFpWLHLt_BU53N9X-0Pn0-ltFQO6,2° Ciclo,Transversal y Gestión,Transversal 2° Ciclo y Gestión,NO,,Material/Transversal y Gestión/Transversal 2° Ciclo y Gestión,activa
+Enseñanza Media|||,1xw20x9I5jbkHiRSrDEIB1PMBI3KTL_tu,Enseñanza Media,,,NO,,Material,activa
+Enseñanza Media|1° Medio||,1mMYBa8nIYnwIV0y21wMM04upuznOKn5f,Enseñanza Media,1° Medio,,NO,,Material/1° Medio,activa
+Enseñanza Media|1° Medio|Biología|,1c0Qr0Ed8beyRpib_pFZhSvGEHlIkmYn6,Enseñanza Media,1° Medio,Biología,NO,,Material/1° Medio/Biología,activa
+Enseñanza Media|1° Medio|Biología|Unidad 1,1aF_dv4G2oblPK7T_8DdOfnql2cpJfVvS,Enseñanza Media,1° Medio,Biología,NO,Unidad 1,Material/1° Medio/Biología/Unidad 1,activa
+Enseñanza Media|1° Medio|Biología|Unidad 2,1W1f0TNA0e7wKhy2dwCdio1IT_hD_llL_,Enseñanza Media,1° Medio,Biología,NO,Unidad 2,Material/1° Medio/Biología/Unidad 2,activa
+Enseñanza Media|1° Medio|Biología|Unidad 3,1D1gZOUp3oiwEYLbJFS_oMI7L7HDNtXJ-,Enseñanza Media,1° Medio,Biología,NO,Unidad 3,Material/1° Medio/Biología/Unidad 3,activa
+Enseñanza Media|1° Medio|Biología|Unidad 4,1cbpWtNAvyt29jhzT5IsmS47YvzHw4nIc,Enseñanza Media,1° Medio,Biología,NO,Unidad 4,Material/1° Medio/Biología/Unidad 4,activa
+Enseñanza Media|1° Medio|Educación Física y Salud|,1yNf1s7f8Mn8D21G3EiQZ1AAv9TOJ86bY,Enseñanza Media,1° Medio,Educación Física y Salud,NO,,Material/1° Medio/Educación Física y Salud,activa
+Enseñanza Media|1° Medio|Educación Física y Salud|Unidad 1,1Pu1EelvkbLBWfFKPN3aSQ8tT64VvS63r,Enseñanza Media,1° Medio,Educación Física y Salud,NO,Unidad 1,Material/1° Medio/Educación Física y Salud/Unidad 1,activa
+Enseñanza Media|1° Medio|Educación Física y Salud|Unidad 2,106OOz5cVwDrlESxa-41YtCHVHBY6SPXk,Enseñanza Media,1° Medio,Educación Física y Salud,NO,Unidad 2,Material/1° Medio/Educación Física y Salud/Unidad 2,activa
+Enseñanza Media|1° Medio|Educación Física y Salud|Unidad 3,1iZkY9mfWHMNraaWIi5KV4ZbLvZuf8Bs9,Enseñanza Media,1° Medio,Educación Física y Salud,NO,Unidad 3,Material/1° Medio/Educación Física y Salud/Unidad 3,activa
+Enseñanza Media|1° Medio|Educación Física y Salud|Unidad 4,12EWmyJrIuhTqZMBPNgWzhMbQcIikLEyL,Enseñanza Media,1° Medio,Educación Física y Salud,NO,Unidad 4,Material/1° Medio/Educación Física y Salud/Unidad 4,activa
+Enseñanza Media|1° Medio|Física|,1B7Zw_ZI7bKeBdpAH_Mr-gLK3eLlg42W4,Enseñanza Media,1° Medio,Física,NO,,Material/1° Medio/Física,activa
+Enseñanza Media|1° Medio|Física|Unidad 1,17C6f41ygj6ZDdWz7vdQyuDAo8kUd3N-i,Enseñanza Media,1° Medio,Física,NO,Unidad 1,Material/1° Medio/Física/Unidad 1,activa
+Enseñanza Media|1° Medio|Física|Unidad 2,1neVr4APgwA7qnYWR5xcsYZ_UyqM66f0a,Enseñanza Media,1° Medio,Física,NO,Unidad 2,Material/1° Medio/Física/Unidad 2,activa
+Enseñanza Media|1° Medio|Física|Unidad 3,1yz7CJhiAJIwqG3Pu3vglRqzriiBE5kGT,Enseñanza Media,1° Medio,Física,NO,Unidad 3,Material/1° Medio/Física/Unidad 3,activa
+Enseñanza Media|1° Medio|Física|Unidad 4,1LjnZjR-HyInf3hJ_eHve9NzvHypNWMmb,Enseñanza Media,1° Medio,Física,NO,Unidad 4,Material/1° Medio/Física/Unidad 4,activa
+"Enseñanza Media|1° Medio|Historia, Geografía y Ciencias Sociales|",1I76AFyz1cHFNEjlwP9q7QZPWzhl0yD7M,Enseñanza Media,1° Medio,"Historia, Geografía y Ciencias Sociales",NO,,"Material/1° Medio/Historia, Geografía y Ciencias Sociales",activa
+"Enseñanza Media|1° Medio|Historia, Geografía y Ciencias Sociales|Unidad 1",1yokYoQVpjkJuvpnfnVG7BRpx4duHL5HC,Enseñanza Media,1° Medio,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/1° Medio/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"Enseñanza Media|1° Medio|Historia, Geografía y Ciencias Sociales|Unidad 2",1g5XAbrj1Qqi98qo9KQYzgPGUx8x7Jl-b,Enseñanza Media,1° Medio,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/1° Medio/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"Enseñanza Media|1° Medio|Historia, Geografía y Ciencias Sociales|Unidad 3",11EKTI0gRnnhyvQLXYmsgx-OEH2lFAALF,Enseñanza Media,1° Medio,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/1° Medio/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"Enseñanza Media|1° Medio|Historia, Geografía y Ciencias Sociales|Unidad 4",1Q5zwo5UAct36cIZwG6q0-ilbtemHPJRn,Enseñanza Media,1° Medio,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/1° Medio/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+Enseñanza Media|1° Medio|Inglés|,1nKBUmAHE7sEOy6TWeXg_Cu9yjU_h4mak,Enseñanza Media,1° Medio,Inglés,NO,,Material/1° Medio/Inglés,activa
+Enseñanza Media|1° Medio|Inglés|Unidad 1,1Sy-B7X8k96IVcbz1Ayrs6esaAwWdSiqQ,Enseñanza Media,1° Medio,Inglés,NO,Unidad 1,Material/1° Medio/Inglés/Unidad 1,activa
+Enseñanza Media|1° Medio|Inglés|Unidad 2,1kDf_uUcBeGufi_sj0NwuxMHB8vr7QZBR,Enseñanza Media,1° Medio,Inglés,NO,Unidad 2,Material/1° Medio/Inglés/Unidad 2,activa
+Enseñanza Media|1° Medio|Inglés|Unidad 3,1oQjVpMORB5bz_xDfsYmToOftSDgvaYBm,Enseñanza Media,1° Medio,Inglés,NO,Unidad 3,Material/1° Medio/Inglés/Unidad 3,activa
+Enseñanza Media|1° Medio|Inglés|Unidad 4,1uKKcKlrIwwGR-lzJyrouRXIO2najwldf,Enseñanza Media,1° Medio,Inglés,NO,Unidad 4,Material/1° Medio/Inglés/Unidad 4,activa
+Enseñanza Media|1° Medio|Lengua y Literatura|,1MKQUxdD4ugqCrv6W0NvCtPg0-v9HaYOg,Enseñanza Media,1° Medio,Lengua y Literatura,NO,,Material/1° Medio/Lengua y Literatura,activa
+Enseñanza Media|1° Medio|Lengua y Literatura|Unidad 1,1U1AgLtw0e0EKGMeGmnc2c0P2gxd2N02Y,Enseñanza Media,1° Medio,Lengua y Literatura,NO,Unidad 1,Material/1° Medio/Lengua y Literatura/Unidad 1,activa
+Enseñanza Media|1° Medio|Lengua y Literatura|Unidad 2,138D5x0l7-Ht97Mo05DiL6-LQBTg0WKtG,Enseñanza Media,1° Medio,Lengua y Literatura,NO,Unidad 2,Material/1° Medio/Lengua y Literatura/Unidad 2,activa
+Enseñanza Media|1° Medio|Lengua y Literatura|Unidad 3,1aB669FAZ417dYsLvXw7Tq_Mj6SgCC9XX,Enseñanza Media,1° Medio,Lengua y Literatura,NO,Unidad 3,Material/1° Medio/Lengua y Literatura/Unidad 3,activa
+Enseñanza Media|1° Medio|Lengua y Literatura|Unidad 4,12RxICvjZWJKiGkw-LuGLoATbqP5AaYw1,Enseñanza Media,1° Medio,Lengua y Literatura,NO,Unidad 4,Material/1° Medio/Lengua y Literatura/Unidad 4,activa
+Enseñanza Media|1° Medio|Matemática|,1kAt-9qvdWBnQ7tP05Jo5xcTrUinRckA4,Enseñanza Media,1° Medio,Matemática,NO,,Material/1° Medio/Matemática,activa
+Enseñanza Media|1° Medio|Matemática|Unidad 1,12VIZcbd5zpgQnIFjJFmUdM3i0iJ5Lv0C,Enseñanza Media,1° Medio,Matemática,NO,Unidad 1,Material/1° Medio/Matemática/Unidad 1,activa
+Enseñanza Media|1° Medio|Matemática|Unidad 2,1qhAcBAouEAFHlrfotCi9TbCvwqOdkdF1,Enseñanza Media,1° Medio,Matemática,NO,Unidad 2,Material/1° Medio/Matemática/Unidad 2,activa
+Enseñanza Media|1° Medio|Matemática|Unidad 3,1gfcllWGOv91y5nkiYW7ap3cxewf03Lqz,Enseñanza Media,1° Medio,Matemática,NO,Unidad 3,Material/1° Medio/Matemática/Unidad 3,activa
+Enseñanza Media|1° Medio|Matemática|Unidad 4,1T8iHVP_5fNeeYazcydijUKzYWpxN5J65,Enseñanza Media,1° Medio,Matemática,NO,Unidad 4,Material/1° Medio/Matemática/Unidad 4,activa
+Enseñanza Media|1° Medio|Orientación|,1QRYuJGnOf3ebEA182F_2DLWyjW-oNlG2,Enseñanza Media,1° Medio,Orientación,NO,,Material/1° Medio/Orientación,activa
+Enseñanza Media|1° Medio|Orientación|Unidad 1,1Mi6dUGYV9dhectxIz7sKWlpmfmo1Nixm,Enseñanza Media,1° Medio,Orientación,NO,Unidad 1,Material/1° Medio/Orientación/Unidad 1,activa
+Enseñanza Media|1° Medio|Química|,1zHHrecAi1J9bFwNbH8UMgKeSGFPbJ4JO,Enseñanza Media,1° Medio,Química,NO,,Material/1° Medio/Química,activa
+Enseñanza Media|1° Medio|Química|Unidad 1,13eRerlidAdi78uTzgRGTLs0pKpsQPJrd,Enseñanza Media,1° Medio,Química,NO,Unidad 1,Material/1° Medio/Química/Unidad 1,activa
+Enseñanza Media|1° Medio|Química|Unidad 2,1qu_KvIomwbnve-veRMlGvqF_SG-wFpwV,Enseñanza Media,1° Medio,Química,NO,Unidad 2,Material/1° Medio/Química/Unidad 2,activa
+Enseñanza Media|1° Medio|Química|Unidad 3,1NF3CRPuIYClVMgbRO0Dx-D5B9ae9mqFB,Enseñanza Media,1° Medio,Química,NO,Unidad 3,Material/1° Medio/Química/Unidad 3,activa
+Enseñanza Media|1° Medio|Química|Unidad 4,1aBDBb2GuN9AK65fI5QRoAYw9d4Aujshp,Enseñanza Media,1° Medio,Química,NO,Unidad 4,Material/1° Medio/Química/Unidad 4,activa
+Enseñanza Media|1° Medio|Religión|,1VDuKhZOrLVSWaLoQMSf7doi3DLaxL6Bx,Enseñanza Media,1° Medio,Religión,NO,,Material/1° Medio/Religión,activa
+Enseñanza Media|1° Medio|Religión|Unidad 1,1aL6lpcRhz2ZATNk2WNIT3xVeLh9SxJ8a,Enseñanza Media,1° Medio,Religión,NO,Unidad 1,Material/1° Medio/Religión/Unidad 1,activa
+Enseñanza Media|1° Medio|Religión|Unidad 2,19I5a7rxTUANrxvScJ2jUMAbXfx8MxEfx,Enseñanza Media,1° Medio,Religión,NO,Unidad 2,Material/1° Medio/Religión/Unidad 2,activa
+Enseñanza Media|1° Medio|Religión|Unidad 3,1UeBHZQ1GwcYwgq4cbUPqEPK9S5QYM9ye,Enseñanza Media,1° Medio,Religión,NO,Unidad 3,Material/1° Medio/Religión/Unidad 3,activa
+Enseñanza Media|1° Medio|Religión|Unidad 4,1TRX4T94airxUgIGM46AFJRnI1KGywC8c,Enseñanza Media,1° Medio,Religión,NO,Unidad 4,Material/1° Medio/Religión/Unidad 4,activa
+Enseñanza Media|1° Medio||Unidad 1,1aRii6DeLsMWe7I7V6y1FkTLNEFNEGais,Enseñanza Media,1° Medio,,NO,Unidad 1,Material/1° Medio/Unidad 1,legacy_migrar
+Enseñanza Media|2° Medio||,1Cl_e5XeP5LhiTWnhHYBLLne1yvIkiDYa,Enseñanza Media,2° Medio,,NO,,Material/2° Medio,activa
+Enseñanza Media|2° Medio|Artes Visuales|,1ql9CRcMQNh5Rl-sDF7r5Qm9BL8lVd_F3,Enseñanza Media,2° Medio,Artes Visuales,NO,,Material/2° Medio/Artes Visuales,activa
+Enseñanza Media|2° Medio|Artes Visuales|Unidad 1,1DjIYQXSBTkUc4isG39__Pe18vbo_3pSb,Enseñanza Media,2° Medio,Artes Visuales,NO,Unidad 1,Material/2° Medio/Artes Visuales/Unidad 1,activa
+Enseñanza Media|2° Medio|Artes Visuales|Unidad 2,1pH4J30Y4F0pAd0wDuqpoCTh49Kk1bsnW,Enseñanza Media,2° Medio,Artes Visuales,NO,Unidad 2,Material/2° Medio/Artes Visuales/Unidad 2,activa
+Enseñanza Media|2° Medio|Artes Visuales|Unidad 3,1cwggmvJAfMEW_-HQzdIrkDklJ3_tAvpQ,Enseñanza Media,2° Medio,Artes Visuales,NO,Unidad 3,Material/2° Medio/Artes Visuales/Unidad 3,activa
+Enseñanza Media|2° Medio|Artes Visuales|Unidad 4,1w8_hFgYlzOBDtLJXkemmVbBn81M1s6mI,Enseñanza Media,2° Medio,Artes Visuales,NO,Unidad 4,Material/2° Medio/Artes Visuales/Unidad 4,activa
+Enseñanza Media|2° Medio|Biología|,1yJgdDtpwSNZBpsu0xHXRDlyOSYp4SNgb,Enseñanza Media,2° Medio,Biología,NO,,Material/2° Medio/Biología,activa
+Enseñanza Media|2° Medio|Biología|Unidad 1,13aZzQZz1GJ-ZfZWb_c7JVhzaWs4xf6D_,Enseñanza Media,2° Medio,Biología,NO,Unidad 1,Material/2° Medio/Biología/Unidad 1,activa
+Enseñanza Media|2° Medio|Biología|Unidad 2,1O7Yg8Pon07bFKlBaBar1-r7UcnnBTnpG,Enseñanza Media,2° Medio,Biología,NO,Unidad 2,Material/2° Medio/Biología/Unidad 2,activa
+Enseñanza Media|2° Medio|Biología|Unidad 3,1jZNCv2jsPuTQtRc4U0ey3ok-S-HnRpaq,Enseñanza Media,2° Medio,Biología,NO,Unidad 3,Material/2° Medio/Biología/Unidad 3,activa
+Enseñanza Media|2° Medio|Biología|Unidad 4,1_77yRdUHsBzcf9753-fXx3xdzKDGu4tV,Enseñanza Media,2° Medio,Biología,NO,Unidad 4,Material/2° Medio/Biología/Unidad 4,activa
+Enseñanza Media|2° Medio|Educación Física y Salud|,1_VE62aznJCw40ZJhQkTd4cYXPkuwmap8,Enseñanza Media,2° Medio,Educación Física y Salud,NO,,Material/2° Medio/Educación Física y Salud,activa
+Enseñanza Media|2° Medio|Educación Física y Salud|Unidad 1,1LOmqPAHUb4V4CNBGOTGn-KtxLU7VoF8J,Enseñanza Media,2° Medio,Educación Física y Salud,NO,Unidad 1,Material/2° Medio/Educación Física y Salud/Unidad 1,activa
+Enseñanza Media|2° Medio|Educación Física y Salud|Unidad 2,1lvINCuhVE6aTpGwDhEDtV_2ESBG_Maxd,Enseñanza Media,2° Medio,Educación Física y Salud,NO,Unidad 2,Material/2° Medio/Educación Física y Salud/Unidad 2,activa
+Enseñanza Media|2° Medio|Educación Física y Salud|Unidad 3,1P0R93urjiccpotL9JhoTVYXWV-y66syN,Enseñanza Media,2° Medio,Educación Física y Salud,NO,Unidad 3,Material/2° Medio/Educación Física y Salud/Unidad 3,activa
+Enseñanza Media|2° Medio|Educación Física y Salud|Unidad 4,1ujqJf34uSUKYLwULnBZZWyHKN-pHWFX2,Enseñanza Media,2° Medio,Educación Física y Salud,NO,Unidad 4,Material/2° Medio/Educación Física y Salud/Unidad 4,activa
+Enseñanza Media|2° Medio|Física|,1_EPgCFW_VyxrGNnR8JwLUHmeuwtenIAg,Enseñanza Media,2° Medio,Física,NO,,Material/2° Medio/Física,activa
+Enseñanza Media|2° Medio|Física|Unidad 1,1xo9NDIaIxBhyUv7ZPKXi-G7j_97LhI6W,Enseñanza Media,2° Medio,Física,NO,Unidad 1,Material/2° Medio/Física/Unidad 1,activa
+Enseñanza Media|2° Medio|Física|Unidad 2,1Oto9UrPfPeCRXAuVjK7n3YAbxry3YVoR,Enseñanza Media,2° Medio,Física,NO,Unidad 2,Material/2° Medio/Física/Unidad 2,activa
+Enseñanza Media|2° Medio|Física|Unidad 3,1DbmaTGp8WfNVvjLda5sBCW8nTV2oWxy9,Enseñanza Media,2° Medio,Física,NO,Unidad 3,Material/2° Medio/Física/Unidad 3,activa
+Enseñanza Media|2° Medio|Física|Unidad 4,1a1orFhcX1vSswJErNV7qJGPwH_r7RyPp,Enseñanza Media,2° Medio,Física,NO,Unidad 4,Material/2° Medio/Física/Unidad 4,activa
+"Enseñanza Media|2° Medio|Historia, Geografía y Ciencias Sociales|",1z9dcJLFxpErEhU5sFznSSkuq9n5Jxk68,Enseñanza Media,2° Medio,"Historia, Geografía y Ciencias Sociales",NO,,"Material/2° Medio/Historia, Geografía y Ciencias Sociales",activa
+"Enseñanza Media|2° Medio|Historia, Geografía y Ciencias Sociales|Unidad 1",1K6SvWPh2qxQgQvLoxcfh0y2EI-U2sJwR,Enseñanza Media,2° Medio,"Historia, Geografía y Ciencias Sociales",NO,Unidad 1,"Material/2° Medio/Historia, Geografía y Ciencias Sociales/Unidad 1",activa
+"Enseñanza Media|2° Medio|Historia, Geografía y Ciencias Sociales|Unidad 2",1TQ-B7qSrJ2C2mg87hC0hutYGJhzMIqnQ,Enseñanza Media,2° Medio,"Historia, Geografía y Ciencias Sociales",NO,Unidad 2,"Material/2° Medio/Historia, Geografía y Ciencias Sociales/Unidad 2",activa
+"Enseñanza Media|2° Medio|Historia, Geografía y Ciencias Sociales|Unidad 3",1uSHCqJLDm9IciZC1_wP99FHJ_7yOgtV6,Enseñanza Media,2° Medio,"Historia, Geografía y Ciencias Sociales",NO,Unidad 3,"Material/2° Medio/Historia, Geografía y Ciencias Sociales/Unidad 3",activa
+"Enseñanza Media|2° Medio|Historia, Geografía y Ciencias Sociales|Unidad 4",1ZNtbrh8aI544-OpMHXobx72YraIAUgMc,Enseñanza Media,2° Medio,"Historia, Geografía y Ciencias Sociales",NO,Unidad 4,"Material/2° Medio/Historia, Geografía y Ciencias Sociales/Unidad 4",activa
+Enseñanza Media|2° Medio|Inglés|,1E_J1RWIBzrHuQNYkh7eYYg4-3RcVTlwn,Enseñanza Media,2° Medio,Inglés,NO,,Material/2° Medio/Inglés,activa
+Enseñanza Media|2° Medio|Inglés|Unidad 1,1uly4Upma0lZAQ2vaUBkqoV-z4spfBCh9,Enseñanza Media,2° Medio,Inglés,NO,Unidad 1,Material/2° Medio/Inglés/Unidad 1,activa
+Enseñanza Media|2° Medio|Inglés|Unidad 2,1LKpsbBpvfumd3zULEEriJrYbNLar1Z-U,Enseñanza Media,2° Medio,Inglés,NO,Unidad 2,Material/2° Medio/Inglés/Unidad 2,activa
+Enseñanza Media|2° Medio|Inglés|Unidad 3,112LMEMQbbbKeggZfJv7W_q-H2AdL2ix0,Enseñanza Media,2° Medio,Inglés,NO,Unidad 3,Material/2° Medio/Inglés/Unidad 3,activa
+Enseñanza Media|2° Medio|Inglés|Unidad 4,15-7VdM_SBQ8t0BpqLTiKA0OKpjQcFRB_,Enseñanza Media,2° Medio,Inglés,NO,Unidad 4,Material/2° Medio/Inglés/Unidad 4,activa
+Enseñanza Media|2° Medio|Lengua y Literatura|,1tcF1688InLlI-ImdbT4CEJV1uyHa-CoN,Enseñanza Media,2° Medio,Lengua y Literatura,NO,,Material/2° Medio/Lengua y Literatura,activa
+Enseñanza Media|2° Medio|Lengua y Literatura|Unidad 1,1ItXVGw9HmQzX2JZhCw7mG6s77F8-lujD,Enseñanza Media,2° Medio,Lengua y Literatura,NO,Unidad 1,Material/2° Medio/Lengua y Literatura/Unidad 1,activa
+Enseñanza Media|2° Medio|Lengua y Literatura|Unidad 2,1lhlaheioHr7bdv-KIsDwW0T0Tvg2WHye,Enseñanza Media,2° Medio,Lengua y Literatura,NO,Unidad 2,Material/2° Medio/Lengua y Literatura/Unidad 2,activa
+Enseñanza Media|2° Medio|Lengua y Literatura|Unidad 3,12Y59T0upBj8f4DejRgC8Vl_6CRta_11T,Enseñanza Media,2° Medio,Lengua y Literatura,NO,Unidad 3,Material/2° Medio/Lengua y Literatura/Unidad 3,activa
+Enseñanza Media|2° Medio|Lengua y Literatura|Unidad 4,10jbGCigSMvkfk0JRdofalbKrMRFC8XAz,Enseñanza Media,2° Medio,Lengua y Literatura,NO,Unidad 4,Material/2° Medio/Lengua y Literatura/Unidad 4,activa
+Enseñanza Media|2° Medio|Matemática|,1cEHk6LcIyYXCqFJfVuRG_bMNiS5L87-n,Enseñanza Media,2° Medio,Matemática,NO,,Material/2° Medio/Matemática,activa
+Enseñanza Media|2° Medio|Matemática|Unidad 1,1QYowZoEBqAz8I2BUfd_rxgJNLwLyrv8S,Enseñanza Media,2° Medio,Matemática,NO,Unidad 1,Material/2° Medio/Matemática/Unidad 1,activa
+Enseñanza Media|2° Medio|Matemática|Unidad 2,1iIoXHu-vDegcOSvc-UyC989hDj-z97jC,Enseñanza Media,2° Medio,Matemática,NO,Unidad 2,Material/2° Medio/Matemática/Unidad 2,activa
+Enseñanza Media|2° Medio|Matemática|Unidad 3,1o5ukTY1RkM9T81pQmgdScXD03ear8yn3,Enseñanza Media,2° Medio,Matemática,NO,Unidad 3,Material/2° Medio/Matemática/Unidad 3,activa
+Enseñanza Media|2° Medio|Matemática|Unidad 4,1BoBPJR97hMYOKekHaLPOqaTYLapgSVS3,Enseñanza Media,2° Medio,Matemática,NO,Unidad 4,Material/2° Medio/Matemática/Unidad 4,activa
+Enseñanza Media|2° Medio|Orientación|,1s_r6BqzFmX5_80kRq35QUgxYlk_NsQvU,Enseñanza Media,2° Medio,Orientación,NO,,Material/2° Medio/Orientación,activa
+Enseñanza Media|2° Medio|Orientación|Unidad 1,12bN9tfWoHIadPC1538SS6DNUPII5uvZ9,Enseñanza Media,2° Medio,Orientación,NO,Unidad 1,Material/2° Medio/Orientación/Unidad 1,activa
+Enseñanza Media|2° Medio|Orientación|Unidad 2,1oDYt2V6XXMaHoy70NzWiBesQbX0OB7t9,Enseñanza Media,2° Medio,Orientación,NO,Unidad 2,Material/2° Medio/Orientación/Unidad 2,activa
+Enseñanza Media|2° Medio|Orientación|Unidad 3,1dDZPSHDOeErKFzGGTOX8B-2BMERZhGiZ,Enseñanza Media,2° Medio,Orientación,NO,Unidad 3,Material/2° Medio/Orientación/Unidad 3,activa
+Enseñanza Media|2° Medio|Orientación|Unidad 4,1Od8OCRhYHe__cOOJZyAFuhJCqnKyNOo2,Enseñanza Media,2° Medio,Orientación,NO,Unidad 4,Material/2° Medio/Orientación/Unidad 4,activa
+Enseñanza Media|2° Medio|Química|,1uVaO5q6s5njwowEf15c1Eksbux9C4Aqa,Enseñanza Media,2° Medio,Química,NO,,Material/2° Medio/Química,activa
+Enseñanza Media|2° Medio|Química|Unidad 1,1TkDeH4Hki87Evc66_rGNW-W08x6gX6E-,Enseñanza Media,2° Medio,Química,NO,Unidad 1,Material/2° Medio/Química/Unidad 1,activa
+Enseñanza Media|2° Medio|Química|Unidad 2,1vhwtruqqvheMr6Ac8GfB2U-YFGdzbS66,Enseñanza Media,2° Medio,Química,NO,Unidad 2,Material/2° Medio/Química/Unidad 2,activa
+Enseñanza Media|2° Medio|Química|Unidad 3,1zEzKqmqm7hvU3bEkttwa5wGz4jin8KI7,Enseñanza Media,2° Medio,Química,NO,Unidad 3,Material/2° Medio/Química/Unidad 3,activa
+Enseñanza Media|2° Medio|Química|Unidad 4,1kuBN-k-er4rU21wikr_W3mzZaPXztd2W,Enseñanza Media,2° Medio,Química,NO,Unidad 4,Material/2° Medio/Química/Unidad 4,activa
+Enseñanza Media|2° Medio|Religión|,1omOJHBQHpkL-_V2VyXRj-f6BaGYWe6kt,Enseñanza Media,2° Medio,Religión,NO,,Material/2° Medio/Religión,activa
+Enseñanza Media|2° Medio|Religión|Unidad 1,18-C2hybmIPd6VYapMKbI87alB8pD4Kf5,Enseñanza Media,2° Medio,Religión,NO,Unidad 1,Material/2° Medio/Religión/Unidad 1,activa
+Enseñanza Media|2° Medio|Religión|Unidad 2,1ZFqZKxfHW0sn60OpB4T-V8_jXi19GEMx,Enseñanza Media,2° Medio,Religión,NO,Unidad 2,Material/2° Medio/Religión/Unidad 2,activa
+Enseñanza Media|2° Medio|Religión|Unidad 3,1b6agsqgVUcDSP3tuYGSxzdJq_BGuiiKw,Enseñanza Media,2° Medio,Religión,NO,Unidad 3,Material/2° Medio/Religión/Unidad 3,activa
+Enseñanza Media|2° Medio|Religión|Unidad 4,1TKlDpD55PWABD_eS3oDIzCKwI0P9rUNf,Enseñanza Media,2° Medio,Religión,NO,Unidad 4,Material/2° Medio/Religión/Unidad 4,activa
+Enseñanza Media|2° Medio|Tecnología|,1T4tyPdUxQFhZ_YzDGNQSbWS4IWHKzSNK,Enseñanza Media,2° Medio,Tecnología,NO,,Material/2° Medio/Tecnología,activa
+Enseñanza Media|2° Medio|Tecnología|Unidad 1,1p3M9iXdPMXAjAz9vb1eDv7UT37oGwal8,Enseñanza Media,2° Medio,Tecnología,NO,Unidad 1,Material/2° Medio/Tecnología/Unidad 1,activa
+Enseñanza Media|2° Medio|Tecnología|Unidad 2,1Faa7SYbJYUwBHvvT6fB-sGWvKWKFUPpR,Enseñanza Media,2° Medio,Tecnología,NO,Unidad 2,Material/2° Medio/Tecnología/Unidad 2,activa
+Enseñanza Media|2° Medio|Tecnología|Unidad 3,1W1B-YQyNF2MRYN52FW7EI7_20z4QEi5g,Enseñanza Media,2° Medio,Tecnología,NO,Unidad 3,Material/2° Medio/Tecnología/Unidad 3,activa
+Enseñanza Media|2° Medio|Tecnología|Unidad 4,1Pn2DDM88V2Fuqmw9QdkxFsQXoxLKhjNP,Enseñanza Media,2° Medio,Tecnología,NO,Unidad 4,Material/2° Medio/Tecnología/Unidad 4,activa
+Enseñanza Media|2° Medio||Unidad 1,1L7tA9nuVkKoLX_KHzTvdmANMOrHKiNWn,Enseñanza Media,2° Medio,,NO,Unidad 1,Material/2° Medio/Unidad 1,legacy_migrar
+Enseñanza Media|3° Medio||,1vaGcFf6psWFwIZHCYhGKrl5bnQv7kMBT,Enseñanza Media,3° Medio,,NO,,Material/3° Medio,activa
+Enseñanza Media|3° Medio|Artes Visuales|,1SM8XEHs-ZLxoXbfsr1vdsYsvJcrO6Et4,Enseñanza Media,3° Medio,Artes Visuales,NO,,Material/3° Medio/Artes Visuales,activa
+Enseñanza Media|3° Medio|Artes Visuales|Unidad 1,13f1Qo8dnBdvdDTlTloedwPIzwNyYdBbw,Enseñanza Media,3° Medio,Artes Visuales,NO,Unidad 1,Material/3° Medio/Artes Visuales/Unidad 1,activa
+Enseñanza Media|3° Medio|Artes Visuales|Unidad 2,1xzoPC8DgPvACRewFuprsGWxGRccH8twj,Enseñanza Media,3° Medio,Artes Visuales,NO,Unidad 2,Material/3° Medio/Artes Visuales/Unidad 2,activa
+Enseñanza Media|3° Medio|Artes Visuales|Unidad 3,1saUPylwB6o0Xm9XkDotvEeoYlvxHWb9F,Enseñanza Media,3° Medio,Artes Visuales,NO,Unidad 3,Material/3° Medio/Artes Visuales/Unidad 3,activa
+Enseñanza Media|3° Medio|Artes Visuales|Unidad 4,1_TPPrnPL1k9duF1YjW-ybX7j2beMpnV0,Enseñanza Media,3° Medio,Artes Visuales,NO,Unidad 4,Material/3° Medio/Artes Visuales/Unidad 4,activa
+Enseñanza Media|3° Medio|Ciencias para la Ciudadanía|,1tfNAfYn-22X_ccPzDV7utczbdv97JGAt,Enseñanza Media,3° Medio,Ciencias para la Ciudadanía,NO,,Material/3° Medio/Ciencias para la Ciudadanía,activa
+Enseñanza Media|3° Medio|Ciencias para la Ciudadanía|Unidad 1,1BhdyNM0b0BXBJod9W_kRKb805TKg9riR,Enseñanza Media,3° Medio,Ciencias para la Ciudadanía,NO,Unidad 1,Material/3° Medio/Ciencias para la Ciudadanía/Unidad 1,activa
+Enseñanza Media|3° Medio|Ciencias para la Ciudadanía|Unidad 2,1Trb01nsnfZaB0LDgdKlELQvV4DJczSLh,Enseñanza Media,3° Medio,Ciencias para la Ciudadanía,NO,Unidad 2,Material/3° Medio/Ciencias para la Ciudadanía/Unidad 2,activa
+Enseñanza Media|3° Medio|Ciencias para la Ciudadanía|Unidad 3,1s4ACFpwK8QqMM7B8-QNJGcWkhk7oZjZR,Enseñanza Media,3° Medio,Ciencias para la Ciudadanía,NO,Unidad 3,Material/3° Medio/Ciencias para la Ciudadanía/Unidad 3,activa
+Enseñanza Media|3° Medio|Ciencias para la Ciudadanía|Unidad 4,1SDbqUIF8E1cAIUdQKdJQlxXlxSWSfpnv,Enseñanza Media,3° Medio,Ciencias para la Ciudadanía,NO,Unidad 4,Material/3° Medio/Ciencias para la Ciudadanía/Unidad 4,activa
+Enseñanza Media|3° Medio|Educación Ciudadana|,19ZbgpzpFoyj7s3FM5g68b8SgZEujSSse,Enseñanza Media,3° Medio,Educación Ciudadana,NO,,Material/3° Medio/Educación Ciudadana,activa
+Enseñanza Media|3° Medio|Educación Ciudadana|Unidad 1,1Rzgsa8XH06s3hHfiKsi-lkCl6bbfQFal,Enseñanza Media,3° Medio,Educación Ciudadana,NO,Unidad 1,Material/3° Medio/Educación Ciudadana/Unidad 1,activa
+Enseñanza Media|3° Medio|Educación Ciudadana|Unidad 2,18EJALjRZHstcKKsxGoDb99BI9hvs_pg-,Enseñanza Media,3° Medio,Educación Ciudadana,NO,Unidad 2,Material/3° Medio/Educación Ciudadana/Unidad 2,activa
+Enseñanza Media|3° Medio|Educación Ciudadana|Unidad 3,1tQ3LuPgTaJ3TW8CuVkMBNONVX6__addm,Enseñanza Media,3° Medio,Educación Ciudadana,NO,Unidad 3,Material/3° Medio/Educación Ciudadana/Unidad 3,activa
+Enseñanza Media|3° Medio|Educación Ciudadana|Unidad 4,1B2apdnwJG4VfyYa2qh902_W1TyTHb_qo,Enseñanza Media,3° Medio,Educación Ciudadana,NO,Unidad 4,Material/3° Medio/Educación Ciudadana/Unidad 4,activa
+Enseñanza Media|3° Medio|Educación Física y Salud|,1OaDxiAvyZLGVGJTxoPn61Nho2ihu1H9c,Enseñanza Media,3° Medio,Educación Física y Salud,NO,,Material/3° Medio/Educación Física y Salud,activa
+Enseñanza Media|3° Medio|Educación Física y Salud|Unidad 1,1SSMmCf6Lp8mHjXVEtzJtimxllU7mDFPS,Enseñanza Media,3° Medio,Educación Física y Salud,NO,Unidad 1,Material/3° Medio/Educación Física y Salud/Unidad 1,activa
+Enseñanza Media|3° Medio|Educación Física y Salud|Unidad 2,1byBp6RMg9hqP5B-uhEuC6s4Cfoe5f9xN,Enseñanza Media,3° Medio,Educación Física y Salud,NO,Unidad 2,Material/3° Medio/Educación Física y Salud/Unidad 2,activa
+Enseñanza Media|3° Medio|Educación Física y Salud|Unidad 3,1cz6dGSEfRSa7HX9W0j3wwtdMJ0yR4OcP,Enseñanza Media,3° Medio,Educación Física y Salud,NO,Unidad 3,Material/3° Medio/Educación Física y Salud/Unidad 3,activa
+Enseñanza Media|3° Medio|Educación Física y Salud|Unidad 4,191tr2IS4p5UaC6vy6OIPmAe3i5iMY1p0,Enseñanza Media,3° Medio,Educación Física y Salud,NO,Unidad 4,Material/3° Medio/Educación Física y Salud/Unidad 4,activa
+Enseñanza Media|3° Medio|Filosofía|,1CyMxo7rE66yeGws8OnHCFv2u9pMg-xp-,Enseñanza Media,3° Medio,Filosofía,NO,,Material/3° Medio/Filosofía,activa
+Enseñanza Media|3° Medio|Filosofía|Unidad 1,1J4R3s6rm2Z2jTAlgV_KhaRubKKhZCjvT,Enseñanza Media,3° Medio,Filosofía,NO,Unidad 1,Material/3° Medio/Filosofía/Unidad 1,activa
+Enseñanza Media|3° Medio|Filosofía|Unidad 2,1c9QaqHpgyFhJI8t-h1kTZ8sP-jnDyuZn,Enseñanza Media,3° Medio,Filosofía,NO,Unidad 2,Material/3° Medio/Filosofía/Unidad 2,activa
+Enseñanza Media|3° Medio|Filosofía|Unidad 3,1N6DGgFCucG4NGpTCKSg329Bk2_OhBfKW,Enseñanza Media,3° Medio,Filosofía,NO,Unidad 3,Material/3° Medio/Filosofía/Unidad 3,activa
+Enseñanza Media|3° Medio|Filosofía|Unidad 4,1tf_-iThKBxViiB16PMyUYeHSfz8IB4E9,Enseñanza Media,3° Medio,Filosofía,NO,Unidad 4,Material/3° Medio/Filosofía/Unidad 4,activa
+Enseñanza Media|3° Medio|Historia|,1rdTyAT-cNocDqKnTrImMxYl1qVQAMqCY,Enseñanza Media,3° Medio,Historia,NO,,Material/3° Medio/Historia,activa
+Enseñanza Media|3° Medio|Historia|Unidad 1,15BiKaSiyTq-cFwwWekBjdIqXwMiBlJ_w,Enseñanza Media,3° Medio,Historia,NO,Unidad 1,Material/3° Medio/Historia/Unidad 1,activa
+Enseñanza Media|3° Medio|Historia|Unidad 2,1sXbIU1IfkRa2yOLN9b2X3Nu9n6HEXU-6,Enseñanza Media,3° Medio,Historia,NO,Unidad 2,Material/3° Medio/Historia/Unidad 2,activa
+Enseñanza Media|3° Medio|Historia|Unidad 3,13aICcFW9BMxeUECSA679W0cuRZg8wBB_,Enseñanza Media,3° Medio,Historia,NO,Unidad 3,Material/3° Medio/Historia/Unidad 3,activa
+Enseñanza Media|3° Medio|Historia|Unidad 4,1tBSGgtzdoevjP5pW13hQo0-R6-tW1rW_,Enseñanza Media,3° Medio,Historia,NO,Unidad 4,Material/3° Medio/Historia/Unidad 4,activa
+Enseñanza Media|3° Medio|Inglés|,1ohFNbISnRrvppqcyFfzyZocUpjUQmdOQ,Enseñanza Media,3° Medio,Inglés,NO,,Material/3° Medio/Inglés,activa
+Enseñanza Media|3° Medio|Inglés|Unidad 1,1zs4DgZJWbMTIN8dXgpV9Xj6S0FcpKSY8,Enseñanza Media,3° Medio,Inglés,NO,Unidad 1,Material/3° Medio/Inglés/Unidad 1,activa
+Enseñanza Media|3° Medio|Inglés|Unidad 2,1miZBXVpgVycsZEQZFhI031V0kgQ66_pk,Enseñanza Media,3° Medio,Inglés,NO,Unidad 2,Material/3° Medio/Inglés/Unidad 2,activa
+Enseñanza Media|3° Medio|Inglés|Unidad 3,1c4-R7u3lYdksOmPS5okJZbmDSndDUMVZ,Enseñanza Media,3° Medio,Inglés,NO,Unidad 3,Material/3° Medio/Inglés/Unidad 3,activa
+Enseñanza Media|3° Medio|Inglés|Unidad 4,1KE-9x6U6n61PJSb_QZloJjrZUpuEbK-7,Enseñanza Media,3° Medio,Inglés,NO,Unidad 4,Material/3° Medio/Inglés/Unidad 4,activa
+Enseñanza Media|3° Medio|Lengua y Literatura|,1uoxNGR5M_oHNOem2kRgHd7u-cj6O1aZt,Enseñanza Media,3° Medio,Lengua y Literatura,NO,,Material/3° Medio/Lengua y Literatura,activa
+Enseñanza Media|3° Medio|Lengua y Literatura|Unidad 1,1eyT4jUcJYN7VK9ZcPbzwBVb6ce0wA5hk,Enseñanza Media,3° Medio,Lengua y Literatura,NO,Unidad 1,Material/3° Medio/Lengua y Literatura/Unidad 1,activa
+Enseñanza Media|3° Medio|Lengua y Literatura|Unidad 2,1k44HcOfB5g_YixHv85KgzJd4iNeNotXT,Enseñanza Media,3° Medio,Lengua y Literatura,NO,Unidad 2,Material/3° Medio/Lengua y Literatura/Unidad 2,activa
+Enseñanza Media|3° Medio|Lengua y Literatura|Unidad 3,1OUVyEXZhS4PGKsrPopVyXrXWUgYFYH6n,Enseñanza Media,3° Medio,Lengua y Literatura,NO,Unidad 3,Material/3° Medio/Lengua y Literatura/Unidad 3,activa
+Enseñanza Media|3° Medio|Lengua y Literatura|Unidad 4,1-JsX_xSZuS4X6xA0YlJcO-6DHqIr3vYJ,Enseñanza Media,3° Medio,Lengua y Literatura,NO,Unidad 4,Material/3° Medio/Lengua y Literatura/Unidad 4,activa
+Enseñanza Media|3° Medio|Matemática|,1DPpTZ34BFqSzPliXsj1XagFieGkpKYcl,Enseñanza Media,3° Medio,Matemática,NO,,Material/3° Medio/Matemática,activa
+Enseñanza Media|3° Medio|Matemática|Unidad 1,1_aerr7gGynTLxEsKjUHC1ZFjehyfNEmr,Enseñanza Media,3° Medio,Matemática,NO,Unidad 1,Material/3° Medio/Matemática/Unidad 1,activa
+Enseñanza Media|3° Medio|Matemática|Unidad 2,14Pvofkxa0aBOy_8pssi1zNRG6qcWJwdv,Enseñanza Media,3° Medio,Matemática,NO,Unidad 2,Material/3° Medio/Matemática/Unidad 2,activa
+Enseñanza Media|3° Medio|Matemática|Unidad 3,1M3KrgrLI4o08Ah7SuLfbk7B9pQNjLCpv,Enseñanza Media,3° Medio,Matemática,NO,Unidad 3,Material/3° Medio/Matemática/Unidad 3,activa
+Enseñanza Media|3° Medio|Matemática|Unidad 4,1c0nJGS8d-xErMB7aC4M67r4BbXIOgQtF,Enseñanza Media,3° Medio,Matemática,NO,Unidad 4,Material/3° Medio/Matemática/Unidad 4,activa
+Enseñanza Media|3° Medio|Música|,1KCiZFPmsF4wCEHATo01JwTM6hu6I8e0U,Enseñanza Media,3° Medio,Música,NO,,Material/3° Medio/Música,activa
+Enseñanza Media|3° Medio|Música|Unidad 1,1Gu7tj1poX7TJ1bsBnjqSKxHNq3cdzpg1,Enseñanza Media,3° Medio,Música,NO,Unidad 1,Material/3° Medio/Música/Unidad 1,activa
+Enseñanza Media|3° Medio|Música|Unidad 2,17sU4k-rQy7LiUiD1PcHSI7YLfjXfIIiP,Enseñanza Media,3° Medio,Música,NO,Unidad 2,Material/3° Medio/Música/Unidad 2,activa
+Enseñanza Media|3° Medio|Música|Unidad 3,1qZ_4he5ccDTA5bwuTq_y9MVoXeJV18LN,Enseñanza Media,3° Medio,Música,NO,Unidad 3,Material/3° Medio/Música/Unidad 3,activa
+Enseñanza Media|3° Medio|Música|Unidad 4,1PAy0bTof4PpFXNpOProYaxMPsUPJhfJe,Enseñanza Media,3° Medio,Música,NO,Unidad 4,Material/3° Medio/Música/Unidad 4,activa
+Enseñanza Media|3° Medio|Religión|,1trXQ3VIQPEHfaNaLyZbJ9mQTYk1oYvaV,Enseñanza Media,3° Medio,Religión,NO,,Material/3° Medio/Religión,activa
+Enseñanza Media|3° Medio|Religión|Unidad 1,19rBctC6RXQ5YmPZvansOU9goSzYqkXQ-,Enseñanza Media,3° Medio,Religión,NO,Unidad 1,Material/3° Medio/Religión/Unidad 1,activa
+Enseñanza Media|3° Medio|Religión|Unidad 2,1GvK8CsimeoJKXlqNVKSNh6kKtzGX1Ddt,Enseñanza Media,3° Medio,Religión,NO,Unidad 2,Material/3° Medio/Religión/Unidad 2,activa
+Enseñanza Media|3° Medio|Religión|Unidad 3,15W0GvSEiMS_rcV5Y9crle2prRo_QDx4m,Enseñanza Media,3° Medio,Religión,NO,Unidad 3,Material/3° Medio/Religión/Unidad 3,activa
+Enseñanza Media|3° Medio|Religión|Unidad 4,17oG-hYIGI8IOb7eYYg3R_mY1Me4PNbW0,Enseñanza Media,3° Medio,Religión,NO,Unidad 4,Material/3° Medio/Religión/Unidad 4,activa
+Enseñanza Media|3° Medio||Unidad 1,1LCa61Ze4YKhuoXd8ZW0gH-3weA9ZfAWM,Enseñanza Media,3° Medio,,NO,Unidad 1,Material/3° Medio/Unidad 1,legacy_migrar
+Enseñanza Media|4° Medio||,1dzMYy-yX0YrOV9d_NdqQh2ZAuyThDisE,Enseñanza Media,4° Medio,,NO,,Material/4° Medio,activa
+Enseñanza Media|4° Medio|Artes Visuales|,11nZmCfG1Ef_mlvnL1UsO86GsIgPkAU7e,Enseñanza Media,4° Medio,Artes Visuales,NO,,Material/4° Medio/Artes Visuales,activa
+Enseñanza Media|4° Medio|Artes Visuales|Unidad 1,1QG2fsuO3gnEbxz0jjWTZxV7uB_SsCJVG,Enseñanza Media,4° Medio,Artes Visuales,NO,Unidad 1,Material/4° Medio/Artes Visuales/Unidad 1,activa
+Enseñanza Media|4° Medio|Artes Visuales|Unidad 2,1h_w7vv7APi8st8gDbT-fnBfRjaaHHF6L,Enseñanza Media,4° Medio,Artes Visuales,NO,Unidad 2,Material/4° Medio/Artes Visuales/Unidad 2,activa
+Enseñanza Media|4° Medio|Artes Visuales|Unidad 3,1KZPr4MfFctybCbEuT0l5lQs8T1ORQnPg,Enseñanza Media,4° Medio,Artes Visuales,NO,Unidad 3,Material/4° Medio/Artes Visuales/Unidad 3,activa
+Enseñanza Media|4° Medio|Artes Visuales|Unidad 4,1bgK8E61iFYpiX2s_IqpTlWibma6f7ZRL,Enseñanza Media,4° Medio,Artes Visuales,NO,Unidad 4,Material/4° Medio/Artes Visuales/Unidad 4,activa
+Enseñanza Media|4° Medio|Ciencias para la Ciudadanía|,1bF-Sx-KVzuDdOD6T3uGc4Z8lMKRvdZ5l,Enseñanza Media,4° Medio,Ciencias para la Ciudadanía,NO,,Material/4° Medio/Ciencias para la Ciudadanía,activa
+Enseñanza Media|4° Medio|Ciencias para la Ciudadanía|Unidad 1,1DDxcQLiZEO-GBE2z16YzI0DT1vy88_ym,Enseñanza Media,4° Medio,Ciencias para la Ciudadanía,NO,Unidad 1,Material/4° Medio/Ciencias para la Ciudadanía/Unidad 1,activa
+Enseñanza Media|4° Medio|Ciencias para la Ciudadanía|Unidad 2,1O34Pr68HXj9dsQwP0Bs7c4LpEUtZymrE,Enseñanza Media,4° Medio,Ciencias para la Ciudadanía,NO,Unidad 2,Material/4° Medio/Ciencias para la Ciudadanía/Unidad 2,activa
+Enseñanza Media|4° Medio|Ciencias para la Ciudadanía|Unidad 3,1Hd1Puqkk-g1GPxDG6HvD1YELBw1xCIFr,Enseñanza Media,4° Medio,Ciencias para la Ciudadanía,NO,Unidad 3,Material/4° Medio/Ciencias para la Ciudadanía/Unidad 3,activa
+Enseñanza Media|4° Medio|Ciencias para la Ciudadanía|Unidad 4,1EVfMC-RvxUnA74Msu43hNEEcvtmGkMDW,Enseñanza Media,4° Medio,Ciencias para la Ciudadanía,NO,Unidad 4,Material/4° Medio/Ciencias para la Ciudadanía/Unidad 4,activa
+Enseñanza Media|4° Medio|Educación Ciudadana|,17sVLMp2XxXajoYMNTYMkAtZUk3EhjfCZ,Enseñanza Media,4° Medio,Educación Ciudadana,NO,,Material/4° Medio/Educación Ciudadana,activa
+Enseñanza Media|4° Medio|Educación Ciudadana|Unidad 1,1GmHh9sSFqvclNju5klQUZo2qwNPylGhx,Enseñanza Media,4° Medio,Educación Ciudadana,NO,Unidad 1,Material/4° Medio/Educación Ciudadana/Unidad 1,activa
+Enseñanza Media|4° Medio|Educación Ciudadana|Unidad 2,1WgHV-970_Lf5lvNEM_cWTMskt4tFt-BO,Enseñanza Media,4° Medio,Educación Ciudadana,NO,Unidad 2,Material/4° Medio/Educación Ciudadana/Unidad 2,activa
+Enseñanza Media|4° Medio|Educación Ciudadana|Unidad 3,1rBQsSd1kZLe6feu6c6Xi5wYSZUgRolaA,Enseñanza Media,4° Medio,Educación Ciudadana,NO,Unidad 3,Material/4° Medio/Educación Ciudadana/Unidad 3,activa
+Enseñanza Media|4° Medio|Educación Ciudadana|Unidad 4,12C6dzPAhryNWBUpUsGIDKHiQnNLxUJDK,Enseñanza Media,4° Medio,Educación Ciudadana,NO,Unidad 4,Material/4° Medio/Educación Ciudadana/Unidad 4,activa
+Enseñanza Media|4° Medio|Educación Física y Salud|,1eBFtZhBkw30Wj3QhZjymXzmuCa-4vcSP,Enseñanza Media,4° Medio,Educación Física y Salud,NO,,Material/4° Medio/Educación Física y Salud,activa
+Enseñanza Media|4° Medio|Educación Física y Salud|Unidad 1,10d-YRc6upScIPCOXVjpHAFF7jt0AZUDN,Enseñanza Media,4° Medio,Educación Física y Salud,NO,Unidad 1,Material/4° Medio/Educación Física y Salud/Unidad 1,activa
+Enseñanza Media|4° Medio|Educación Física y Salud|Unidad 2,1IdMa2oaYdcAtW7YZBS4xXc-Pa9s2h1fi,Enseñanza Media,4° Medio,Educación Física y Salud,NO,Unidad 2,Material/4° Medio/Educación Física y Salud/Unidad 2,activa
+Enseñanza Media|4° Medio|Educación Física y Salud|Unidad 3,1EahuJElSvtisMt3svpTYDfbipIIHkJFd,Enseñanza Media,4° Medio,Educación Física y Salud,NO,Unidad 3,Material/4° Medio/Educación Física y Salud/Unidad 3,activa
+Enseñanza Media|4° Medio|Educación Física y Salud|Unidad 4,1-ZE2nPn-o_SAg9rLQyqTPW7WbuM_OXmc,Enseñanza Media,4° Medio,Educación Física y Salud,NO,Unidad 4,Material/4° Medio/Educación Física y Salud/Unidad 4,activa
+Enseñanza Media|4° Medio|Filosofía|,1K614BNPJWI2POYLjWqmLE-K_umuSekIo,Enseñanza Media,4° Medio,Filosofía,NO,,Material/4° Medio/Filosofía,activa
+Enseñanza Media|4° Medio|Filosofía|Unidad 1,1opf-jRYmeRVyAhpIY1yEvBD_vRYAlu_n,Enseñanza Media,4° Medio,Filosofía,NO,Unidad 1,Material/4° Medio/Filosofía/Unidad 1,activa
+Enseñanza Media|4° Medio|Filosofía|Unidad 2,1yjKxfmS9IqJ5UAENJ7a07-7mb7u52AK5,Enseñanza Media,4° Medio,Filosofía,NO,Unidad 2,Material/4° Medio/Filosofía/Unidad 2,activa
+Enseñanza Media|4° Medio|Filosofía|Unidad 3,1tf1TRLuYXhrrZmHaivzwz0qiGqS_ez0z,Enseñanza Media,4° Medio,Filosofía,NO,Unidad 3,Material/4° Medio/Filosofía/Unidad 3,activa
+Enseñanza Media|4° Medio|Filosofía|Unidad 4,1KSJdZ7iJF62PIzwlfnYb5AluFQb_Efxx,Enseñanza Media,4° Medio,Filosofía,NO,Unidad 4,Material/4° Medio/Filosofía/Unidad 4,activa
+Enseñanza Media|4° Medio|Historia|,1TYQu8jxTxpGa8YRUi7B0Trv527h9xeK8,Enseñanza Media,4° Medio,Historia,NO,,Material/4° Medio/Historia,activa
+Enseñanza Media|4° Medio|Historia|Unidad 1,1FrLl4pJKhEhuh4Skuoo4Um6c8lzrR6B-,Enseñanza Media,4° Medio,Historia,NO,Unidad 1,Material/4° Medio/Historia/Unidad 1,activa
+Enseñanza Media|4° Medio|Historia|Unidad 2,1VWSRPI9qjzekm5KHNcL57X40xuOR2psG,Enseñanza Media,4° Medio,Historia,NO,Unidad 2,Material/4° Medio/Historia/Unidad 2,activa
+Enseñanza Media|4° Medio|Historia|Unidad 3,1e_e_EHtPaHqsRsFn6QeAdfpoAmJNiZra,Enseñanza Media,4° Medio,Historia,NO,Unidad 3,Material/4° Medio/Historia/Unidad 3,activa
+Enseñanza Media|4° Medio|Historia|Unidad 4,1Z8o_sRbGMINFIGgk-pw0kbRlNdTyOyV_,Enseñanza Media,4° Medio,Historia,NO,Unidad 4,Material/4° Medio/Historia/Unidad 4,activa
+Enseñanza Media|4° Medio|Inglés|,1XX_8ufFmpQqVnHzcstKmvoVtE0gqG2W2,Enseñanza Media,4° Medio,Inglés,NO,,Material/4° Medio/Inglés,activa
+Enseñanza Media|4° Medio|Inglés|Unidad 1,1ByKaa2AvpJ2gm3XycPIa8u70c5aqg58y,Enseñanza Media,4° Medio,Inglés,NO,Unidad 1,Material/4° Medio/Inglés/Unidad 1,activa
+Enseñanza Media|4° Medio|Inglés|Unidad 2,1Jsjq62jtro0-_CjaCrDhC1Y55c3RPqCN,Enseñanza Media,4° Medio,Inglés,NO,Unidad 2,Material/4° Medio/Inglés/Unidad 2,activa
+Enseñanza Media|4° Medio|Inglés|Unidad 3,1LO5KHyoLMBLWjhiHpX1xL3jGh4ix4e4y,Enseñanza Media,4° Medio,Inglés,NO,Unidad 3,Material/4° Medio/Inglés/Unidad 3,activa
+Enseñanza Media|4° Medio|Inglés|Unidad 4,1vbOI6-VmF5M9CgJBXGTtparNlLTkuOvO,Enseñanza Media,4° Medio,Inglés,NO,Unidad 4,Material/4° Medio/Inglés/Unidad 4,activa
+Enseñanza Media|4° Medio|Lengua y Literatura|,1NAYblcrT77p-tKpw6MMtnyrAMF3YuCPX,Enseñanza Media,4° Medio,Lengua y Literatura,NO,,Material/4° Medio/Lengua y Literatura,activa
+Enseñanza Media|4° Medio|Lengua y Literatura|Unidad 1,1WpS7gFxBrLcOSmRe8pK4zBaW83vtyaQu,Enseñanza Media,4° Medio,Lengua y Literatura,NO,Unidad 1,Material/4° Medio/Lengua y Literatura/Unidad 1,activa
+Enseñanza Media|4° Medio|Lengua y Literatura|Unidad 2,1gcie-C1GoO9OFJf6Uyz7ZySh5qYaeGUO,Enseñanza Media,4° Medio,Lengua y Literatura,NO,Unidad 2,Material/4° Medio/Lengua y Literatura/Unidad 2,activa
+Enseñanza Media|4° Medio|Lengua y Literatura|Unidad 3,1YIEHaBv7IaNoKsAelFOGjhV9KOwwGCVh,Enseñanza Media,4° Medio,Lengua y Literatura,NO,Unidad 3,Material/4° Medio/Lengua y Literatura/Unidad 3,activa
+Enseñanza Media|4° Medio|Lengua y Literatura|Unidad 4,1OyZn8BemaF8SMg256zWSbglPU0wjLNHn,Enseñanza Media,4° Medio,Lengua y Literatura,NO,Unidad 4,Material/4° Medio/Lengua y Literatura/Unidad 4,activa
+Enseñanza Media|4° Medio|Matemática|,1kKaaE56FS7u1sENv4l3Xr0AY1OsC9iuB,Enseñanza Media,4° Medio,Matemática,NO,,Material/4° Medio/Matemática,activa
+Enseñanza Media|4° Medio|Matemática|Unidad 1,1AKnWhCwzWYSp3fVuVZXRVJ74gQQp4nNy,Enseñanza Media,4° Medio,Matemática,NO,Unidad 1,Material/4° Medio/Matemática/Unidad 1,activa
+Enseñanza Media|4° Medio|Matemática|Unidad 2,1IFInPR4Nss6NEHMJMyWT9ysu5qS-jp4S,Enseñanza Media,4° Medio,Matemática,NO,Unidad 2,Material/4° Medio/Matemática/Unidad 2,activa
+Enseñanza Media|4° Medio|Matemática|Unidad 3,131RbAMZr9PIMY8SKvTuFcwPJ5Pk5g7tw,Enseñanza Media,4° Medio,Matemática,NO,Unidad 3,Material/4° Medio/Matemática/Unidad 3,activa
+Enseñanza Media|4° Medio|Matemática|Unidad 4,1JHHOVLW120hUGs6jf0r3CilQv4chRtba,Enseñanza Media,4° Medio,Matemática,NO,Unidad 4,Material/4° Medio/Matemática/Unidad 4,activa
+Enseñanza Media|4° Medio|Música|,1WraKuGPmDmR-kgOuNMmyVMAGGIdeRf5t,Enseñanza Media,4° Medio,Música,NO,,Material/4° Medio/Música,activa
+Enseñanza Media|4° Medio|Música|Unidad 1,1Ru7YrWF_QZF7cEkzXLqhrbcHk3PwqkxU,Enseñanza Media,4° Medio,Música,NO,Unidad 1,Material/4° Medio/Música/Unidad 1,activa
+Enseñanza Media|4° Medio|Música|Unidad 2,1dvVz7W6P2Yoo3wr_Kc08xZMfugDNXw4h,Enseñanza Media,4° Medio,Música,NO,Unidad 2,Material/4° Medio/Música/Unidad 2,activa
+Enseñanza Media|4° Medio|Música|Unidad 3,1vpoCrJXvGGmpVccQOavm-po61t4aZuxd,Enseñanza Media,4° Medio,Música,NO,Unidad 3,Material/4° Medio/Música/Unidad 3,activa
+Enseñanza Media|4° Medio|Música|Unidad 4,1vGQ-s2Rz9gmavkUdZe0Or0YobAbWyHLe,Enseñanza Media,4° Medio,Música,NO,Unidad 4,Material/4° Medio/Música/Unidad 4,activa
+Enseñanza Media|4° Medio|Religión|,1gpsnVfdVw2VzjQ7w4XeJlS0FqnIW_nWl,Enseñanza Media,4° Medio,Religión,NO,,Material/4° Medio/Religión,activa
+Enseñanza Media|4° Medio|Religión|Unidad 1,1BbkxxhVQRoPI-UvYsuFlVeGJfWNV6-ff,Enseñanza Media,4° Medio,Religión,NO,Unidad 1,Material/4° Medio/Religión/Unidad 1,activa
+Enseñanza Media|4° Medio|Religión|Unidad 2,1m9el5MtALI4S13MITA-xACVHCNjChdKc,Enseñanza Media,4° Medio,Religión,NO,Unidad 2,Material/4° Medio/Religión/Unidad 2,activa
+Enseñanza Media|4° Medio|Religión|Unidad 3,17NN5r86De-VFVrLDgKbuB4cCNkhbuNNy,Enseñanza Media,4° Medio,Religión,NO,Unidad 3,Material/4° Medio/Religión/Unidad 3,activa
+Enseñanza Media|4° Medio|Religión|Unidad 4,1eAUMh_B77EUCxqgYcR04hX31hvcMFUuT,Enseñanza Media,4° Medio,Religión,NO,Unidad 4,Material/4° Medio/Religión/Unidad 4,activa
+Enseñanza Media|4° Medio||Unidad 1,1GiWjd4sEwnCyCPdPkpBAp_DDQChtxcoj,Enseñanza Media,4° Medio,,NO,Unidad 1,Material/4° Medio/Unidad 1,legacy_migrar
+Enseñanza Media|4° Medio||Unidad 2,1azVpZaDd1iPfFUCqiMtwO7RWv2QdD7q8,Enseñanza Media,4° Medio,,NO,Unidad 2,Material/4° Medio/Unidad 2,legacy_migrar
+Enseñanza Media|Electivos||,1ii_gg30LIXYN2DTzDZNv1KxpsS4U4NAz,Enseñanza Media,Electivos,,SI,,Material/Electivos,activa
+Enseñanza Media|Electivos|Biología Celular y Molecular|,1IFb_22T-joHscQMKdY4xrMLj9OtIGxFs,Enseñanza Media,Electivos,Biología Celular y Molecular,SI,,Material/Electivos/Biología Celular y Molecular,activa
+Enseñanza Media|Electivos|Biología Celular y Molecular|Unidad 1,1oeSpQIKI4Yx42i8P08JoCCiYsj5ZfxeK,Enseñanza Media,Electivos,Biología Celular y Molecular,SI,Unidad 1,Material/Electivos/Biología Celular y Molecular/Unidad 1,activa
+Enseñanza Media|Electivos|Biología Celular y Molecular|Unidad 2,1WSpNN5-cT1hV-PoFzMfgCbqKhD7s4eDD,Enseñanza Media,Electivos,Biología Celular y Molecular,SI,Unidad 2,Material/Electivos/Biología Celular y Molecular/Unidad 2,activa
+Enseñanza Media|Electivos|Biología Celular y Molecular|Unidad 3,1Kuv60MNy-Uc1OtmWMXaZMc-sNcmhoL8s,Enseñanza Media,Electivos,Biología Celular y Molecular,SI,Unidad 3,Material/Electivos/Biología Celular y Molecular/Unidad 3,activa
+Enseñanza Media|Electivos|Biología Celular y Molecular|Unidad 4,1-fw4zKKeX10wWJDkCTie5kwMJhiRh07h,Enseñanza Media,Electivos,Biología Celular y Molecular,SI,Unidad 4,Material/Electivos/Biología Celular y Molecular/Unidad 4,activa
+Enseñanza Media|Electivos|Biología de los Ecosistemas|,1BCoZbATb43LEycDECazAsn-z04yV6Svy,Enseñanza Media,Electivos,Biología de los Ecosistemas,SI,,Material/Electivos/Biología de los Ecosistemas,activa
+Enseñanza Media|Electivos|Biología de los Ecosistemas|Unidad 1,1Q6uH85T_ELFiU8DiSyMxOkkMfnY4Jz4m,Enseñanza Media,Electivos,Biología de los Ecosistemas,SI,Unidad 1,Material/Electivos/Biología de los Ecosistemas/Unidad 1,activa
+Enseñanza Media|Electivos|Biología de los Ecosistemas|Unidad 2,18XbdxmQ71UN7ZE8nXtNsFPjD19lrjXfF,Enseñanza Media,Electivos,Biología de los Ecosistemas,SI,Unidad 2,Material/Electivos/Biología de los Ecosistemas/Unidad 2,activa
+Enseñanza Media|Electivos|Biología de los Ecosistemas|Unidad 3,1sm_cfuzZYHb89zYzZmN2qRCZoYnESSPo,Enseñanza Media,Electivos,Biología de los Ecosistemas,SI,Unidad 3,Material/Electivos/Biología de los Ecosistemas/Unidad 3,activa
+Enseñanza Media|Electivos|Biología de los Ecosistemas|Unidad 4,19yPjn6TXTy_c7fNgPhezH-xl-tZxQ9dX,Enseñanza Media,Electivos,Biología de los Ecosistemas,SI,Unidad 4,Material/Electivos/Biología de los Ecosistemas/Unidad 4,activa
+Enseñanza Media|Electivos|Chile y la Región Latinoamericana|,176mH2KUMA8X7lcl5S7u8BGVBHup4wirk,Enseñanza Media,Electivos,Chile y la Región Latinoamericana,SI,,Material/Electivos/Chile y la Región Latinoamericana,activa
+Enseñanza Media|Electivos|Chile y la Región Latinoamericana|Unidad 1,1h_dVZ5Z2C8gFjSQOlw1_IM-c89UfmffA,Enseñanza Media,Electivos,Chile y la Región Latinoamericana,SI,Unidad 1,Material/Electivos/Chile y la Región Latinoamericana/Unidad 1,activa
+Enseñanza Media|Electivos|Chile y la Región Latinoamericana|Unidad 2,1TayQwFNTjdO1D04JJGDIHAKA7NceAm2z,Enseñanza Media,Electivos,Chile y la Región Latinoamericana,SI,Unidad 2,Material/Electivos/Chile y la Región Latinoamericana/Unidad 2,activa
+Enseñanza Media|Electivos|Chile y la Región Latinoamericana|Unidad 3,1u6EZ2Uljdemeqa1eN_Ym4lfg-LQz_MT9,Enseñanza Media,Electivos,Chile y la Región Latinoamericana,SI,Unidad 3,Material/Electivos/Chile y la Región Latinoamericana/Unidad 3,activa
+Enseñanza Media|Electivos|Chile y la Región Latinoamericana|Unidad 4,1rZ1-aflYUXe84HLA0TvBzKb6PlctYj22,Enseñanza Media,Electivos,Chile y la Región Latinoamericana,SI,Unidad 4,Material/Electivos/Chile y la Región Latinoamericana/Unidad 4,activa
+Enseñanza Media|Electivos|Ciencias de la Salud|,15I8GyNjBa2Rh0-Mp0ulxI_PPAjeagy-Q,Enseñanza Media,Electivos,Ciencias de la Salud,SI,,Material/Electivos/Ciencias de la Salud,activa
+Enseñanza Media|Electivos|Ciencias de la Salud|Unidad 1,17e8TKQgLlaHFS1txMDZpzaNvkvhjEDsl,Enseñanza Media,Electivos,Ciencias de la Salud,SI,Unidad 1,Material/Electivos/Ciencias de la Salud/Unidad 1,activa
+Enseñanza Media|Electivos|Ciencias de la Salud|Unidad 2,1ezSnYwJTMEfh7A4UARKQhjWyC8Ly8sgn,Enseñanza Media,Electivos,Ciencias de la Salud,SI,Unidad 2,Material/Electivos/Ciencias de la Salud/Unidad 2,activa
+Enseñanza Media|Electivos|Ciencias de la Salud|Unidad 3,194AC6V_N-UghHn2-GebY0rLP1IV4oA0s,Enseñanza Media,Electivos,Ciencias de la Salud,SI,Unidad 3,Material/Electivos/Ciencias de la Salud/Unidad 3,activa
+Enseñanza Media|Electivos|Ciencias de la Salud|Unidad 4,1lwaOvq0OUODIbWC0YGHBOicEM86NqweK,Enseñanza Media,Electivos,Ciencias de la Salud,SI,Unidad 4,Material/Electivos/Ciencias de la Salud/Unidad 4,activa
+Enseñanza Media|Electivos|Ciencias del Ejercicio Físico y Deportivo|,1Ryxk1LkY8ySD7cQtXrcojswYFuROIZYs,Enseñanza Media,Electivos,Ciencias del Ejercicio Físico y Deportivo,SI,,Material/Electivos/Ciencias del Ejercicio Físico y Deportivo,activa
+Enseñanza Media|Electivos|Ciencias del Ejercicio Físico y Deportivo|Unidad 1,1fnYqlun7AnXNJGpLanT_QcHi7wcPIPej,Enseñanza Media,Electivos,Ciencias del Ejercicio Físico y Deportivo,SI,Unidad 1,Material/Electivos/Ciencias del Ejercicio Físico y Deportivo/Unidad 1,activa
+Enseñanza Media|Electivos|Ciencias del Ejercicio Físico y Deportivo|Unidad 2,1YLhEP7eLDPuG6u-8Z7JHOePjO27AGO5K,Enseñanza Media,Electivos,Ciencias del Ejercicio Físico y Deportivo,SI,Unidad 2,Material/Electivos/Ciencias del Ejercicio Físico y Deportivo/Unidad 2,activa
+Enseñanza Media|Electivos|Ciencias del Ejercicio Físico y Deportivo|Unidad 3,1fuVFqFIO6-QQjUYwA3D004nok0bClWtD,Enseñanza Media,Electivos,Ciencias del Ejercicio Físico y Deportivo,SI,Unidad 3,Material/Electivos/Ciencias del Ejercicio Físico y Deportivo/Unidad 3,activa
+Enseñanza Media|Electivos|Ciencias del Ejercicio Físico y Deportivo|Unidad 4,14y62ILJml1dmNG2GZsGc5lmMf_lz3hKW,Enseñanza Media,Electivos,Ciencias del Ejercicio Físico y Deportivo,SI,Unidad 4,Material/Electivos/Ciencias del Ejercicio Físico y Deportivo/Unidad 4,activa
+Enseñanza Media|Electivos|Diseño y Arquitectura|,1BTL568aTkHBlzEEH7wOi0etKoQOjGl-2,Enseñanza Media,Electivos,Diseño y Arquitectura,SI,,Material/Electivos/Diseño y Arquitectura,activa
+Enseñanza Media|Electivos|Diseño y Arquitectura|Unidad 1,1Pr9FQvOLYBjSRG71Y0cNfZRp5kioBfAw,Enseñanza Media,Electivos,Diseño y Arquitectura,SI,Unidad 1,Material/Electivos/Diseño y Arquitectura/Unidad 1,activa
+Enseñanza Media|Electivos|Diseño y Arquitectura|Unidad 2,1l5dFispkuCX2RMQifyZulzAMx2476xSo,Enseñanza Media,Electivos,Diseño y Arquitectura,SI,Unidad 2,Material/Electivos/Diseño y Arquitectura/Unidad 2,activa
+Enseñanza Media|Electivos|Diseño y Arquitectura|Unidad 3,1j8LA6a9UkJvR6RSUUbjmiHIQs5WOtik7,Enseñanza Media,Electivos,Diseño y Arquitectura,SI,Unidad 3,Material/Electivos/Diseño y Arquitectura/Unidad 3,activa
+Enseñanza Media|Electivos|Diseño y Arquitectura|Unidad 4,19RSCoMDt1NXy5QH56rAcfshRrYtoK_6h,Enseñanza Media,Electivos,Diseño y Arquitectura,SI,Unidad 4,Material/Electivos/Diseño y Arquitectura/Unidad 4,activa
+Enseñanza Media|Electivos|Economía y Sociedad|,18HEfCbGLmBxBmVrQOuZiib-i8OeArW8Z,Enseñanza Media,Electivos,Economía y Sociedad,SI,,Material/Electivos/Economía y Sociedad,activa
+Enseñanza Media|Electivos|Economía y Sociedad|Unidad 1,1Sybh02VFKrLvKsB-_p6uopHX57EEuINT,Enseñanza Media,Electivos,Economía y Sociedad,SI,Unidad 1,Material/Electivos/Economía y Sociedad/Unidad 1,activa
+Enseñanza Media|Electivos|Economía y Sociedad|Unidad 2,1L-m6azP8z8OyR9Sr6n7pAnVvwNBYTonZ,Enseñanza Media,Electivos,Economía y Sociedad,SI,Unidad 2,Material/Electivos/Economía y Sociedad/Unidad 2,activa
+Enseñanza Media|Electivos|Economía y Sociedad|Unidad 3,1MSB1m2gyn62jNIMhqwXxjKu0lfgrD0DF,Enseñanza Media,Electivos,Economía y Sociedad,SI,Unidad 3,Material/Electivos/Economía y Sociedad/Unidad 3,activa
+Enseñanza Media|Electivos|Economía y Sociedad|Unidad 4,14tJKPxmQslQ_85rG2MFvWSTAnAbH6IJ7,Enseñanza Media,Electivos,Economía y Sociedad,SI,Unidad 4,Material/Electivos/Economía y Sociedad/Unidad 4,activa
+Enseñanza Media|Electivos|Estética|,1HSlp-8IWvyEUtJGXH9-JOEqz4lt2kdLw,Enseñanza Media,Electivos,Estética,SI,,Material/Electivos/Estética,activa
+Enseñanza Media|Electivos|Estética|Unidad 1,18BtuHYtmPUuwnzTZ3B6w4H_MRX-xFRLT,Enseñanza Media,Electivos,Estética,SI,Unidad 1,Material/Electivos/Estética/Unidad 1,activa
+Enseñanza Media|Electivos|Estética|Unidad 2,1G-Ir5_yD66pZADRmI2QgV7GQL73C360F,Enseñanza Media,Electivos,Estética,SI,Unidad 2,Material/Electivos/Estética/Unidad 2,activa
+Enseñanza Media|Electivos|Estética|Unidad 3,1EMMI8zJCLsPjt1ZKUXLP43dm5Y5KxN_L,Enseñanza Media,Electivos,Estética,SI,Unidad 3,Material/Electivos/Estética/Unidad 3,activa
+Enseñanza Media|Electivos|Estética|Unidad 4,150LEL3onhhS4t9XvSR6-mtK1B4HPmKIa,Enseñanza Media,Electivos,Estética,SI,Unidad 4,Material/Electivos/Estética/Unidad 4,activa
+Enseñanza Media|Electivos|Expresión Corporal|,1p0zI70w9wdWEu3C1U3jYnN03aAV1oWJm,Enseñanza Media,Electivos,Expresión Corporal,SI,,Material/Electivos/Expresión Corporal,activa
+Enseñanza Media|Electivos|Expresión Corporal|Unidad 1,1uzPJjjWlvF8ky4F_zG59TsArTz24ga74,Enseñanza Media,Electivos,Expresión Corporal,SI,Unidad 1,Material/Electivos/Expresión Corporal/Unidad 1,activa
+Enseñanza Media|Electivos|Expresión Corporal|Unidad 2,1LSkQ0tLwutzrqYLExUQ8h5G3_1yKMmEX,Enseñanza Media,Electivos,Expresión Corporal,SI,Unidad 2,Material/Electivos/Expresión Corporal/Unidad 2,activa
+Enseñanza Media|Electivos|Expresión Corporal|Unidad 3,1OEdtTbCOctE_LZYbjHlLvd-tNufLvdDH,Enseñanza Media,Electivos,Expresión Corporal,SI,Unidad 3,Material/Electivos/Expresión Corporal/Unidad 3,activa
+Enseñanza Media|Electivos|Expresión Corporal|Unidad 4,1zv29C1JByqNk3pRNz19IeDvTDSgVBlLd,Enseñanza Media,Electivos,Expresión Corporal,SI,Unidad 4,Material/Electivos/Expresión Corporal/Unidad 4,activa
+Enseñanza Media|Electivos|Filosofía Política|,1yhwwZGRwnjg7BdmfOU4q8uOvS7drhWI6,Enseñanza Media,Electivos,Filosofía Política,SI,,Material/Electivos/Filosofía Política,activa
+Enseñanza Media|Electivos|Filosofía Política|Unidad 1,13O1tOOoDVFbUeifolDtqK0BPigOOJ9y9,Enseñanza Media,Electivos,Filosofía Política,SI,Unidad 1,Material/Electivos/Filosofía Política/Unidad 1,activa
+Enseñanza Media|Electivos|Filosofía Política|Unidad 2,1PiGJYKHdTvmjaeBD2i-NsYeOxAPL7b8l,Enseñanza Media,Electivos,Filosofía Política,SI,Unidad 2,Material/Electivos/Filosofía Política/Unidad 2,activa
+Enseñanza Media|Electivos|Filosofía Política|Unidad 3,1WjbkZL33x8eKIth9Wqw4OgtHBfKrQkwL,Enseñanza Media,Electivos,Filosofía Política,SI,Unidad 3,Material/Electivos/Filosofía Política/Unidad 3,activa
+Enseñanza Media|Electivos|Filosofía Política|Unidad 4,1iow4_GT_BIitvJDLZOtgHMA-NbmlghBi,Enseñanza Media,Electivos,Filosofía Política,SI,Unidad 4,Material/Electivos/Filosofía Política/Unidad 4,activa
+Enseñanza Media|Electivos|Física|,148pnvQZwzaW1GvC6bRRRUS0g11ucXqvq,Enseñanza Media,Electivos,Física,SI,,Material/Electivos/Física,activa
+Enseñanza Media|Electivos|Física|Unidad 1,13h6ffpIbzXpfHei4VKZWvg3hWuYc_TFj,Enseñanza Media,Electivos,Física,SI,Unidad 1,Material/Electivos/Física/Unidad 1,activa
+Enseñanza Media|Electivos|Física|Unidad 2,1ch5S9c5GmLwOeAxj4krvKBLdXS22tlbt,Enseñanza Media,Electivos,Física,SI,Unidad 2,Material/Electivos/Física/Unidad 2,activa
+Enseñanza Media|Electivos|Física|Unidad 3,10yQ06GHtJ_muNBOZxtbDolI54Q0mB4WX,Enseñanza Media,Electivos,Física,SI,Unidad 3,Material/Electivos/Física/Unidad 3,activa
+Enseñanza Media|Electivos|Física|Unidad 4,10CgMWkWORc-tcFYO708EnCPEK9YHHNWg,Enseñanza Media,Electivos,Física,SI,Unidad 4,Material/Electivos/Física/Unidad 4,activa
+Enseñanza Media|Electivos|Geometría 3D|,1icZtv1JgzbD5mwuLU-TW8B-DP51LbGzB,Enseñanza Media,Electivos,Geometría 3D,SI,,Material/Electivos/Geometría 3D,activa
+Enseñanza Media|Electivos|Geometría 3D|Unidad 1,1F_23JEjgOfGIAgS0pYuUdCl4S0U-NM--,Enseñanza Media,Electivos,Geometría 3D,SI,Unidad 1,Material/Electivos/Geometría 3D/Unidad 1,activa
+Enseñanza Media|Electivos|Geometría 3D|Unidad 2,1kEMb-uomnCiPn-Xi_0Y85kFVrsSlMJQI,Enseñanza Media,Electivos,Geometría 3D,SI,Unidad 2,Material/Electivos/Geometría 3D/Unidad 2,activa
+Enseñanza Media|Electivos|Geometría 3D|Unidad 3,1YVpjm5mI_XvtKvdFTp9CEcnVP771avqq,Enseñanza Media,Electivos,Geometría 3D,SI,Unidad 3,Material/Electivos/Geometría 3D/Unidad 3,activa
+Enseñanza Media|Electivos|Geometría 3D|Unidad 4,1GjRQFPwekYd1waxSWg2i269rlOy1kjxQ,Enseñanza Media,Electivos,Geometría 3D,SI,Unidad 4,Material/Electivos/Geometría 3D/Unidad 4,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Danza|,1_1-ueJonJC3UH5Eri_MD2E30VGXAj53U,Enseñanza Media,Electivos,Interpretación y Creación en Danza,SI,,Material/Electivos/Interpretación y Creación en Danza,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Danza|Unidad 1,11tPCSwAj6CD_Fy8rONxWEjjUbn0l4IAf,Enseñanza Media,Electivos,Interpretación y Creación en Danza,SI,Unidad 1,Material/Electivos/Interpretación y Creación en Danza/Unidad 1,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Danza|Unidad 2,1rxIzEYQ1laz2IlMsnRwY5VKlba1R2otE,Enseñanza Media,Electivos,Interpretación y Creación en Danza,SI,Unidad 2,Material/Electivos/Interpretación y Creación en Danza/Unidad 2,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Danza|Unidad 3,1j4Y9bJU_dIDPoEqvOTL3xSuTrcwet9N8,Enseñanza Media,Electivos,Interpretación y Creación en Danza,SI,Unidad 3,Material/Electivos/Interpretación y Creación en Danza/Unidad 3,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Danza|Unidad 4,1WFrN0c-Z23EA4Qw1LcNMDQLaGmy1Ypz6,Enseñanza Media,Electivos,Interpretación y Creación en Danza,SI,Unidad 4,Material/Electivos/Interpretación y Creación en Danza/Unidad 4,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Teatro|,1iWniViUrmBPciDTmcA-dI81MMnMH4ue0,Enseñanza Media,Electivos,Interpretación y Creación en Teatro,SI,,Material/Electivos/Interpretación y Creación en Teatro,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Teatro|Unidad 1,1COLkbSQ_o3Cy4VFQO9J0wpdFeqHTB5ua,Enseñanza Media,Electivos,Interpretación y Creación en Teatro,SI,Unidad 1,Material/Electivos/Interpretación y Creación en Teatro/Unidad 1,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Teatro|Unidad 2,126bxvgDOIYjKaMsVB_mUizpjHZGq9Jgd,Enseñanza Media,Electivos,Interpretación y Creación en Teatro,SI,Unidad 2,Material/Electivos/Interpretación y Creación en Teatro/Unidad 2,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Teatro|Unidad 3,18fX9US53aZ8V2VsbOWcVYlcFQ_N90gsE,Enseñanza Media,Electivos,Interpretación y Creación en Teatro,SI,Unidad 3,Material/Electivos/Interpretación y Creación en Teatro/Unidad 3,activa
+Enseñanza Media|Electivos|Interpretación y Creación en Teatro|Unidad 4,1FtfrbpQj5-UiS4ADYo3BjrgssQX_ZLTV,Enseñanza Media,Electivos,Interpretación y Creación en Teatro,SI,Unidad 4,Material/Electivos/Interpretación y Creación en Teatro/Unidad 4,activa
+Enseñanza Media|Electivos|Lectura y Escritura Especializadas|,1u8kQZmwpWHnU-iRg6RRz0IhADjdwjYW8,Enseñanza Media,Electivos,Lectura y Escritura Especializadas,SI,,Material/Electivos/Lectura y Escritura Especializadas,activa
+Enseñanza Media|Electivos|Lectura y Escritura Especializadas|Unidad 1,1STwGChSEjmMfJB8rY2Cl83ZgWt8sBBpB,Enseñanza Media,Electivos,Lectura y Escritura Especializadas,SI,Unidad 1,Material/Electivos/Lectura y Escritura Especializadas/Unidad 1,activa
+Enseñanza Media|Electivos|Lectura y Escritura Especializadas|Unidad 2,1cld-bB1ixPmM6-pRkNdTv24HwBu5Fs-n,Enseñanza Media,Electivos,Lectura y Escritura Especializadas,SI,Unidad 2,Material/Electivos/Lectura y Escritura Especializadas/Unidad 2,activa
+Enseñanza Media|Electivos|Lectura y Escritura Especializadas|Unidad 3,1432cWxNCSKQ2XCO2j-eKPdUS7Bh8Ym6T,Enseñanza Media,Electivos,Lectura y Escritura Especializadas,SI,Unidad 3,Material/Electivos/Lectura y Escritura Especializadas/Unidad 3,activa
+Enseñanza Media|Electivos|Lectura y Escritura Especializadas|Unidad 4,1KTZz6IFbVSYvhMcCH2wM8DS_XgauL-rJ,Enseñanza Media,Electivos,Lectura y Escritura Especializadas,SI,Unidad 4,Material/Electivos/Lectura y Escritura Especializadas/Unidad 4,activa
+"Enseñanza Media|Electivos|Límites, Derivadas e Integrales|",1DLAjuG-XizIFhBtXpNSUTRbCfrVrXjTb,Enseñanza Media,Electivos,"Límites, Derivadas e Integrales",SI,,"Material/Electivos/Límites, Derivadas e Integrales",activa
+"Enseñanza Media|Electivos|Límites, Derivadas e Integrales|Unidad 1",14xFOxxAnud7zo_Fd19MrZiTa8qPb0kJx,Enseñanza Media,Electivos,"Límites, Derivadas e Integrales",SI,Unidad 1,"Material/Electivos/Límites, Derivadas e Integrales/Unidad 1",activa
+"Enseñanza Media|Electivos|Límites, Derivadas e Integrales|Unidad 2",1V4tDB4Jitu2OOc4v8jPWAlqmAuB5UFUl,Enseñanza Media,Electivos,"Límites, Derivadas e Integrales",SI,Unidad 2,"Material/Electivos/Límites, Derivadas e Integrales/Unidad 2",activa
+"Enseñanza Media|Electivos|Límites, Derivadas e Integrales|Unidad 3",1V5Lk-wlbD-Kv69ujTANq5MRAXiOZtuZM,Enseñanza Media,Electivos,"Límites, Derivadas e Integrales",SI,Unidad 3,"Material/Electivos/Límites, Derivadas e Integrales/Unidad 3",activa
+"Enseñanza Media|Electivos|Límites, Derivadas e Integrales|Unidad 4",1ZO67Lr-KgcDi0oEe1eMwoKzngls-7r9x,Enseñanza Media,Electivos,"Límites, Derivadas e Integrales",SI,Unidad 4,"Material/Electivos/Límites, Derivadas e Integrales/Unidad 4",activa
+Enseñanza Media|Electivos|Pensamiento Computacional|,1WaZo17GW4lhQbIUPY4UCs8HBScnEEOQd,Enseñanza Media,Electivos,Pensamiento Computacional,SI,,Material/Electivos/Pensamiento Computacional,activa
+Enseñanza Media|Electivos|Pensamiento Computacional|Unidad 1,1gx7f0oyNCXaY5MPRpEOvqRTxfvuSzuEE,Enseñanza Media,Electivos,Pensamiento Computacional,SI,Unidad 1,Material/Electivos/Pensamiento Computacional/Unidad 1,activa
+Enseñanza Media|Electivos|Pensamiento Computacional|Unidad 2,1daOOLmM89zTBgc7K6iBOjDzxu6kQyK--,Enseñanza Media,Electivos,Pensamiento Computacional,SI,Unidad 2,Material/Electivos/Pensamiento Computacional/Unidad 2,activa
+Enseñanza Media|Electivos|Pensamiento Computacional|Unidad 3,1IcohS2cZ2j6nmA7n8pUcAvoahbYpF8xk,Enseñanza Media,Electivos,Pensamiento Computacional,SI,Unidad 3,Material/Electivos/Pensamiento Computacional/Unidad 3,activa
+Enseñanza Media|Electivos|Pensamiento Computacional|Unidad 4,1lbs4Qw7-41qWbSRIvRuY10-IM977hza5,Enseñanza Media,Electivos,Pensamiento Computacional,SI,Unidad 4,Material/Electivos/Pensamiento Computacional/Unidad 4,activa
+Enseñanza Media|Electivos|Probabilidad y Estadística|,1xxsZsFD1hkA_ILfAfnekWOb8BPhtML_8,Enseñanza Media,Electivos,Probabilidad y Estadística,SI,,Material/Electivos/Probabilidad y Estadística,activa
+Enseñanza Media|Electivos|Probabilidad y Estadística|Unidad 1,1pNvS338jqKDaeVkbfxLAOKZtXkuK5Jsx,Enseñanza Media,Electivos,Probabilidad y Estadística,SI,Unidad 1,Material/Electivos/Probabilidad y Estadística/Unidad 1,activa
+Enseñanza Media|Electivos|Probabilidad y Estadística|Unidad 2,1WdMHz6dAl636Nv0Yi2IrpSoT0Als8C_T,Enseñanza Media,Electivos,Probabilidad y Estadística,SI,Unidad 2,Material/Electivos/Probabilidad y Estadística/Unidad 2,activa
+Enseñanza Media|Electivos|Probabilidad y Estadística|Unidad 3,1YP7tyqZdBtE8i29QnrrG0ArEf0oQWmLn,Enseñanza Media,Electivos,Probabilidad y Estadística,SI,Unidad 3,Material/Electivos/Probabilidad y Estadística/Unidad 3,activa
+Enseñanza Media|Electivos|Probabilidad y Estadística|Unidad 4,1gGs02u4Sk8efBxl9LI7Nd23CFbclG_EU,Enseñanza Media,Electivos,Probabilidad y Estadística,SI,Unidad 4,Material/Electivos/Probabilidad y Estadística/Unidad 4,activa
+Enseñanza Media|Electivos|Promoción de Estilos de Vida Activos y Saludables|,1etQsD7bkvzoTBuelKcvuRZnL2eV28nKI,Enseñanza Media,Electivos,Promoción de Estilos de Vida Activos y Saludables,SI,,Material/Electivos/Promoción de Estilos de Vida Activos y Saludables,activa
+Enseñanza Media|Electivos|Promoción de Estilos de Vida Activos y Saludables|Unidad 1,1zk49DwvvmVPBFXPxln9ZWiDJ7DTD9eSm,Enseñanza Media,Electivos,Promoción de Estilos de Vida Activos y Saludables,SI,Unidad 1,Material/Electivos/Promoción de Estilos de Vida Activos y Saludables/Unidad 1,activa
+Enseñanza Media|Electivos|Promoción de Estilos de Vida Activos y Saludables|Unidad 2,15T3LEoBEvP6XDQZ-PIkjUAKe-J-Mjlur,Enseñanza Media,Electivos,Promoción de Estilos de Vida Activos y Saludables,SI,Unidad 2,Material/Electivos/Promoción de Estilos de Vida Activos y Saludables/Unidad 2,activa
+Enseñanza Media|Electivos|Promoción de Estilos de Vida Activos y Saludables|Unidad 3,1-00PC10AKXLVTLRlDNyV04OZp2GlrsH7,Enseñanza Media,Electivos,Promoción de Estilos de Vida Activos y Saludables,SI,Unidad 3,Material/Electivos/Promoción de Estilos de Vida Activos y Saludables/Unidad 3,activa
+Enseñanza Media|Electivos|Promoción de Estilos de Vida Activos y Saludables|Unidad 4,10ZX4Ynu6xfvNVj2IZ1NSiHVpcGYfNNj1,Enseñanza Media,Electivos,Promoción de Estilos de Vida Activos y Saludables,SI,Unidad 4,Material/Electivos/Promoción de Estilos de Vida Activos y Saludables/Unidad 4,activa
+Enseñanza Media|Electivos|Química|,1kjYtL9jmJ71z15hb6ksZ_7PqYkiX3_R1,Enseñanza Media,Electivos,Química,SI,,Material/Electivos/Química,activa
+Enseñanza Media|Electivos|Química|Unidad 1,1sd44fyuAbF3QcJHpGhLWLBq5BpPx0WDM,Enseñanza Media,Electivos,Química,SI,Unidad 1,Material/Electivos/Química/Unidad 1,activa
+Enseñanza Media|Electivos|Química|Unidad 2,14myX-YA0vrSSV4tGiqzn5XkiVEU82BzG,Enseñanza Media,Electivos,Química,SI,Unidad 2,Material/Electivos/Química/Unidad 2,activa
+Enseñanza Media|Electivos|Química|Unidad 3,1o7HZqVvHN5tx5W8U-sJy0ljXF8oZZKds,Enseñanza Media,Electivos,Química,SI,Unidad 3,Material/Electivos/Química/Unidad 3,activa
+Enseñanza Media|Electivos|Química|Unidad 4,1zm5hU4_wm3mFkY-vZuONGmoiiXAxnJfn,Enseñanza Media,Electivos,Química,SI,Unidad 4,Material/Electivos/Química/Unidad 4,activa
+Enseñanza Media|Electivos|Taller de Literatura|,1_SpYwkfaADIMjdzvxbc0NrYvhon2Z4Z0,Enseñanza Media,Electivos,Taller de Literatura,SI,,Material/Electivos/Taller de Literatura,activa
+Enseñanza Media|Electivos|Taller de Literatura|Unidad 1,1Oio6-KDTnfhJRw1etQ2VKjNH9wzeBW3-,Enseñanza Media,Electivos,Taller de Literatura,SI,Unidad 1,Material/Electivos/Taller de Literatura/Unidad 1,activa
+Enseñanza Media|Electivos|Taller de Literatura|Unidad 2,1nP4KBtQIZQ3EAKmPpDE5kcfsOtqwekDl,Enseñanza Media,Electivos,Taller de Literatura,SI,Unidad 2,Material/Electivos/Taller de Literatura/Unidad 2,activa
+Enseñanza Media|Electivos|Taller de Literatura|Unidad 3,1ucAaKHPYMoSI3WtkS2r259Cndn2q37Y6,Enseñanza Media,Electivos,Taller de Literatura,SI,Unidad 3,Material/Electivos/Taller de Literatura/Unidad 3,activa
+Enseñanza Media|Electivos|Taller de Literatura|Unidad 4,1tk6qUy22YKtzfI_xhQ0UKW_lwvZU-DGI,Enseñanza Media,Electivos,Taller de Literatura,SI,Unidad 4,Material/Electivos/Taller de Literatura/Unidad 4,activa
+Enseñanza Media|Transversal y Gestión||,1ygo5K3apqEQWVIy63tP19Tai8qfFSZFs,Enseñanza Media,Transversal y Gestión,,NO,,Material/Transversal y Gestión,activa
+Enseñanza Media|Transversal y Gestión|Transversal Media y Gestión|,1AUIoGd0AHibIdcLpOeEPOVsBLnLRlNRq,Enseñanza Media,Transversal y Gestión,Transversal Media y Gestión,NO,,Material/Transversal y Gestión/Transversal Media y Gestión,activa
+Profesores|Profesores||,1nyOBMghxcmp6QcYzmddNrd6Q6D9FhMga,Profesores,Profesores,,NO,,Material/Profesores,activa
+Profesores|Profesores|Evaluación Docente|,1rvDDTkXViU1_dGeXDBVzJ3XNcFiWNoEO,Profesores,Profesores,Evaluación Docente,NO,,Material/Profesores/Evaluación Docente,activa
+Profesores|Profesores|Plan Lector y Mediación|,1AGG6OSWmGctNij5B7KZjzSQI0VvWVwOY,Profesores,Profesores,Plan Lector y Mediación,NO,,Material/Profesores/Plan Lector y Mediación,activa
+Profesores|Profesores|Portafolio y Formación Docente|,1s_9TblkqrlXFQbW_NrywCRudkhXWOG67,Profesores,Profesores,Portafolio y Formación Docente,NO,,Material/Profesores/Portafolio y Formación Docente,activa
