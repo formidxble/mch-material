@@ -28,11 +28,21 @@ import LessonBasket from "./components/LessonBasket";
 import CoveragePrepView from "./components/CoveragePrepView";
 import RelocationsView from "./components/RelocationsView";
 import StandardsView from "./components/StandardsView";
+import TrayectoriasView from "./components/trayectorias/TrayectoriasView";
+import { type TrajectoriesDataset } from "./components/trayectorias/types";
 import TeacherAuditView from "./components/TeacherAuditView";
 import PreviewModal from "./components/PreviewModal";
 import RelocateModal from "./components/RelocateModal";
 
-type ActiveTab = "planner" | "standards" | "search" | "basket" | "relocations" | "coverage" | "audit";
+type ActiveTab =
+  | "planner"
+  | "standards"
+  | "trajectories"
+  | "search"
+  | "basket"
+  | "relocations"
+  | "coverage"
+  | "audit";
 
 const PLAN_STORAGE_KEY = "cmc_banco_docente_plan_v1";
 const REL_STORAGE_KEY = "cmc_banco_docente_relocations_v1";
@@ -57,6 +67,8 @@ function inferDefaultMoment(tipo: string): LessonMoment {
 export default function App() {
   const [baseDataset, setBaseDataset] = useState<BancoDataset | null>(null);
   const [standards, setStandards] = useState<StandardsDataset | null>(null);
+  const [trajectories, setTrajectories] = useState<TrajectoriesDataset | null>(null);
+  const [trajectoriesError, setTrajectoriesError] = useState("");
   const [teacherAudit, setTeacherAudit] = useState<TeacherAuditDataset | null>(null);
   const [loadError, setLoadError] = useState("");
   const [tab, setTab] = useState<ActiveTab>("planner");
@@ -141,6 +153,14 @@ export default function App() {
       .catch(() => {
         // optional enrichment
       });
+
+    fetch("./data/trayectorias-simce.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data: TrajectoriesDataset) => setTrajectories(data))
+      .catch((err) => setTrajectoriesError(String(err)));
 
     fetch("./data/auditoria-docentes.json")
       .then((res) => (res.ok ? res.json() : null))
@@ -389,6 +409,13 @@ export default function App() {
             </button>
             <button
               type="button"
+              className={`nav-tab ${tab === "trajectories" ? "active" : ""}`}
+              onClick={() => setTab("trajectories")}
+            >
+              <GitBranch size={15} /> Trayectorias SIMCE
+            </button>
+            <button
+              type="button"
               className={`nav-tab ${tab === "search" ? "active" : ""}`}
               onClick={() => setTab("search")}
             >
@@ -438,14 +465,6 @@ export default function App() {
           </nav>
 
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            <a
-              href="./trayectorias/"
-              className="topbar-link"
-              style={{ background: "rgba(255, 255, 255, 0.2)", fontWeight: 600 }}
-              title="Abrir Atlas Visual de Trayectorias SIMCE"
-            >
-              <GitBranch size={13} /> Trayectorias SIMCE
-            </a>
             <a
               href="https://drive.google.com/drive/folders/1xw20x9I5jbkHiRSrDEIB1PMBI3KTL_tu"
               target="_blank"
@@ -499,7 +518,20 @@ export default function App() {
             initialAsig={stdJumpTarget?.asig}
             initialUnit={stdJumpTarget?.unidad}
             onOpenUnitInPlanner={handleOpenUnitInPlanner}
+            onOpenTrajectories={() => {
+              setTab("trajectories");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
             onCopyText={handleCopyText}
+          />
+        )}
+
+        {tab === "trajectories" && (
+          <TrayectoriasView
+            dataset={trajectories}
+            loadError={trajectoriesError}
+            onCopyText={handleCopyText}
+            onOpenUnitInPlanner={handleOpenUnitInPlanner}
           />
         )}
 

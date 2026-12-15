@@ -9,6 +9,7 @@ import {
   ExternalLink,
   FileText,
   FolderOpen,
+  GitBranch,
   Layers,
   Printer,
   Search,
@@ -34,6 +35,7 @@ interface StandardsViewProps {
   initialAsig?: string;
   initialUnit?: string;
   onOpenUnitInPlanner: (ciclo: string, curso: string, asig: string, unidad: string) => void;
+  onOpenTrajectories?: () => void;
   onCopyText: (text: string, label: string) => void;
 }
 
@@ -63,6 +65,7 @@ export default function StandardsView({
   initialAsig,
   initialUnit,
   onOpenUnitInPlanner,
+  onOpenTrajectories,
   onCopyText,
 }: StandardsViewProps) {
   // Si el docente viene desde una unidad específica del Planificador, abre "Por Curso y Unidad";
@@ -566,12 +569,22 @@ export default function StandardsView({
           </p>
         </div>
         <div className="no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <a
-            href="./trayectorias/"
-            className="btn btn-primary"
-          >
-            <ExternalLink size={14} /> Mapa Visual de Trayectorias SIMCE
-          </a>
+          {onOpenTrajectories ? (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={onOpenTrajectories}
+            >
+              <GitBranch size={14} /> Mapa Visual de Trayectorias SIMCE
+            </button>
+          ) : (
+            <a
+              href="./trayectorias/"
+              className="btn btn-primary"
+            >
+              <ExternalLink size={14} /> Mapa Visual de Trayectorias SIMCE
+            </a>
+          )}
           <a
             href={standards.meta.sheet_matrix_url}
             target="_blank"

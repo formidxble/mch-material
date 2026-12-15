@@ -1,0 +1,1536 @@
+/* ==========================================================================
+   Trayectorias SIMCE — Estilos encapsulados dentro de .trayectorias-scope
+   Integrado en Planificador y Banco de Material Docente
+   ========================================================================== */
+
+.trayectorias-scope {
+  --ink-950: #0c1b33;
+  --ink-900: #14253f;
+  --ink-700: #3a4d68;
+  --ink-500: #64758d;
+  --ink-400: #8796ab;
+
+  --navy-950: #0d1f3a;
+  --navy-900: #13294b;
+  --navy-800: #1c3d6e;
+  --navy-700: #25518e;
+  --navy-100: #e6effa;
+  --navy-50: #f2f6fc;
+
+  --paper: #f6f4ee;
+  --paper-deep: #ece9e0;
+  --surface: #ffffff;
+  --surface-warm: #faf9f5;
+  --border: #dfddd4;
+  --border-strong: #c8c4b7;
+
+  /* Niveles de desempeño SIMCE */
+  --insuf-bg: #fdf1f1;
+  --insuf-fg: #a61e22;
+  --insuf-bd: #f3c4c6;
+
+  --elem-bg: #fef6e7;
+  --elem-fg: #a6520a;
+  --elem-bd: #f0cfa0;
+
+  --adec-bg: #e7f6f3;
+  --adec-fg: #0e6f67;
+  --adec-bd: #98d8ce;
+
+  --adv-bg: #eef2ff;
+  --adv-fg: #3730a3;
+  --adv-bd: #c5cdfa;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-xs: 0 1px 2px rgba(12, 27, 51, 0.05);
+  --shadow-sm: 0 4px 14px rgba(12, 27, 51, 0.06);
+  --shadow-md: 0 12px 30px rgba(12, 27, 51, 0.1);
+}
+
+.trayectorias-scope .serif {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.trayectorias-subnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: var(--navy-950);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.trayectorias-subnav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.trayectorias-subnav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.trayectorias-subnav-tab:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.trayectorias-subnav-tab.active {
+  background: #ffffff;
+  color: var(--navy-950);
+  font-weight: 700;
+}
+
+.trayectorias-subnav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trayectorias-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.14s ease;
+}
+
+.trayectorias-subnav-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+}
+
+.trayectorias-scope .hero-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.trayectorias-scope .hero-head h1 {
+  font-family: "Fraunces", Georgia, serif;
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-950);
+  line-height: 1.2;
+}
+
+.trayectorias-scope .hero-head p {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-700);
+  max-width: 780px;
+}
+
+/* Surfaces */
+.trayectorias-scope .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.trayectorias-scope .panel-pad {
+  padding: 16px 20px;
+}
+
+/* Controls bar */
+.trayectorias-scope .control-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 16px;
+}
+
+.trayectorias-scope .control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trayectorias-scope .control-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-500);
+  margin-bottom: 6px;
+}
+
+.trayectorias-scope .segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--paper-deep);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.trayectorias-scope .seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-700);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.trayectorias-scope .seg-btn:hover {
+  color: var(--ink-950);
+}
+
+.trayectorias-scope .seg-btn.active {
+  background: var(--surface);
+  color: var(--navy-950);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Milestone pills */
+.trayectorias-scope .milestone-rail {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trayectorias-scope .milestone-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-warm);
+  color: var(--ink-900);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: 142px;
+}
+
+.trayectorias-scope .milestone-pill:hover {
+  border-color: var(--navy-700);
+  background: var(--navy-50);
+  transform: translateY(-1px);
+}
+
+.trayectorias-scope .milestone-pill.active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.trayectorias-scope .milestone-pill-title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.trayectorias-scope .milestone-pill-sub {
+  font-size: 11px;
+  opacity: 0.78;
+  margin-top: 2px;
+}
+
+/* Badges & Buttons */
+.trayectorias-scope .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.trayectorias-scope .badge-navy {
+  background: var(--navy-100);
+  color: var(--navy-800);
+  border-color: #c8daf4;
+}
+
+.trayectorias-scope .badge-neutral {
+  background: #f1f3f5;
+  color: #3a495c;
+  border-color: #dce1e7;
+}
+
+.trayectorias-scope .badge-ok {
+  background: var(--adec-bg);
+  color: var(--adec-fg);
+  border-color: var(--adec-bd);
+}
+
+.trayectorias-scope .badge-warn {
+  background: var(--elem-bg);
+  color: var(--elem-fg);
+  border-color: var(--elem-bd);
+}
+
+.trayectorias-scope .badge-err {
+  background: var(--insuf-bg);
+  color: var(--insuf-fg);
+  border-color: var(--insuf-bd);
+}
+
+.trayectorias-scope .badge-adv {
+  background: var(--adv-bg);
+  color: var(--adv-fg);
+  border-color: var(--adv-bd);
+}
+
+.trayectorias-scope .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-900);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.trayectorias-scope .btn:hover {
+  background: var(--navy-50);
+  border-color: var(--navy-700);
+  text-decoration: none;
+}
+
+.trayectorias-scope .btn-primary {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #ffffff;
+}
+
+.trayectorias-scope .btn-primary:hover {
+  background: var(--navy-950);
+  border-color: var(--navy-950);
+  color: #ffffff;
+}
+
+.trayectorias-scope .btn-sm {
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+.trayectorias-scope .chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-700);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+
+.trayectorias-scope .chip:hover {
+  border-color: var(--navy-700);
+  background: var(--navy-50);
+}
+
+.trayectorias-scope .chip.active {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   VISTA 1: MAPA DE TRAYECTORIA SVG + INSPECTOR LATERAL
+   ========================================================================== */
+
+.trayectorias-scope .trajectory-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 410px;
+  gap: 16px;
+  align-items: start;
+}
+
+.trayectorias-scope .canvas-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.trayectorias-scope .canvas-toolbar {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-warm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trayectorias-scope .canvas-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 760px;
+  padding: 16px 14px 20px;
+  background: linear-gradient(180deg, #fcfbf8 0%, #f7f5ef 100%);
+}
+
+.trayectorias-scope .trajectory-svg {
+  display: block;
+  min-width: 780px;
+  width: 100%;
+  user-select: none;
+}
+
+.trayectorias-scope .traj-edge {
+  fill: none;
+  transition: opacity 0.18s ease, stroke-width 0.18s ease;
+  pointer-events: none;
+}
+
+.trayectorias-scope .traj-node {
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.15s ease;
+}
+
+.trayectorias-scope .traj-node rect {
+  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
+}
+
+/* Inspector Lateral */
+.trayectorias-scope .inspector-card {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+}
+
+.trayectorias-scope .inspector-empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--ink-500);
+}
+
+.trayectorias-scope .inspector-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-500);
+  margin: 14px 0 8px;
+}
+
+.trayectorias-scope .tier-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trayectorias-scope .tier-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 12.2px;
+  line-height: 1.45;
+}
+
+.trayectorias-scope .tier-box-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+
+.trayectorias-scope .tier-elem {
+  background: var(--elem-bg);
+  border-color: var(--elem-bd);
+}
+.trayectorias-scope .tier-elem .tier-box-label {
+  color: var(--elem-fg);
+}
+
+.trayectorias-scope .tier-adec {
+  background: var(--adec-bg);
+  border-color: var(--adec-bd);
+}
+.trayectorias-scope .tier-adec .tier-box-label {
+  color: var(--adec-fg);
+}
+
+.trayectorias-scope .tier-adv {
+  background: var(--adv-bg);
+  border-color: var(--adv-bd);
+}
+.trayectorias-scope .tier-adv .tier-box-label {
+  color: var(--adv-fg);
+}
+
+.trayectorias-scope .tier-insuf {
+  background: var(--insuf-bg);
+  border-color: var(--insuf-bd);
+}
+.trayectorias-scope .tier-insuf .tier-box-label {
+  color: var(--insuf-fg);
+}
+
+/* Timeline dentro del Inspector */
+.trayectorias-scope .route-timeline {
+  position: relative;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trayectorias-scope .route-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.trayectorias-scope .route-step {
+  position: relative;
+}
+
+.trayectorias-scope .route-step-dot {
+  position: absolute;
+  left: -17px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--navy-800);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--navy-800);
+}
+
+.trayectorias-scope .route-step-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.trayectorias-scope .route-oa-card {
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: border-color 0.13s ease, background 0.13s ease;
+}
+
+.trayectorias-scope .route-oa-card:hover {
+  border-color: var(--navy-700);
+  background: var(--navy-50);
+}
+
+/* ==========================================================================
+   VISTA 2: ESCALERA LONGITUDINAL DE PROGRESIÓN (2°B → 2°M)
+   ========================================================================== */
+
+.trayectorias-scope .ladder-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.trayectorias-scope .thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trayectorias-scope .thread-item {
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.14s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trayectorias-scope .thread-item:hover {
+  border-color: var(--navy-700);
+  background: var(--navy-50);
+}
+
+.trayectorias-scope .thread-item.active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.trayectorias-scope .thread-item-eje {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+.trayectorias-scope .thread-item-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.trayectorias-scope .ladder-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.trayectorias-scope .ladder-step-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-xs);
+  position: relative;
+}
+
+.trayectorias-scope .ladder-step-header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.trayectorias-scope .ladder-step-grade {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-950);
+}
+
+/* ==========================================================================
+   VISTA 3: SIMULADOR DE SALTO DE NIVEL (NIVELACIÓN / DESAFÍO)
+   ========================================================================== */
+
+.trayectorias-scope .jump-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.trayectorias-scope .jump-card-btn {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.trayectorias-scope .jump-card-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.trayectorias-scope .jump-card-btn.active {
+  border-width: 2px;
+  box-shadow: var(--shadow-sm);
+}
+
+.trayectorias-scope .jump-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 34px 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.trayectorias-scope .jump-arrow-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy-700);
+}
+
+/* ==========================================================================
+   VISTA 0: MALLA INTERACTIVA DE PROGRESIÓN (MODELO FCFM U. DE CHILE)
+   ========================================================================== */
+
+.trayectorias-scope .mesh-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-900);
+  max-width: 380px;
+  min-width: 220px;
+  flex: 1 1 240px;
+}
+
+.trayectorias-scope .mesh-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.trayectorias-scope .mesh-search-icon {
+  position: absolute;
+  left: 9px;
+  color: var(--ink-400);
+  pointer-events: none;
+}
+
+.trayectorias-scope .mesh-search-input {
+  padding: 6px 26px 6px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--ink-900);
+  width: 175px;
+  transition: border-color 0.14s ease, width 0.16s ease;
+}
+
+.trayectorias-scope .mesh-search-input:focus {
+  outline: none;
+  border-color: var(--navy-700);
+  width: 210px;
+}
+
+.trayectorias-scope .mesh-search-clear {
+  position: absolute;
+  right: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 2px;
+}
+
+.trayectorias-scope .mesh-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-700);
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-warm);
+  transition: all 0.14s ease;
+  user-select: none;
+}
+
+.trayectorias-scope .mesh-toggle.on {
+  background: var(--navy-50);
+  border-color: #b7cff0;
+  color: var(--navy-900);
+}
+
+.trayectorias-scope .mesh-toggle.warn {
+  background: var(--elem-bg);
+  border-color: var(--elem-bd);
+  color: var(--elem-fg);
+}
+
+.trayectorias-scope .mesh-legend-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.trayectorias-scope .mesh-legend-items {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.trayectorias-scope .mesh-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.trayectorias-scope .mesh-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.trayectorias-scope .swatch-selected {
+  background: #0d1f3a;
+  border: 1.5px solid #0d1f3a;
+}
+
+.trayectorias-scope .swatch-prev {
+  background: #dbeafe;
+  border: 1.5px solid #2563eb;
+}
+
+.trayectorias-scope .swatch-next {
+  background: #d1fae5;
+  border: 1.5px solid #0d9488;
+}
+
+.trayectorias-scope .swatch-direct {
+  background: #fef3c7;
+  border: 1.5px solid #d97706;
+}
+
+.trayectorias-scope .mesh-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-700);
+  flex-wrap: wrap;
+}
+
+.trayectorias-scope .mesh-clear-mini {
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-900);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.trayectorias-scope .mesh-clear-mini:hover {
+  background: var(--navy-50);
+  border-color: var(--navy-700);
+}
+
+/* Malla Board & Columns */
+.trayectorias-scope .mesh-board-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.trayectorias-scope .mesh-scroll {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 700px;
+  padding: 18px 18px 24px;
+  background: linear-gradient(180deg, #fcfbf8 0%, #f5f2ea 100%);
+}
+
+.trayectorias-scope .mesh-stage {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+}
+
+.trayectorias-scope .mesh-arrows-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.trayectorias-scope .mesh-arrow-path {
+  transition: opacity 0.16s ease, stroke-width 0.16s ease;
+}
+
+.trayectorias-scope .mesh-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  position: relative;
+}
+
+.trayectorias-scope .mesh-col {
+  width: 184px;
+  flex: 0 0 184px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trayectorias-scope .mesh-col-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 9px 11px;
+  box-shadow: 0 4px 10px rgba(12, 27, 51, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.trayectorias-scope .mesh-col-head.is-simce {
+  background: var(--navy-950);
+  border-color: var(--navy-950);
+  color: #ffffff;
+}
+
+.trayectorias-scope .mesh-col-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.trayectorias-scope .mesh-col-name {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.trayectorias-scope .mesh-col-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  color: var(--ink-700);
+}
+
+.trayectorias-scope .mesh-col-head.is-simce .mesh-col-count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.trayectorias-scope .mesh-col-sub {
+  font-size: 10.5px;
+  color: var(--ink-500);
+  font-weight: 600;
+}
+
+.trayectorias-scope .mesh-simce-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.trayectorias-scope .mesh-simce-badge:hover {
+  background: rgba(251, 191, 36, 0.3);
+}
+
+.trayectorias-scope .mesh-col-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trayectorias-scope .mesh-col-empty {
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-400);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+}
+
+/* OA Card — Estilo Malla Interactiva FCFM */
+.trayectorias-scope .mesh-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  padding: 9px 10px 8px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-900);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 1px 2px rgba(12, 27, 51, 0.04);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease,
+    border-color 0.14s ease, opacity 0.16s ease;
+  overflow: hidden;
+}
+
+.trayectorias-scope .mesh-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4.5px;
+  background: var(--oa-accent, #1c3d6e);
+  transition: background 0.14s ease, width 0.14s ease;
+}
+
+.trayectorias-scope .mesh-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(12, 27, 51, 0.1);
+  border-color: var(--navy-700);
+}
+
+.trayectorias-scope .mesh-card.is-gap {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+/* Estados de relación de la malla */
+.trayectorias-scope .mesh-card.role-selected {
+  background: #0d1f3a;
+  border-color: #0d1f3a;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(13, 31, 58, 0.28);
+  transform: translateY(-1px);
+  z-index: 4;
+}
+
+.trayectorias-scope .mesh-card.role-selected::before {
+  background: #38bdf8;
+  width: 5px;
+}
+
+.trayectorias-scope .mesh-card.role-prev {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #0f172a;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.14);
+  z-index: 3;
+}
+
+.trayectorias-scope .mesh-card.role-prev::before {
+  background: #2563eb;
+  width: 5px;
+}
+
+.trayectorias-scope .mesh-card.role-next {
+  background: #ecfdf5;
+  border-color: #0d9488;
+  color: #0f172a;
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.14);
+  z-index: 3;
+}
+
+.trayectorias-scope .mesh-card.role-next::before {
+  background: #0d9488;
+  width: 5px;
+}
+
+.trayectorias-scope .mesh-card.role-direct-std {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.18);
+  z-index: 4;
+}
+
+.trayectorias-scope .mesh-card.role-direct-std::before {
+  background: #d97706;
+  width: 5px;
+}
+
+.trayectorias-scope .mesh-card.role-same {
+  background: #faf9f5;
+  border-style: dashed;
+  border-color: var(--navy-700);
+  opacity: 0.92;
+}
+
+.trayectorias-scope .mesh-card.role-dim {
+  opacity: 0.22;
+}
+
+.trayectorias-scope .mesh-card.role-dim:hover {
+  opacity: 0.72;
+}
+
+.trayectorias-scope .mesh-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.trayectorias-scope .mesh-card-code {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-950);
+}
+
+.trayectorias-scope .mesh-card.role-selected .mesh-card-code {
+  color: #ffffff;
+}
+
+.trayectorias-scope .mesh-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trayectorias-scope .mesh-role-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.trayectorias-scope .tag-prev {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.trayectorias-scope .tag-next {
+  background: #0d9488;
+  color: #ffffff;
+}
+
+.trayectorias-scope .tag-direct {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.trayectorias-scope .tag-sel {
+  background: rgba(56, 189, 248, 0.25);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+}
+
+.trayectorias-scope .mesh-cov-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.trayectorias-scope .mesh-cov-dot.ok {
+  background: #0e6f67;
+}
+
+.trayectorias-scope .mesh-cov-dot.gap {
+  background: #fef6e7;
+  border: 2px solid #c2610c;
+}
+
+.trayectorias-scope .mesh-card-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--ink-700);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.trayectorias-scope .mesh-card.role-selected .mesh-card-desc {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.trayectorias-scope .mesh-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 1px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(12, 27, 51, 0.07);
+}
+
+.trayectorias-scope .mesh-card.role-selected .mesh-card-foot {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.trayectorias-scope .mesh-card-thread {
+  font-size: 9.8px;
+  font-weight: 600;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trayectorias-scope .mesh-card.role-selected .mesh-card-thread {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.trayectorias-scope .mesh-card-std-count {
+  font-size: 9.8px;
+  font-weight: 700;
+  color: var(--adec-fg);
+  flex-shrink: 0;
+}
+
+.trayectorias-scope .mesh-card.role-selected .mesh-card-std-count {
+  color: #5eead4;
+}
+
+/* Ficha Detallada Inferior (Estilo UChile) */
+.trayectorias-scope .mesh-detail-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 22px;
+}
+
+.trayectorias-scope .mesh-detail-placeholder {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--ink-900);
+}
+
+.trayectorias-scope .mesh-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.trayectorias-scope .mesh-detail-col {
+  border-left: 1px solid var(--border);
+  padding-left: 18px;
+}
+
+.trayectorias-scope .mesh-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy-800);
+  margin-bottom: 10px;
+}
+
+.trayectorias-scope .mesh-tip-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--navy-50);
+  border: 1px solid #c8daf4;
+  font-size: 12.5px;
+  color: var(--ink-900);
+}
+
+.trayectorias-scope .mesh-std-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.trayectorias-scope .mesh-std-item {
+  width: 100%;
+  font-family: inherit;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-warm);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.trayectorias-scope .mesh-std-item:hover {
+  border-color: var(--navy-700);
+  background: var(--navy-50);
+}
+
+.trayectorias-scope .mesh-chain-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.trayectorias-scope .mesh-chain-label.prev {
+  color: #1d4ed8;
+}
+
+.trayectorias-scope .mesh-chain-label.next {
+  color: #0f766e;
+}
+
+.trayectorias-scope .mesh-chain-empty {
+  font-size: 12px;
+  color: var(--ink-500);
+  font-style: italic;
+}
+
+.trayectorias-scope .mesh-chain-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trayectorias-scope .mesh-chain-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  text-align: left;
+}
+
+.trayectorias-scope .mesh-chain-chip .mono {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 800;
+}
+
+.trayectorias-scope .mesh-chain-chip:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.96);
+}
+
+.trayectorias-scope .mesh-chain-chip.prev {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+}
+
+.trayectorias-scope .mesh-chain-chip.next {
+  background: #ecfdf5;
+  border-color: #5eead4;
+  color: #115e59;
+}
+
+.trayectorias-scope .mesh-chain-chip.direct {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #78350f;
+}
+
+.trayectorias-scope .mesh-levels-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trayectorias-scope .mesh-level-box {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.trayectorias-scope .mesh-level-box p {
+  margin: 4px 0 0;
+  line-height: 1.45;
+  color: var(--ink-900);
+}
+
+.trayectorias-scope .mesh-level-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.trayectorias-scope .mesh-level-box.elem {
+  background: var(--elem-bg);
+  border-color: var(--elem-bd);
+}
+
+.trayectorias-scope .mesh-level-box.elem .mesh-level-title {
+  color: var(--elem-fg);
+}
+
+.trayectorias-scope .mesh-level-box.adec {
+  background: var(--adec-bg);
+  border-color: var(--adec-bd);
+}
+
+.trayectorias-scope .mesh-level-box.adec .mesh-level-title {
+  color: var(--adec-fg);
+}
+
+.trayectorias-scope .mesh-level-box.adv {
+  background: var(--adv-bg);
+  border-color: var(--adv-bd);
+}
+
+.trayectorias-scope .mesh-level-box.adv .mesh-level-title {
+  color: var(--adv-fg);
+}
+
+.trayectorias-scope .mesh-std-route-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.trayectorias-scope .mesh-route-step {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-warm);
+}
+
+.trayectorias-scope .mesh-route-step-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 7px;
+  color: var(--ink-950);
+}
+
+.trayectorias-scope .mesh-route-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .trayectorias-scope .trajectory-workspace {
+    grid-template-columns: 1fr;
+  }
+  .trayectorias-scope .inspector-card {
+    position: static;
+    max-height: none;
+  }
+  .trayectorias-scope .ladder-layout {
+    grid-template-columns: 1fr;
+  }
+  .trayectorias-scope .mesh-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .trayectorias-scope .mesh-detail-col {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 14px;
+  }
+}
+
+@media (max-width: 780px) {
+  .trayectorias-scope .jump-selector-grid,
+.trayectorias-scope .jump-compare-grid {
+    grid-template-columns: 1fr;
+  }
+  .trayectorias-scope .jump-arrow-col {
+    transform: rotate(90deg);
+    padding: 4px 0;
+  }
+}
+
