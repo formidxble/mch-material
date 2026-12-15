@@ -20,7 +20,7 @@ Este documento deja constancia explícita de la arquitectura híbrida **GitHub +
 - **`OA por Unidad – Programas de Estudio MINEDUC`** (`1aQTiajC3pWCTeO4XpfolpI-PNFCaE1i7_HoxOgJnY9Q`): catálogo oficial de solo lectura (exportado de forma limpia a `data/bases/` y `data/xlsx/`).
 - **`Matriz Estándares de Aprendizaje SIMCE – OA por Unidad (1°B a 2°M)`** (`1oSpFEPllj4Jv_Nd5mgkcIc90_ag_ODi-JVGortwY-mI`): matriz oficial SIMCE × OA (exportada a `data/relaciones/` y `data/xlsx/`).
 - **`Banco-OA`** (`13Qfmdt3EF6QjjIzHOx8p_GvhS92dinFT8nuyOfa0AE0`): libro estilizado de cobertura de 2.663 OA (exportado a `data/bases/banco_oa_todos.csv` y `data/xlsx/Banco-OA.xlsx`).
-- **`Banco-Material`** (`13mxNfismlGq89l26ndZ-PUK_08LXsylIFYJB9TN6eCc`): vista estilizada de inventario para lectura humana en Drive (no se sube el `.xlsx` crudo para mantener sincronía con la versión sanitizada de 5.479 registros en `data/bd/materiales.csv`).
+- **`Banco-Material`** (`13mxNfismlGq89l26ndZ-PUK_08LXsylIFYJB9TN6eCc`): vista estilizada de inventario para lectura humana en Drive (no se sube el `.xlsx` crudo para mantener sincronía con la versión sanitizada de 5.478 registros en `data/bd/materiales.csv`).
 
 ---
 
@@ -29,8 +29,8 @@ Este documento deja constancia explícita de la arquitectura híbrida **GitHub +
 | Directorio en GitHub | Contenido | Seguridad / Sanitización |
 |---|---|---|
 | `data/bases/` | Catálogos base MINEDUC: `oa_por_unidad_mineduc.csv`, `ejes_bases_curriculares.csv`, `oa_electivos_hc.csv`, `banco_oa_todos.csv` | 100% currículo oficial y cobertura numérica (0 PII). |
-| `data/relaciones/` | Tablas relacionales: `alias_asignaturas.csv`, `carpetas_drive.csv`, `material_oas_actual.csv`, `resumen_cobertura.csv`, `catalogo_estandares_simce.csv`, `cruce_oa_estandares.csv`, `plan_anual_por_estandares.csv`, `resumen_estandares_curso_unidad.csv`, `pauta_diseno_guias.csv` | Solo vínculos curriculares y metadatos limpios. `material_oas_actual.csv` filtra estrictamente contra los 5.479 registros sanitizados. |
-| `data/bd/` | `materiales.csv` (5.479 registros vigentes) y `log_auditoria.csv` | Generado desde `public/data/banco-docente.json` + enriquecimiento sin PII. Excluye `cuarentena_pii` (356 IDs) y los 85 registros antiguos depurados. |
+| `data/relaciones/` | Tablas relacionales: `alias_asignaturas.csv`, `carpetas_drive.csv`, `material_oas_actual.csv`, `resumen_cobertura.csv`, `catalogo_estandares_simce.csv`, `cruce_oa_estandares.csv`, `plan_anual_por_estandares.csv`, `resumen_estandares_curso_unidad.csv`, `pauta_diseno_guias.csv` | Solo vínculos curriculares y metadatos limpios. `material_oas_actual.csv` filtra estrictamente contra los 5.478 registros sanitizados. |
+| `data/bd/` | `materiales.csv` (5.478 registros vigentes) y `log_auditoria.csv` | Generado desde `public/data/banco-docente.json` + enriquecimiento sin PII. Excluye `cuarentena_pii` (356 IDs) y los 85 registros antiguos depurados. |
 | `data/xlsx/` | Copias exactas de los 3 libros curriculares puros: `OA_por_Unidad_MINEDUC.xlsx`, `Banco-OA.xlsx`, `Matriz_Estandares_SIMCE_OA.xlsx` | Sin hojas de cuarentena ni datos de estudiantes. |
 | `public/data/` | JSON/CSV consumidos en tiempo real por la app web (`banco-docente.json`, `estandares-oa.json`, `auditoria-docentes.json`) | Dataset operativo de producción para GitHub Pages. |
 | `trayectorias-simce/public/data/` | `trayectorias-simce.json` (10 hitos, 155 estándares, 23 líneas de progresión, 421 OA) | Generado reproduciblemente por `trayectorias-simce/scripts/build_trajectories_data.py`. |
@@ -42,6 +42,6 @@ Este documento deja constancia explícita de la arquitectura híbrida **GitHub +
 
 - **Excluido definitivamente de GitHub:**
   - Los 356 registros de `cuarentena_pii` de `BD_App_Banco_Material_UTP.xlsx`.
-  - Los 85 registros antiguos presentes en la hoja `materiales` de `BD_App_Banco_Material_UTP.xlsx` (snapshot 2026-11-22 de 4.209 filas) que ya fueron retirados en la versión limpia del 2026-11-23 (`public/data/banco-docente.json`, 5.479 filas).
-- **Verificación ejecutada:** 0 RUTs chilenos, 0 IDs de `cuarentena_pii` y 0 IDs de los 85 registros depurados en todo `data/`.
-- **Nota de revisión manual para UTP:** en `public/data/banco-docente.json` (y por tanto en `data/bd/materiales.csv`) figura el ítem `MAT-MED-0273` (`2026-09-30_VENEGAS GODOY JACQUELINE MACARENA-.xlsx.pdf`, horario docente). Su extracto incluye la cabecera `"Nombre RUT Departamento"`, sin exponer un número de RUT. Se recomienda a UTP revisar si ese horario docente debe permanecer en `Transversal Media y Gestión` o moverse fuera del banco público de metadatos.
+  - Los 85 registros antiguos presentes en la hoja `materiales` de `BD_App_Banco_Material_UTP.xlsx` (snapshot 2026-11-22 de 4.209 filas) que ya fueron retirados en la versión limpia del 2026-11-23 (`public/data/banco-docente.json`, 5.478 filas).
+  - El registro `MAT-MED-0273` (horario docente cuyo extracto mencionaba la cabecera `"RUT"`) fue retirado del catálogo público en GitHub (`public/data/banco-docente.json` y `data/bd/materiales.csv`); el archivo original permanece intacto en Google Drive.
+- **Verificación ejecutada:** 0 RUTs chilenos, 0 IDs de `cuarentena_pii`, 0 IDs de los 85 registros depurados y 0 menciones al horario docente retirado en todo `data/` y `public/data/`.
