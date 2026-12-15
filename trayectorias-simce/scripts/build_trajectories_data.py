@@ -18,6 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 SRC_BANCO = REPO_ROOT / "public" / "data" / "banco-docente.json"
 SRC_STD = REPO_ROOT / "public" / "data" / "estandares-oa.json"
 OUT_JSON = Path(__file__).resolve().parent.parent / "public" / "data" / "trayectorias-simce.json"
+OUT_MAIN_JSON = REPO_ROOT / "public" / "data" / "trayectorias-simce.json"
 
 # Definición de los 10 hitos SIMCE con sus cursos de cobertura oficial y tramo inmediato
 MILESTONE_META = {
@@ -561,15 +562,16 @@ def main() -> None:
         "courseOas": course_oas,
     }
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    with OUT_JSON.open("w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    for out_path in (OUT_JSON, OUT_MAIN_JSON):
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with out_path.open("w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
 
     print("SUCCESS!")
     print(f"  Milestones: {len(milestones)} | Indicators: {len(all_ind_codes)} (100% threaded)")
     print(f"  Progression Threads: {len(PROGRESSION_THREADS)}")
     print(f"  Courses: {len(course_meta)} | Unique SIMCE-linked OAs: {payload['meta']['totals']['unique_oas']}")
-    print(f"  Output: {OUT_JSON} ({OUT_JSON.stat().st_size / 1024:.1f} KB)")
+    print(f"  Output: {OUT_JSON} & {OUT_MAIN_JSON} ({OUT_JSON.stat().st_size / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":
