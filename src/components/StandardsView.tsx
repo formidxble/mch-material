@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Award,
   BookOpen,
   CalendarRange,
+  ChevronDown,
   Copy,
   Download,
   ExternalLink,
@@ -103,6 +104,26 @@ export default function StandardsView({
   const [selDocId, setSelDocId] = useState<string>(defaultLink?.docId || standards.docs[0]?.docId || "");
   const [ejeFilter, setEjeFilter] = useState<string>("");
   const [docSearch, setDocSearch] = useState<string>("");
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!exportMenuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as Node)) {
+        setExportMenuOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExportMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [exportMenuOpen]);
 
   // Índices maestros
   const docById = useMemo(() => {
@@ -568,76 +589,100 @@ export default function StandardsView({
             Organiza el año completo por <strong>Estándares de Aprendizaje</strong> (viendo qué OA involucra cada estándar) o revisa el detalle por unidad y por documento oficial.
           </p>
         </div>
-        <div className="no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {onOpenTrajectories ? (
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={onOpenTrajectories}
-            >
-              <GitBranch size={14} /> Mapa Visual de Trayectorias SIMCE
-            </button>
-          ) : (
-            <a
-              href="./trayectorias/"
-              className="btn btn-primary"
-            >
-              <ExternalLink size={14} /> Mapa Visual de Trayectorias SIMCE
-            </a>
+        <div className="no-print action-menu-wrap" ref={exportMenuRef}>
+          <button
+            type="button"
+            className="btn"
+            aria-expanded={exportMenuOpen}
+            aria-haspopup="menu"
+            onClick={() => setExportMenuOpen((v) => !v)}
+          >
+            <Download size={14} /> Exportar y Fuentes <ChevronDown size={13} />
+          </button>
+          {exportMenuOpen && (
+            <div className="action-dropdown" role="menu">
+              {onOpenTrajectories && (
+                <button
+                  type="button"
+                  className="dropdown-item"
+                  role="menuitem"
+                  onClick={() => {
+                    setExportMenuOpen(false);
+                    onOpenTrajectories();
+                  }}
+                >
+                  <span className="dropdown-item-left"><GitBranch size={13} /> Ver Trayectorias SIMCE</span>
+                </button>
+              )}
+              <a
+                href="./data/plan_anual_por_estandares.csv"
+                download="plan_anual_por_estandares.csv"
+                className="dropdown-item"
+                role="menuitem"
+                onClick={() => setExportMenuOpen(false)}
+              >
+                <span className="dropdown-item-left"><Download size={13} /> CSV Plan Anual</span>
+              </a>
+              <a
+                href="./data/matriz_estandares_oa_unidad.csv"
+                download="matriz_estandares_oa_unidad.csv"
+                className="dropdown-item"
+                role="menuitem"
+                onClick={() => setExportMenuOpen(false)}
+              >
+                <span className="dropdown-item-left"><Download size={13} /> CSV por Unidad</span>
+              </a>
+              <a
+                href={standards.meta.sheet_matrix_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dropdown-item"
+                role="menuitem"
+                onClick={() => setExportMenuOpen(false)}
+              >
+                <span className="dropdown-item-left"><ExternalLink size={13} /> Matriz en Sheets</span>
+              </a>
+              <a
+                href={standards.meta.source_folder_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dropdown-item"
+                role="menuitem"
+                onClick={() => setExportMenuOpen(false)}
+              >
+                <span className="dropdown-item-left"><FolderOpen size={13} /> PDFs Oficiales SIMCE</span>
+              </a>
+            </div>
           )}
-          <a
-            href={standards.meta.sheet_matrix_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-          >
-            <ExternalLink size={14} /> Matriz en Google Sheets
-          </a>
-          <a
-            href="./data/plan_anual_por_estandares.csv"
-            download="plan_anual_por_estandares.csv"
-            className="btn"
-          >
-            <Download size={14} /> CSV Plan Anual
-          </a>
-          <a
-            href="./data/matriz_estandares_oa_unidad.csv"
-            download="matriz_estandares_oa_unidad.csv"
-            className="btn"
-          >
-            <Download size={14} /> CSV por Unidad
-          </a>
-          <a
-            href={standards.meta.source_folder_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-          >
-            <FolderOpen size={14} /> PDFs SIMCE
-          </a>
         </div>
       </div>
 
-      {/* Selector de Vista (3 modos) */}
+      {/* Selector de Vista (3 modos en control segmentado) */}
       <div className="panel panel-pad no-print" style={{ marginBottom: 16, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div className="segmented" role="tablist" aria-label="Modo de visualización de estándares">
           <button
             type="button"
-            className={`btn ${mode === "annualByStd" ? "btn-primary" : ""}`}
+            role="tab"
+            aria-selected={mode === "annualByStd"}
+            className={`segmented-btn ${mode === "annualByStd" ? "active" : ""}`}
             onClick={() => setMode("annualByStd")}
           >
-            <CalendarRange size={14} /> Plan Anual por Estándares (sin unidades)
+            <CalendarRange size={14} /> Plan Anual
           </button>
           <button
             type="button"
-            className={`btn ${mode === "byUnit" ? "btn-primary" : ""}`}
+            role="tab"
+            aria-selected={mode === "byUnit"}
+            className={`segmented-btn ${mode === "byUnit" ? "active" : ""}`}
             onClick={() => setMode("byUnit")}
           >
             <Target size={14} /> Por Curso y Unidad
           </button>
           <button
             type="button"
-            className={`btn ${mode === "byDoc" ? "btn-primary" : ""}`}
+            role="tab"
+            aria-selected={mode === "byDoc"}
+            className={`segmented-btn ${mode === "byDoc" ? "active" : ""}`}
             onClick={() => setMode("byDoc")}
           >
             <FileText size={14} /> Por Documento (10 PDFs)

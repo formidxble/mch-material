@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { ArrowRight, Copy, ExternalLink, FolderOpen, ShieldAlert, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, Copy, ExternalLink, FolderOpen, ShieldAlert, ShieldCheck } from "lucide-react";
 import { CICLO_ORDER, scanPiiText, sortCursos, type BancoDataset } from "../types";
 
 interface CoveragePrepViewProps {
@@ -18,6 +18,7 @@ export default function CoveragePrepView({
   const [onlyGaps, setOnlyGaps] = useState(true);
 
   // Estado del Asistente de Preparación / Privacidad PII
+  const [prepOpen, setPrepOpen] = useState(false);
   const [prepFile, setPrepFile] = useState("2026-09-10_Guia_Unidad2_OA3.docx");
   const [prepHeader, setPrepHeader] = useState("");
 
@@ -106,55 +107,76 @@ export default function CoveragePrepView({
         ))}
       </div>
 
-      {/* Asistente rápido de privacidad antes de subir a Drive */}
+      {/* Asistente rápido de privacidad antes de subir a Drive (colapsable) */}
       <div className="panel panel-pad" style={{ marginBottom: 18 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
-          <strong style={{ fontSize: 14.5 }}>
-            Verificador de Privacidad (PII/NEE) antes de subir un nuevo material a Drive
-          </strong>
-          <span className="badge badge-navy">Regla UTP Colegio Marina de Chile</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 12, alignItems: "start" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <input
-              className="input"
-              placeholder="Nombre del archivo que vas a subir..."
-              value={prepFile}
-              onChange={(e) => setPrepFile(e.target.value)}
-            />
-            <textarea
-              rows={2}
-              className="textarea"
-              placeholder="Opcional: pega el encabezado de tu documento para verificar que no incluya RUT ni datos NEE/PIE..."
-              value={prepHeader}
-              onChange={(e) => setPrepHeader(e.target.value)}
-            />
+        <div
+          className="collapsible-header"
+          role="button"
+          tabIndex={0}
+          aria-expanded={prepOpen}
+          onClick={() => setPrepOpen((v) => !v)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setPrepOpen((v) => !v);
+            }
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <ShieldCheck size={16} style={{ color: "var(--ok-fg)" }} />
+            <strong style={{ fontSize: 14 }}>
+              Verificador de Privacidad (PII/NEE) antes de subir a Drive
+            </strong>
+            <span className="badge badge-navy">Regla UTP</span>
           </div>
-          <div
-            style={{
-              padding: "12px 14px",
-              borderRadius: 10,
-              border: `1px solid ${piiStatus.blocked ? "var(--err-bd)" : "var(--ok-bd)"}`,
-              background: piiStatus.blocked ? "var(--err-bg)" : "var(--ok-bg)",
-              color: piiStatus.blocked ? "var(--err-fg)" : "var(--ok-fg)",
-              fontSize: 12.5,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 7, fontWeight: 700, marginBottom: 4 }}>
-              {piiStatus.blocked ? <ShieldAlert size={16} /> : <ShieldCheck size={16} />}
-              {piiStatus.blocked
-                ? piiStatus.kind === "feedback"
-                  ? "No corresponde al Banco Pedagógico (Ficha docente)"
-                  : "Bloqueado por Privacidad PII / NEE"
-                : "Aprobado — Sin datos sensibles detectados"}
+          <span className="btn btn-sm">
+            {prepOpen ? "Ocultar verificador" : "Verificar archivo"}
+            {prepOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+          </span>
+        </div>
+        {prepOpen && (
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 12, alignItems: "start", marginTop: 12 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <input
+                className="input"
+                placeholder="Nombre del archivo que vas a subir..."
+                value={prepFile}
+                onChange={(e) => setPrepFile(e.target.value)}
+              />
+              <textarea
+                rows={2}
+                className="textarea"
+                placeholder="Opcional: pega el encabezado de tu documento para verificar que no incluya RUT ni datos NEE/PIE..."
+                value={prepHeader}
+                onChange={(e) => setPrepHeader(e.target.value)}
+              />
             </div>
-            <div>
-              {piiStatus.blocked
-                ? `Regla(s): ${piiStatus.reasons.join(", ")}. Retira nombres/RUT de estudiantes, informes PIE/PACI/PAEC o nóminas antes de compartir en el banco.`
-                : "Incluye siempre en el encabezado del documento: Curso real, Asignatura oficial MINEDUC y código de OA (ej. OA 3)."}
+            <div
+              style={{
+                padding: "12px 14px",
+                borderRadius: 10,
+                border: `1px solid ${piiStatus.blocked ? "var(--err-bd)" : "var(--ok-bd)"}`,
+                background: piiStatus.blocked ? "var(--err-bg)" : "var(--ok-bg)",
+                color: piiStatus.blocked ? "var(--err-fg)" : "var(--ok-fg)",
+                fontSize: 12.5,
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 7, fontWeight: 700, marginBottom: 4 }}>
+                {piiStatus.blocked ? <ShieldAlert size={16} /> : <ShieldCheck size={16} />}
+                {piiStatus.blocked
+                  ? piiStatus.kind === "feedback"
+                    ? "No corresponde al Banco Pedagógico (Ficha docente)"
+                    : "Bloqueado por Privacidad PII / NEE"
+                  : "Aprobado — Sin datos sensibles detectados"}
+              </div>
+              <div>
+                {piiStatus.blocked
+                  ? `Regla(s): ${piiStatus.reasons.join(", ")}. Retira nombres/RUT de estudiantes, informes PIE/PACI/PAEC o nóminas antes de compartir en el banco.`
+                  : "Incluye siempre en el encabezado del documento: Curso real, Asignatura oficial MINEDUC y código de OA (ej. OA 3)."}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Tabla de Brechas y Cobertura por Unidad */}
