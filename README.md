@@ -8,10 +8,10 @@ Repositorio principal unificado del **Colegio Marina de Chile** que consolida en
 
 | Módulo | Ubicación en este repo | Uso y despliegue |
 |---|---|---|
-| **1. Planificador Visual y Banco de Material Docente** | Raíz (`/`, `src/`, `public/data/`) | App web principal en GitHub Pages: **`https://formidxble.github.io/mch-material/`**. Planificador por `Ciclo → Curso → Asignatura → Unidad`, buscador de 5.479 recursos, vista previa Drive, cesta de clase, cobertura OA, reubicaciones y auditoría docente. |
+| **1. Planificador Visual y Banco de Material Docente** | Raíz (`/`, `src/`, `public/data/`) | App web principal en GitHub Pages: **`https://formidxble.github.io/mch-material/`**. Planificador por `Ciclo → Curso → Asignatura → Unidad`, buscador de 5.478 recursos, vista previa Drive, cesta de clase, cobertura OA, reubicaciones y auditoría docente. |
 | **2. Trayectorias SIMCE — Atlas Visual de Progresión Curricular** | [`trayectorias-simce/`](./trayectorias-simce/) | Sub-aplicación web integrada bajo **`https://formidxble.github.io/mch-material/trayectorias/`** (Malla Interactiva estilo FCFM, Mapa SVG de trayectorias 1°B–2°M, Escalera Longitudinal 2°B–2°M y Simulador de Subir de Nivel). |
 | **3. App Local / Revisor y Ordenador de Material (macOS/Python)** | [`app-ordenar-material/`](./app-ordenar-material/) | Herramienta de escritorio en Python (`app.py` / `revisar.py`) que revisa documentos sin gastar tokens IA, detecta PII/RUT y sube/mueve archivos directamente a la carpeta `mch-material/archivos/` en Google Drive. |
-| **4. Bases, Relaciones y Base de Datos Sanitizada** | [`data/`](./data/) y [`public/data/`](./public/data/) | Versionado reproducible en GitHub de los catálogos MINEDUC, matrices SIMCE×OA, alias, carpetas Drive y tabla maestra sanitizada (`5.479` recursos, **0 PII/NEE**). |
+| **4. Bases, Relaciones y Base de Datos Sanitizada** | [`data/`](./data/) y [`public/data/`](./public/data/) | Versionado reproducible en GitHub de los catálogos MINEDUC, matrices SIMCE×OA, alias, carpetas Drive y tabla maestra sanitizada (`5.478` recursos, **0 PII/NEE**). |
 
 ---
 

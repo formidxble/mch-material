@@ -58,7 +58,7 @@ Se consolidaron en un único repositorio (**`formidxble/mch-material`**) los tre
 3. **Exportación reproducible de datos (`scripts/export_github_data.py` → `data/`)**:
    - `data/bases/`: `oa_por_unidad_mineduc.csv` (2.465 filas), `ejes_bases_curriculares.csv` (345 filas), `oa_electivos_hc.csv` (165 filas), `banco_oa_todos.csv` (2.663 filas con hipervínculos reales resueltos).
    - `data/relaciones/`: `alias_asignaturas.csv` (134), `carpetas_drive.csv` (762), `material_oas_actual.csv` (6.266), `resumen_cobertura.csv` (518), `catalogo_estandares_simce.csv` (155), `cruce_oa_estandares.csv` (1.364), `plan_anual_por_estandares.csv` (323), `resumen_estandares_curso_unidad.csv` (109), `pauta_diseno_guias.csv` (3).
-   - `data/bd/`: `materiales.csv` (5.479 registros vigentes sanitizados), `log_auditoria.csv` (1).
+   - `data/bd/`: `materiales.csv` (5.478 registros vigentes sanitizados), `log_auditoria.csv` (1).
    - `data/xlsx/`: 3 libros curriculares puros (`OA_por_Unidad_MINEDUC.xlsx`, `Banco-OA.xlsx`, `Matriz_Estandares_SIMCE_OA.xlsx`).
 
 ---
@@ -67,20 +67,20 @@ Se consolidaron en un único repositorio (**`formidxble/mch-material`**) los tre
 
 - **Excluido de GitHub:**
   - `cuarentena_pii` completa (356 registros).
-  - 85 registros de un snapshot antiguo de `BD_App_Banco_Material_UTP` (4.209 filas, 22-nov) que habían sido depurados del catálogo vigente `public/data/banco-docente.json` (5.479 filas, 23-nov).
+  - 85 registros de un snapshot antiguo de `BD_App_Banco_Material_UTP` (4.209 filas, 22-nov) que habían sido depurados del catálogo vigente `public/data/banco-docente.json` (5.478 filas tras la limpieza final).
+  - El registro `MAT-MED-0273` (horario docente cuyo extracto mencionaba la cabecera `"RUT"`), retirado de `public/data/banco-docente.json` y `data/bd/materiales.csv` a solicitud de UTP (el archivo original permanece intacto en Google Drive).
   - Los `.xlsx` operativos crudos `BD_App_Banco_Material_UTP.xlsx` y `Banco-Material.xlsx`.
-- **Resultado de verificación sobre `data/`:** 0 RUTs, 0 IDs de `cuarentena_pii`, 0 IDs de los 85 registros depurados.
-- **Pendiente de revisión manual por UTP:** revisar el registro `MAT-MED-0273` (`2026-09-30_VENEGAS GODOY JACQUELINE MACARENA-.xlsx.pdf`, horario docente cuyo extracto muestra el encabezado `"RUT"`, sin número de RUT expuesto) para confirmar si debe mantenerse o retirarse del catálogo público.
+- **Resultado de verificación sobre `data/` y `public/data/`:** 0 RUTs, 0 IDs de `cuarentena_pii`, 0 IDs de los 85 registros depurados y 0 referencias al horario docente retirado.
 
 ---
 
-## 6. Pasos pendientes después de este Pull Request
+## 6. Estado final y cierre
 
-1. Revisar y hacer **Merge** del Pull Request de `feat/unificar-repos-y-datos` → `main` en `https://github.com/formidxble/mch-material`.
-2. Verificar que el workflow **`Desplegar App Docente en GitHub Pages`** termine en verde y probar:
-   - `https://formidxble.github.io/mch-material/`
-   - `https://formidxble.github.io/mch-material/trayectorias/`
-3. *(Opcional, recomendado cuando confirmes que todo funciona)* Archivar como solo lectura en GitHub los dos repositorios antiguos para evitar confusiones:
+1. **Pull Request #1** (`feat/unificar-repos-y-datos` → `main` en `https://github.com/formidxble/mch-material`) aprobado para merge conservando el historial completo de commits.
+2. **Despliegue unificado en GitHub Pages**:
+   - App principal: `https://formidxble.github.io/mch-material/`
+   - Trayectorias SIMCE: `https://formidxble.github.io/mch-material/trayectorias/`
+3. **Repositorios antiguos archivados (solo lectura)**:
    - `formidxble/trayectorias-simce`
    - `formidxble/app-ordenar-material`
 
@@ -92,10 +92,11 @@ Se consolidaron en un único repositorio (**`formidxble/mch-material`**) los tre
 Contexto del proyecto Colegio Marina de Chile (continuación de hilo):
 
 1. Repositorio único principal en GitHub: `https://github.com/formidxble/mch-material`
-   - Raíz (`/`): App web "Planificador y Banco de Material Docente" (5.479 recursos, 2.663 OA MINEDUC, Auditoría Docente de 2.390 documentos). Despliegue: `https://formidxble.github.io/mch-material/`.
+   - Raíz (`/`): App web "Planificador y Banco de Material Docente" (5.478 recursos, 2.663 OA MINEDUC, Auditoría Docente de 2.390 documentos). Despliegue: `https://formidxble.github.io/mch-material/`.
    - `trayectorias-simce/`: App visual de progresión SIMCE (10 hitos, 155 estándares, 23 líneas, 421 OA). Despliegue integrado: `https://formidxble.github.io/mch-material/trayectorias/`.
    - `app-ordenar-material/`: App local Python/macOS (`app.py` / `revisar.py`) conectada a la API de Google Drive para revisar, limpiar PII y ordenar material.
    - `data/`: Respaldo sanitizado en CSV y XLSX curriculares puros (`bases/`, `relaciones/`, `bd/`, `xlsx/`) regenerable con `python3 scripts/export_github_data.py`.
+   - Los repositorios antiguos `formidxble/trayectorias-simce` y `formidxble/app-ordenar-material` quedaron archivados en solo lectura.
 
 2. Google Drive del proyecto (NO subir archivos binarios a GitHub):
    - Carpeta raíz `mch-material` (ID: `1Glwq7I7BMc8FINIfLqglivgJFJgKlYLl`, https://drive.google.com/drive/folders/1Glwq7I7BMc8FINIfLqglivgJFJgKlYLl).
