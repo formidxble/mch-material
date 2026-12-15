@@ -1,0 +1,2 @@
+timestamp,origen,proceso,accion,drive_file_id,ruta_origen,ruta_destino,detalle
+2026-11-22 06:32 UTC,proyecto_ia,Integración Material por ubicar + Profesores,move_unique,1nyOBMghxcmp6QcYzmddNrd6Q6D9FhMga,Material por ubicar,Material/Profesores + Material/<Curso>,"Integrados 63 archivos únicos (45 en nueva categoría Profesores, 8 PAES IV° Medio, 10 en 1°–4° Básico). 102 duplicados MD5 omitidos (permanecen en Material por ubicar por permisos de propietario de origen)."

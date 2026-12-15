@@ -6,4 +6,8 @@ dist/
 *.log
 __pycache__/
 *.pyc
-
+*.tsbuildinfo
+credentials.json
+token.json
+salida_revisor/
+*.sqlite

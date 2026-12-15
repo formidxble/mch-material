@@ -1,0 +1,519 @@
+ciclo,curso,asignatura,unidad,total_oa_mineduc,oas_cubiertos,porcentaje_cobertura,total_materiales,oas_cubiertos_lista,oas_faltantes_detectados
+1° Ciclo,1° Básico,Artes Visuales,Unidad 1,4,3,75.0,14,"OA 1, OA 2, OA 3",OA 5
+1° Ciclo,1° Básico,Artes Visuales,Unidad 2,5,1,20.0,1,OA 3,"OA 1, OA 2, OA 4, OA 5"
+1° Ciclo,1° Básico,Artes Visuales,Unidad 3,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+1° Ciclo,1° Básico,Artes Visuales,Unidad 4,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+1° Ciclo,1° Básico,Ciencias Naturales,Unidad 1,3,3,100.0,23,"OA 1, OA 6, OA 7",
+1° Ciclo,1° Básico,Ciencias Naturales,Unidad 2,4,3,75.0,15,"OA 2, OA 3, OA 5",OA 4
+1° Ciclo,1° Básico,Ciencias Naturales,Unidad 3,3,2,66.7,9,"OA 8, OA 9",OA 10
+1° Ciclo,1° Básico,Ciencias Naturales,Unidad 4,2,2,100.0,6,"OA 11, OA 12",
+1° Ciclo,1° Básico,Educación Física y Salud,Unidad 1,6,3,50.0,12,"OA 1, OA 2, OA 6","OA 8, OA 9, OA 11"
+1° Ciclo,1° Básico,Educación Física y Salud,Unidad 2,5,0,0.0,0,,"OA 1, OA 2, OA 6, OA 8, OA 9"
+1° Ciclo,1° Básico,Educación Física y Salud,Unidad 3,3,1,33.3,2,OA 5,"OA 1, OA 7"
+1° Ciclo,1° Básico,Educación Física y Salud,Unidad 4,4,2,50.0,2,"OA 4, OA 7","OA 3, OA 10"
+1° Ciclo,1° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 1,5,5,100.0,16,"OA 1, OA 2, OA 3, OA 13, OA 14",
+1° Ciclo,1° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 2,7,2,28.6,8,"OA 11, OA 15","OA 1, OA 2, OA 4, OA 13, OA 14"
+1° Ciclo,1° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 3,5,3,60.0,8,"OA 8, OA 9, OA 10","OA 7, OA 14"
+1° Ciclo,1° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 4,6,3,50.0,3,"OA 5, OA 6, OA 12","OA 7, OA 13, OA 14"
+1° Ciclo,1° Básico,Lenguaje y Comunicación,Transversal (todas las unidades),9,0,0.0,0,,"OA 11, OA 12, OA 15, OA 16, OA 17, OA 19, OA 21, OA 22, OA 24"
+1° Ciclo,1° Básico,Lenguaje y Comunicación,Unidad 1,8,8,100.0,66,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 13, OA 18, OA 26",
+1° Ciclo,1° Básico,Lenguaje y Comunicación,Unidad 2,9,4,44.4,18,"OA 4, OA 5, OA 8, OA 23","OA 1, OA 10, OA 14, OA 18, OA 26"
+1° Ciclo,1° Básico,Lenguaje y Comunicación,Unidad 3,9,5,55.6,10,"OA 4, OA 5, OA 6, OA 7, OA 8","OA 9, OA 10, OA 14, OA 23"
+1° Ciclo,1° Básico,Lenguaje y Comunicación,Unidad 4,9,2,22.2,5,"OA 8, OA 25","OA 5, OA 6, OA 7, OA 9, OA 10, OA 14, OA 20"
+1° Ciclo,1° Básico,Matemática,Unidad 1,8,5,62.5,34,"OA 1, OA 2, OA 3, OA 4, OA 6","OA 11, OA 16, OA 17"
+1° Ciclo,1° Básico,Matemática,Unidad 2,8,5,62.5,8,"OA 1, OA 3, OA 6, OA 8, OA 14","OA 4, OA 5, OA 11"
+1° Ciclo,1° Básico,Matemática,Unidad 3,6,4,66.7,18,"OA 7, OA 9, OA 18, OA 19","OA 10, OA 12"
+1° Ciclo,1° Básico,Matemática,Unidad 4,6,1,16.7,2,OA 19,"OA 7, OA 9, OA 13, OA 15, OA 20"
+1° Ciclo,1° Básico,Música,Unidad 1,6,4,66.7,12,"OA 1, OA 2, OA 3, OA 4","OA 5, OA 7"
+1° Ciclo,1° Básico,Música,Unidad 2,6,1,16.7,1,OA 4,"OA 1, OA 2, OA 3, OA 5, OA 7"
+1° Ciclo,1° Básico,Música,Unidad 3,6,2,33.3,2,"OA 1, OA 6","OA 2, OA 3, OA 4, OA 5"
+1° Ciclo,1° Básico,Música,Unidad 4,5,1,20.0,2,OA 4,"OA 1, OA 2, OA 3, OA 6"
+1° Ciclo,1° Básico,Orientación,Transversal (todas las unidades),3,0,0.0,0,,"OA 4, OA 5, OA 8"
+1° Ciclo,1° Básico,Orientación,Unidad 1,3,2,66.7,1,"OA 1, OA 7",OA 3
+1° Ciclo,1° Básico,Orientación,Unidad 2,2,0,0.0,0,,"OA 2, OA 6"
+1° Ciclo,1° Básico,Tecnología,Unidad 1,2,2,100.0,7,"OA 5, OA 6",
+1° Ciclo,1° Básico,Tecnología,Unidad 2,2,2,100.0,8,"OA 1, OA 2",
+1° Ciclo,1° Básico,Tecnología,Unidad 3,2,1,50.0,6,OA 3,OA 4
+1° Ciclo,1° Básico,Tecnología,Unidad 4,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+1° Ciclo,2° Básico,Artes Visuales,Unidad 1,3,2,66.7,10,"OA 1, OA 3",OA 5
+1° Ciclo,2° Básico,Artes Visuales,Unidad 2,4,1,25.0,1,OA 1,"OA 3, OA 4, OA 5"
+1° Ciclo,2° Básico,Artes Visuales,Unidad 3,5,1,20.0,12,OA 2,"OA 1, OA 3, OA 4, OA 5"
+1° Ciclo,2° Básico,Artes Visuales,Unidad 4,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+1° Ciclo,2° Básico,Ciencias Naturales,Unidad 1,3,3,100.0,32,"OA 1, OA 7, OA 8",
+1° Ciclo,2° Básico,Ciencias Naturales,Unidad 2,4,3,75.0,10,"OA 2, OA 3, OA 4",OA 8
+1° Ciclo,2° Básico,Ciencias Naturales,Unidad 3,5,2,40.0,4,"OA 5, OA 9","OA 4, OA 6, OA 10"
+1° Ciclo,2° Básico,Ciencias Naturales,Unidad 4,6,2,33.3,3,"OA 11, OA 12","OA 5, OA 6, OA 13, OA 14"
+1° Ciclo,2° Básico,Educación Física y Salud,Unidad 1,6,3,50.0,10,"OA 1, OA 2, OA 6","OA 8, OA 9, OA 11"
+1° Ciclo,2° Básico,Educación Física y Salud,Unidad 2,5,0,0.0,0,,"OA 1, OA 2, OA 6, OA 8, OA 9"
+1° Ciclo,2° Básico,Educación Física y Salud,Unidad 3,3,1,33.3,2,OA 5,"OA 1, OA 7"
+1° Ciclo,2° Básico,Educación Física y Salud,Unidad 4,5,2,40.0,3,"OA 4, OA 7","OA 3, OA 5, OA 10"
+1° Ciclo,2° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 1,7,6,85.7,33,"OA 6, OA 7, OA 8, OA 13, OA 14, OA 16",OA 15
+1° Ciclo,2° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 2,6,3,50.0,10,"OA 1, OA 2, OA 11","OA 10, OA 12, OA 13"
+1° Ciclo,2° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 3,4,2,50.0,6,"OA 3, OA 4","OA 12, OA 13"
+1° Ciclo,2° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 4,5,3,60.0,1,"OA 5, OA 9, OA 14","OA 15, OA 16"
+1° Ciclo,2° Básico,Lenguaje y Comunicación,Transversal (todas las unidades),11,0,0.0,0,,"OA 2, OA 8, OA 9, OA 12, OA 15, OA 16, OA 17, OA 18, OA 22, OA 26, OA 28"
+1° Ciclo,2° Básico,Lenguaje y Comunicación,Unidad 1,9,6,66.7,157,"OA 1, OA 3, OA 4, OA 5, OA 7, OA 21","OA 11, OA 14, OA 25"
+1° Ciclo,2° Básico,Lenguaje y Comunicación,Unidad 2,9,5,55.6,19,"OA 4, OA 7, OA 10, OA 21, OA 23","OA 6, OA 14, OA 27, OA 30"
+1° Ciclo,2° Básico,Lenguaje y Comunicación,Unidad 3,10,1,10.0,4,OA 5,"OA 3, OA 4, OA 6, OA 13, OA 19, OA 20, OA 25, OA 27, OA 30"
+1° Ciclo,2° Básico,Lenguaje y Comunicación,Unidad 4,8,1,12.5,4,OA 29,"OA 4, OA 5, OA 7, OA 13, OA 23, OA 24, OA 25"
+1° Ciclo,2° Básico,Matemática,Unidad 1,8,6,75.0,44,"OA 1, OA 2, OA 3, OA 5, OA 7, OA 9","OA 6, OA 17"
+1° Ciclo,2° Básico,Matemática,Unidad 2,8,1,12.5,2,OA 13,"OA 1, OA 2, OA 4, OA 6, OA 7, OA 10, OA 14"
+1° Ciclo,2° Básico,Matemática,Unidad 3,7,3,42.9,5,"OA 8, OA 15, OA 19","OA 6, OA 9, OA 16, OA 20"
+1° Ciclo,2° Básico,Matemática,Unidad 4,6,4,66.7,8,"OA 12, OA 18, OA 21, OA 22","OA 6, OA 11"
+1° Ciclo,2° Básico,Música,Unidad 1,6,4,66.7,12,"OA 1, OA 2, OA 3, OA 4","OA 5, OA 7"
+1° Ciclo,2° Básico,Música,Unidad 2,6,1,16.7,2,OA 1,"OA 2, OA 3, OA 4, OA 5, OA 6"
+1° Ciclo,2° Básico,Música,Unidad 3,6,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 7"
+1° Ciclo,2° Básico,Música,Unidad 4,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 6"
+1° Ciclo,2° Básico,Orientación,Transversal (todas las unidades),3,0,0.0,0,,"OA 4, OA 5, OA 8"
+1° Ciclo,2° Básico,Orientación,Unidad 1,3,0,0.0,0,,"OA 1, OA 3, OA 7"
+1° Ciclo,2° Básico,Orientación,Unidad 2,2,0,0.0,0,,"OA 2, OA 6"
+1° Ciclo,2° Básico,Tecnología,Unidad 1,3,3,100.0,6,"OA 5, OA 6, OA 7",
+1° Ciclo,2° Básico,Tecnología,Unidad 2,2,2,100.0,3,"OA 1, OA 2",
+1° Ciclo,2° Básico,Tecnología,Unidad 3,2,1,50.0,3,OA 3,OA 4
+1° Ciclo,2° Básico,Tecnología,Unidad 4,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+1° Ciclo,3° Básico,Artes Visuales,Unidad 1,3,3,100.0,5,"OA 1, OA 3, OA 4",
+1° Ciclo,3° Básico,Artes Visuales,Unidad 2,4,1,25.0,1,OA 2,"OA 1, OA 3, OA 4"
+1° Ciclo,3° Básico,Artes Visuales,Unidad 3,5,1,20.0,1,OA 1,"OA 2, OA 3, OA 4, OA 5"
+1° Ciclo,3° Básico,Artes Visuales,Unidad 4,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+1° Ciclo,3° Básico,Ciencias Naturales,Unidad 1,3,3,100.0,14,"OA 8, OA 9, OA 10",
+1° Ciclo,3° Básico,Ciencias Naturales,Unidad 2,3,3,100.0,4,"OA 11, OA 12, OA 13",
+1° Ciclo,3° Básico,Ciencias Naturales,Unidad 3,5,3,60.0,4,"OA 1, OA 4, OA 5","OA 2, OA 3"
+1° Ciclo,3° Básico,Ciencias Naturales,Unidad 4,5,1,20.0,3,OA 6,"OA 1, OA 2, OA 3, OA 7"
+1° Ciclo,3° Básico,Educación Física y Salud,Unidad 1,6,3,50.0,8,"OA 1, OA 2, OA 6","OA 8, OA 9, OA 11"
+1° Ciclo,3° Básico,Educación Física y Salud,Unidad 2,5,1,20.0,1,OA 6,"OA 1, OA 2, OA 8, OA 9"
+1° Ciclo,3° Básico,Educación Física y Salud,Unidad 3,3,2,66.7,4,"OA 5, OA 7",OA 3
+1° Ciclo,3° Básico,Educación Física y Salud,Unidad 4,3,1,33.3,1,OA 4,"OA 3, OA 10"
+1° Ciclo,3° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 1,5,4,80.0,24,"OA 6, OA 7, OA 8, OA 11",OA 13
+1° Ciclo,3° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 2,8,6,75.0,15,"OA 1, OA 4, OA 5, OA 9, OA 10, OA 16","OA 12, OA 13"
+1° Ciclo,3° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 3,8,4,50.0,4,"OA 2, OA 4, OA 9, OA 10","OA 3, OA 5, OA 13, OA 16"
+1° Ciclo,3° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 4,7,0,0.0,0,,"OA 5, OA 11, OA 12, OA 13, OA 14, OA 15, OA 16"
+1° Ciclo,3° Básico,Lenguaje y Comunicación,Transversal (todas las unidades),11,0,0.0,0,,"OA 1, OA 7, OA 8, OA 12, OA 16, OA 17, OA 18, OA 19, OA 23, OA 27, OA 29"
+1° Ciclo,3° Básico,Lenguaje y Comunicación,Unidad 1,9,8,88.9,64,"OA 2, OA 3, OA 4, OA 6, OA 14, OA 20, OA 22, OA 26",OA 11
+1° Ciclo,3° Básico,Lenguaje y Comunicación,Unidad 2,9,6,66.7,12,"OA 3, OA 5, OA 6, OA 9, OA 22, OA 24","OA 10, OA 14, OA 28"
+1° Ciclo,3° Básico,Lenguaje y Comunicación,Unidad 3,8,2,25.0,1,"OA 5, OA 13","OA 2, OA 3, OA 4, OA 21, OA 26, OA 31"
+1° Ciclo,3° Básico,Lenguaje y Comunicación,Unidad 4,8,0,0.0,0,,"OA 3, OA 4, OA 6, OA 15, OA 24, OA 25, OA 26, OA 30"
+1° Ciclo,3° Básico,Matemática,Unidad 1,7,6,85.7,48,"OA 1, OA 2, OA 3, OA 5, OA 6, OA 7",OA 4
+1° Ciclo,3° Básico,Matemática,Unidad 2,7,6,85.7,26,"OA 8, OA 9, OA 12, OA 15, OA 16, OA 21",OA 13
+1° Ciclo,3° Básico,Matemática,Unidad 3,9,1,11.1,2,OA 20,"OA 8, OA 9, OA 12, OA 19, OA 23, OA 24, OA 25, OA 26"
+1° Ciclo,3° Básico,Matemática,Unidad 4,6,5,83.3,15,"OA 11, OA 14, OA 17, OA 18, OA 22",OA 10
+1° Ciclo,3° Básico,Música,Unidad 1,5,3,60.0,7,"OA 1, OA 2, OA 3","OA 4, OA 7"
+1° Ciclo,3° Básico,Música,Unidad 2,7,2,28.6,2,"OA 5, OA 6","OA 1, OA 2, OA 3, OA 4, OA 7"
+1° Ciclo,3° Básico,Música,Unidad 3,6,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 8"
+1° Ciclo,3° Básico,Música,Unidad 4,6,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 6, OA 8"
+1° Ciclo,3° Básico,Orientación,Transversal (todas las unidades),4,0,0.0,0,,"OA 4, OA 5, OA 7, OA 8"
+1° Ciclo,3° Básico,Orientación,Unidad 1,2,0,0.0,0,,"OA 1, OA 3"
+1° Ciclo,3° Básico,Orientación,Unidad 2,2,0,0.0,0,,"OA 2, OA 6"
+1° Ciclo,3° Básico,Tecnología,Unidad 1,3,1,33.3,1,OA 6,"OA 5, OA 7"
+1° Ciclo,3° Básico,Tecnología,Unidad 2,2,1,50.0,4,OA 1,OA 2
+1° Ciclo,3° Básico,Tecnología,Unidad 3,2,1,50.0,2,OA 4,OA 3
+1° Ciclo,3° Básico,Tecnología,Unidad 4,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+1° Ciclo,4° Básico,Artes Visuales,Unidad 1,4,3,75.0,10,"OA 1, OA 2, OA 3",OA 4
+1° Ciclo,4° Básico,Artes Visuales,Unidad 2,4,1,25.0,2,OA 2,"OA 1, OA 3, OA 4"
+1° Ciclo,4° Básico,Artes Visuales,Unidad 3,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+1° Ciclo,4° Básico,Artes Visuales,Unidad 4,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+1° Ciclo,4° Básico,Ciencias Naturales,Unidad 1,6,4,66.7,20,"OA 9, OA 10, OA 11, OA 12","OA 13, OA 14"
+1° Ciclo,4° Básico,Ciencias Naturales,Unidad 2,3,3,100.0,18,"OA 15, OA 16, OA 17",
+1° Ciclo,4° Básico,Ciencias Naturales,Unidad 3,4,3,75.0,12,"OA 5, OA 6, OA 7",OA 8
+1° Ciclo,4° Básico,Ciencias Naturales,Unidad 4,4,3,75.0,9,"OA 1, OA 2, OA 3",OA 4
+1° Ciclo,4° Básico,Educación Física y Salud,Unidad 1,6,2,33.3,6,"OA 1, OA 2","OA 6, OA 8, OA 9, OA 11"
+1° Ciclo,4° Básico,Educación Física y Salud,Unidad 2,6,1,16.7,3,OA 6,"OA 1, OA 2, OA 8, OA 9, OA 11"
+1° Ciclo,4° Básico,Educación Física y Salud,Unidad 3,3,2,66.7,3,"OA 5, OA 7",OA 3
+1° Ciclo,4° Básico,Educación Física y Salud,Unidad 4,3,0,0.0,0,,"OA 3, OA 4, OA 10"
+1° Ciclo,4° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 1,7,7,100.0,49,"OA 6, OA 7, OA 8, OA 9, OA 10, OA 14, OA 18",
+1° Ciclo,4° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 2,4,4,100.0,21,"OA 1, OA 2, OA 5, OA 13",
+1° Ciclo,4° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 3,4,3,75.0,12,"OA 3, OA 4, OA 5",OA 13
+1° Ciclo,4° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 4,8,2,25.0,5,"OA 12, OA 15","OA 11, OA 13, OA 14, OA 16, OA 17, OA 18"
+1° Ciclo,4° Básico,Lenguaje y Comunicación,Transversal (todas las unidades),10,0,0.0,0,,"OA 1, OA 7, OA 8, OA 10, OA 11, OA 15, OA 18, OA 22, OA 26, OA 28"
+1° Ciclo,4° Básico,Lenguaje y Comunicación,Unidad 1,9,9,100.0,152,"OA 2, OA 3, OA 4, OA 6, OA 12, OA 17, OA 21, OA 23, OA 25",
+1° Ciclo,4° Básico,Lenguaje y Comunicación,Unidad 2,10,8,80.0,8,"OA 3, OA 4, OA 5, OA 14, OA 17, OA 21, OA 23, OA 27","OA 16, OA 30"
+1° Ciclo,4° Básico,Lenguaje y Comunicación,Unidad 3,9,3,33.3,3,"OA 4, OA 9, OA 13","OA 2, OA 3, OA 6, OA 16, OA 17, OA 27"
+1° Ciclo,4° Básico,Lenguaje y Comunicación,Unidad 4,10,1,10.0,2,OA 6,"OA 3, OA 4, OA 12, OA 19, OA 20, OA 23, OA 24, OA 25, OA 29"
+1° Ciclo,4° Básico,Matemática,Unidad 1,7,7,100.0,181,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7",
+1° Ciclo,4° Básico,Matemática,Unidad 2,6,4,66.7,24,"OA 15, OA 16, OA 20, OA 21","OA 13, OA 22"
+1° Ciclo,4° Básico,Matemática,Unidad 3,7,4,57.1,13,"OA 8, OA 9, OA 17, OA 18","OA 10, OA 14, OA 19"
+1° Ciclo,4° Básico,Matemática,Unidad 4,7,1,14.3,2,OA 24,"OA 11, OA 12, OA 23, OA 25, OA 26, OA 27"
+1° Ciclo,4° Básico,Música,Unidad 1,5,5,100.0,11,"OA 1, OA 2, OA 3, OA 4, OA 7",
+1° Ciclo,4° Básico,Música,Unidad 2,5,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 8"
+1° Ciclo,4° Básico,Música,Unidad 3,7,2,28.6,3,"OA 1, OA 6","OA 2, OA 3, OA 4, OA 5, OA 7"
+1° Ciclo,4° Básico,Música,Unidad 4,7,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8"
+1° Ciclo,4° Básico,Orientación,Transversal (todas las unidades),4,0,0.0,0,,"OA 5, OA 6, OA 8, OA 9"
+1° Ciclo,4° Básico,Orientación,Unidad 1,2,0,0.0,3,,"OA 1, OA 7"
+1° Ciclo,4° Básico,Orientación,Unidad 2,3,0,0.0,0,,"OA 2, OA 3, OA 4"
+1° Ciclo,4° Básico,Tecnología,Unidad 1,3,2,66.7,3,"OA 5, OA 6",OA 7
+1° Ciclo,4° Básico,Tecnología,Unidad 2,2,1,50.0,2,OA 1,OA 2
+1° Ciclo,4° Básico,Tecnología,Unidad 3,2,0,0.0,0,,"OA 3, OA 4"
+1° Ciclo,4° Básico,Tecnología,Unidad 4,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+2° Ciclo,5° Básico,Artes Visuales,Unidad 1,5,5,100.0,7,"OA 1, OA 2, OA 3, OA 4, OA 5",
+2° Ciclo,5° Básico,Artes Visuales,Unidad 2,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+2° Ciclo,5° Básico,Artes Visuales,Unidad 3,4,0,0.0,0,,"OA 1, OA 3, OA 4, OA 5"
+2° Ciclo,5° Básico,Artes Visuales,Unidad 4,4,0,0.0,0,,"OA 1, OA 3, OA 4, OA 5"
+2° Ciclo,5° Básico,Ciencias Naturales,Unidad 1,3,3,100.0,15,"OA 12, OA 13, OA 14",
+2° Ciclo,5° Básico,Ciencias Naturales,Unidad 2,4,4,100.0,24,"OA 1, OA 2, OA 4, OA 5",
+2° Ciclo,5° Básico,Ciencias Naturales,Unidad 3,3,2,66.7,5,"OA 6, OA 7",OA 3
+2° Ciclo,5° Básico,Ciencias Naturales,Unidad 4,4,1,25.0,1,OA 10,"OA 8, OA 9, OA 11"
+2° Ciclo,5° Básico,Educación Física y Salud,Unidad 1,6,6,100.0,9,"OA 1, OA 2, OA 6, OA 8, OA 9, OA 11",
+2° Ciclo,5° Básico,Educación Física y Salud,Unidad 2,7,0,0.0,0,,"OA 1, OA 2, OA 3, OA 6, OA 8, OA 9, OA 11"
+2° Ciclo,5° Básico,Educación Física y Salud,Unidad 3,2,2,100.0,8,"OA 5, OA 7",
+2° Ciclo,5° Básico,Educación Física y Salud,Unidad 4,4,0,0.0,0,,"OA 3, OA 4, OA 5, OA 10"
+2° Ciclo,5° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 1,6,3,50.0,19,"OA 9, OA 10, OA 11","OA 12, OA 16, OA 22"
+2° Ciclo,5° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 2,5,4,80.0,13,"OA 1, OA 2, OA 3, OA 4",OA 16
+2° Ciclo,5° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 3,5,4,80.0,21,"OA 5, OA 6, OA 7, OA 8",OA 20
+2° Ciclo,5° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 4,10,4,40.0,2,"OA 14, OA 17, OA 18, OA 21","OA 13, OA 15, OA 16, OA 19, OA 20, OA 22"
+2° Ciclo,5° Básico,Inglés,Unidad 1,16,9,56.2,15,"OA 1, OA 2, OA 4, OA 5, OA 11, OA 12, OA 14, OA 15, OA 16","OA 3, OA 6, OA 7, OA 8, OA 9, OA 10, OA 13"
+2° Ciclo,5° Básico,Inglés,Unidad 2,16,3,18.8,2,"OA 1, OA 5, OA 14","OA 2, OA 3, OA 4, OA 6, OA 7, OA 8, OA 9, OA 10, OA 11, OA 12, OA 13, OA 15, OA 16"
+2° Ciclo,5° Básico,Inglés,Unidad 3,16,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 9, OA 10, OA 11, OA 12, OA 13, OA 14, OA 15, OA 16"
+2° Ciclo,5° Básico,Inglés,Unidad 4,16,3,18.8,4,"OA 5, OA 14, OA 15","OA 1, OA 2, OA 3, OA 4, OA 6, OA 7, OA 8, OA 9, OA 10, OA 11, OA 12, OA 13, OA 16"
+2° Ciclo,5° Básico,Lenguaje y Comunicación,Transversal (todas las unidades),9,0,0.0,0,,"OA 1, OA 9, OA 10, OA 12, OA 13, OA 19, OA 23, OA 27, OA 29"
+2° Ciclo,5° Básico,Lenguaje y Comunicación,Unidad 1,10,6,60.0,79,"OA 2, OA 3, OA 4, OA 6, OA 18, OA 24","OA 7, OA 11, OA 15, OA 17"
+2° Ciclo,5° Básico,Lenguaje y Comunicación,Unidad 2,10,2,20.0,6,"OA 5, OA 30","OA 3, OA 4, OA 14, OA 18, OA 20, OA 21, OA 22, OA 26"
+2° Ciclo,5° Básico,Lenguaje y Comunicación,Unidad 3,9,0,0.0,0,,"OA 3, OA 4, OA 16, OA 18, OA 22, OA 24, OA 25, OA 26, OA 30"
+2° Ciclo,5° Básico,Lenguaje y Comunicación,Unidad 4,9,0,0.0,1,,"OA 2, OA 6, OA 7, OA 8, OA 15, OA 17, OA 18, OA 24, OA 28"
+2° Ciclo,5° Básico,Matemática,Unidad 1,8,7,87.5,29,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 15",OA 14
+2° Ciclo,5° Básico,Matemática,Unidad 2,7,6,85.7,21,"OA 16, OA 17, OA 18, OA 19, OA 21, OA 22",OA 20
+2° Ciclo,5° Básico,Matemática,Unidad 3,7,4,57.1,5,"OA 7, OA 8, OA 9, OA 12","OA 10, OA 11, OA 13"
+2° Ciclo,5° Básico,Matemática,Unidad 4,5,3,60.0,4,"OA 23, OA 24, OA 26","OA 25, OA 27"
+2° Ciclo,5° Básico,Música,Unidad 1,5,1,20.0,2,OA 1,"OA 2, OA 3, OA 4, OA 7"
+2° Ciclo,5° Básico,Música,Unidad 2,6,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 6, OA 7"
+2° Ciclo,5° Básico,Música,Unidad 3,6,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 7, OA 8"
+2° Ciclo,5° Básico,Música,Unidad 4,6,0,0.0,0,,"OA 1, OA 2, OA 4, OA 6, OA 7, OA 8"
+2° Ciclo,5° Básico,Orientación,Transversal (todas las unidades),3,0,0.0,0,,"OA 6, OA 8, OA 9"
+2° Ciclo,5° Básico,Orientación,Unidad 1,1,0,0.0,0,,OA 1
+2° Ciclo,5° Básico,Orientación,Unidad 2,2,0,0.0,0,,"OA 2, OA 7"
+2° Ciclo,5° Básico,Orientación,Unidad 3,2,0,0.0,0,,"OA 3, OA 4"
+2° Ciclo,5° Básico,Orientación,Unidad 4,1,0,0.0,0,,OA 5
+2° Ciclo,5° Básico,Tecnología,Unidad 1,3,0,0.0,0,,"OA 5, OA 6, OA 7"
+2° Ciclo,5° Básico,Tecnología,Unidad 2,2,0,0.0,0,,"OA 1, OA 2"
+2° Ciclo,5° Básico,Tecnología,Unidad 3,2,0,0.0,0,,"OA 3, OA 4"
+2° Ciclo,5° Básico,Tecnología,Unidad 4,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+2° Ciclo,6° Básico,Artes Visuales,Unidad 1,5,4,80.0,7,"OA 1, OA 2, OA 3, OA 5",OA 4
+2° Ciclo,6° Básico,Artes Visuales,Unidad 2,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+2° Ciclo,6° Básico,Artes Visuales,Unidad 3,4,0,0.0,0,,"OA 1, OA 3, OA 4, OA 5"
+2° Ciclo,6° Básico,Artes Visuales,Unidad 4,4,0,0.0,0,,"OA 1, OA 3, OA 4, OA 5"
+2° Ciclo,6° Básico,Ciencias Naturales,Unidad 1,6,5,83.3,72,"OA 1, OA 2, OA 16, OA 17, OA 18",OA 3
+2° Ciclo,6° Básico,Ciencias Naturales,Unidad 2,4,4,100.0,23,"OA 4, OA 5, OA 6, OA 7",
+2° Ciclo,6° Básico,Ciencias Naturales,Unidad 3,4,3,75.0,9,"OA 8, OA 9, OA 11",OA 10
+2° Ciclo,6° Básico,Ciencias Naturales,Unidad 4,4,2,50.0,4,"OA 12, OA 13","OA 14, OA 15"
+2° Ciclo,6° Básico,Educación Física y Salud,Unidad 1,6,5,83.3,11,"OA 1, OA 2, OA 6, OA 8, OA 9",OA 11
+2° Ciclo,6° Básico,Educación Física y Salud,Unidad 2,7,0,0.0,0,,"OA 1, OA 2, OA 3, OA 6, OA 8, OA 9, OA 11"
+2° Ciclo,6° Básico,Educación Física y Salud,Unidad 3,2,1,50.0,2,OA 5,OA 7
+2° Ciclo,6° Básico,Educación Física y Salud,Unidad 4,4,0,0.0,0,,"OA 3, OA 4, OA 7, OA 10"
+2° Ciclo,6° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 1,11,3,27.3,30,"OA 15, OA 16, OA 22","OA 17, OA 18, OA 19, OA 20, OA 21, OA 23, OA 24, OA 26"
+2° Ciclo,6° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 2,6,5,83.3,18,"OA 1, OA 2, OA 3, OA 4, OA 5",OA 21
+2° Ciclo,6° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 3,7,4,57.1,7,"OA 6, OA 7, OA 8, OA 9","OA 17, OA 21, OA 26"
+2° Ciclo,6° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 4,7,2,28.6,5,"OA 10, OA 11","OA 12, OA 13, OA 14, OA 25, OA 26"
+2° Ciclo,6° Básico,Inglés,Unidad 1,16,8,50.0,10,"OA 1, OA 2, OA 4, OA 5, OA 9, OA 12, OA 14, OA 16","OA 3, OA 6, OA 7, OA 8, OA 10, OA 11, OA 13, OA 15"
+2° Ciclo,6° Básico,Inglés,Unidad 2,16,1,6.2,1,OA 1,"OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 9, OA 10, OA 11, OA 12, OA 13, OA 14, OA 15, OA 16"
+2° Ciclo,6° Básico,Inglés,Unidad 3,16,4,25.0,4,"OA 9, OA 11, OA 12, OA 15","OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 10, OA 13, OA 14, OA 16"
+2° Ciclo,6° Básico,Inglés,Unidad 4,16,3,18.8,4,"OA 1, OA 5, OA 15","OA 2, OA 3, OA 4, OA 6, OA 7, OA 8, OA 9, OA 10, OA 11, OA 12, OA 13, OA 14, OA 16"
+2° Ciclo,6° Básico,Lenguaje y Comunicación,Transversal (todas las unidades),10,0,0.0,0,,"OA 1, OA 9, OA 10, OA 12, OA 13, OA 19, OA 20, OA 23, OA 28, OA 30"
+2° Ciclo,6° Básico,Lenguaje y Comunicación,Unidad 1,10,6,60.0,142,"OA 2, OA 3, OA 4, OA 14, OA 18, OA 31","OA 16, OA 21, OA 22, OA 27"
+2° Ciclo,6° Básico,Lenguaje y Comunicación,Unidad 2,10,6,60.0,19,"OA 3, OA 5, OA 6, OA 15, OA 18, OA 31","OA 2, OA 8, OA 17, OA 24"
+2° Ciclo,6° Básico,Lenguaje y Comunicación,Unidad 3,10,3,30.0,5,"OA 3, OA 4, OA 24","OA 16, OA 18, OA 22, OA 25, OA 26, OA 27, OA 31"
+2° Ciclo,6° Básico,Lenguaje y Comunicación,Unidad 4,10,0,0.0,0,,"OA 2, OA 6, OA 7, OA 8, OA 11, OA 15, OA 17, OA 18, OA 27, OA 29"
+2° Ciclo,6° Básico,Matemática,Unidad 1,8,8,100.0,98,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8",
+2° Ciclo,6° Básico,Matemática,Unidad 2,3,2,66.7,3,"OA 9, OA 11",OA 10
+2° Ciclo,6° Básico,Matemática,Unidad 3,10,9,90.0,15,"OA 12, OA 13, OA 14, OA 15, OA 16, OA 17, OA 18, OA 20, OA 21",OA 19
+2° Ciclo,6° Básico,Matemática,Unidad 4,3,2,66.7,3,"OA 22, OA 24",OA 23
+2° Ciclo,6° Básico,Música,Unidad 1,5,2,40.0,3,"OA 1, OA 3","OA 2, OA 4, OA 7"
+2° Ciclo,6° Básico,Música,Unidad 2,5,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 7"
+2° Ciclo,6° Básico,Música,Unidad 3,5,0,0.0,0,,"OA 1, OA 4, OA 5, OA 6, OA 8"
+2° Ciclo,6° Básico,Música,Unidad 4,5,0,0.0,0,,"OA 2, OA 3, OA 4, OA 6, OA 8"
+2° Ciclo,6° Básico,Orientación,Transversal (todas las unidades),3,0,0.0,0,,"OA 6, OA 8, OA 9"
+2° Ciclo,6° Básico,Orientación,Unidad 1,1,0,0.0,0,,OA 1
+2° Ciclo,6° Básico,Orientación,Unidad 2,2,0,0.0,0,,"OA 2, OA 7"
+2° Ciclo,6° Básico,Orientación,Unidad 3,2,0,0.0,0,,"OA 3, OA 4"
+2° Ciclo,6° Básico,Orientación,Unidad 4,1,0,0.0,0,,OA 5
+2° Ciclo,6° Básico,Tecnología,Unidad 1,3,2,66.7,3,"OA 5, OA 6",OA 7
+2° Ciclo,6° Básico,Tecnología,Unidad 2,2,0,0.0,0,,"OA 1, OA 2"
+2° Ciclo,6° Básico,Tecnología,Unidad 3,2,1,50.0,1,OA 3,OA 4
+2° Ciclo,6° Básico,Tecnología,Unidad 4,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+2° Ciclo,7° Básico,Artes Visuales,Unidad 1,4,1,25.0,2,OA 2,"OA 1, OA 4, OA 5"
+2° Ciclo,7° Básico,Artes Visuales,Unidad 2,4,3,75.0,2,"OA 3, OA 4, OA 6",OA 5
+2° Ciclo,7° Básico,Artes Visuales,Unidad 3,4,0,0.0,0,,"OA 1, OA 2, OA 4, OA 5"
+2° Ciclo,7° Básico,Artes Visuales,Unidad 4,4,2,50.0,3,"OA 1, OA 4","OA 3, OA 5"
+2° Ciclo,7° Básico,Ciencias Naturales,Unidad 1,3,3,100.0,20,"OA 13, OA 14, OA 15",
+2° Ciclo,7° Básico,Ciencias Naturales,Unidad 2,6,4,66.7,8,"OA 7, OA 8, OA 9, OA 12","OA 10, OA 11"
+2° Ciclo,7° Básico,Ciencias Naturales,Unidad 3,3,2,66.7,8,"OA 4, OA 5",OA 6
+2° Ciclo,7° Básico,Ciencias Naturales,Unidad 4,3,3,100.0,23,"OA 1, OA 2, OA 3",
+2° Ciclo,7° Básico,Educación Física y Salud,Unidad 1,5,4,80.0,12,"OA 1, OA 3, OA 4, OA 5",OA 2
+2° Ciclo,7° Básico,Educación Física y Salud,Unidad 2,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+2° Ciclo,7° Básico,Educación Física y Salud,Unidad 3,5,1,20.0,1,OA 4,"OA 1, OA 2, OA 3, OA 5"
+2° Ciclo,7° Básico,Educación Física y Salud,Unidad 4,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+2° Ciclo,7° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 1,7,5,71.4,10,"OA 1, OA 2, OA 21, OA 22, OA 23","OA 3, OA 4"
+2° Ciclo,7° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 2,5,4,80.0,15,"OA 5, OA 6, OA 7, OA 8",OA 17
+2° Ciclo,7° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 3,7,5,71.4,15,"OA 9, OA 10, OA 11, OA 12, OA 19","OA 18, OA 23"
+2° Ciclo,7° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 4,5,4,80.0,7,"OA 13, OA 14, OA 15, OA 16",OA 20
+2° Ciclo,7° Básico,Inglés,Unidad 1,16,7,43.8,9,"OA 1, OA 5, OA 8, OA 9, OA 10, OA 11, OA 14","OA 2, OA 3, OA 4, OA 6, OA 7, OA 12, OA 13, OA 15, OA 16"
+2° Ciclo,7° Básico,Inglés,Unidad 2,16,4,25.0,5,"OA 1, OA 9, OA 14, OA 16","OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 10, OA 11, OA 12, OA 13, OA 15"
+2° Ciclo,7° Básico,Inglés,Unidad 3,16,7,43.8,9,"OA 5, OA 6, OA 8, OA 9, OA 10, OA 14, OA 16","OA 1, OA 2, OA 3, OA 4, OA 7, OA 11, OA 12, OA 13, OA 15"
+2° Ciclo,7° Básico,Inglés,Unidad 4,16,2,12.5,2,"OA 1, OA 9","OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 10, OA 11, OA 12, OA 13, OA 14, OA 15, OA 16"
+2° Ciclo,7° Básico,Lengua y Literatura,Unidad 1,11,7,63.6,69,"OA 2, OA 3, OA 4, OA 7, OA 8, OA 11, OA 15","OA 1, OA 14, OA 19, OA 21"
+2° Ciclo,7° Básico,Lengua y Literatura,Unidad 2,9,0,0.0,1,,"OA 1, OA 2, OA 3, OA 7, OA 10, OA 14, OA 15, OA 16, OA 21"
+2° Ciclo,7° Básico,Lengua y Literatura,Unidad 3,10,7,70.0,21,"OA 3, OA 6, OA 13, OA 15, OA 22, OA 24, OA 25","OA 1, OA 2, OA 7"
+2° Ciclo,7° Básico,Lengua y Literatura,Unidad 4,8,3,37.5,11,"OA 3, OA 7, OA 15","OA 1, OA 2, OA 13, OA 21, OA 23"
+2° Ciclo,7° Básico,Lengua y Literatura,Unidad 5,9,0,0.0,0,,"OA 1, OA 2, OA 4, OA 5, OA 7, OA 10, OA 14, OA 15, OA 21"
+2° Ciclo,7° Básico,Lengua y Literatura,Unidad 6,11,0,0.0,0,,"OA 1, OA 2, OA 3, OA 7, OA 9, OA 11, OA 12, OA 14, OA 15, OA 17, OA 21"
+2° Ciclo,7° Básico,Lengua y Literatura,Unidad 7,9,0,0.0,0,,"OA 1, OA 9, OA 12, OA 18, OA 20, OA 22, OA 23, OA 24, OA 25"
+2° Ciclo,7° Básico,Matemática,Unidad 1,5,5,100.0,46,"OA 1, OA 2, OA 3, OA 4, OA 5",
+2° Ciclo,7° Básico,Matemática,Unidad 2,4,4,100.0,16,"OA 6, OA 7, OA 8, OA 9",
+2° Ciclo,7° Básico,Matemática,Unidad 3,5,4,80.0,10,"OA 11, OA 12, OA 13, OA 14",OA 10
+2° Ciclo,7° Básico,Matemática,Unidad 4,5,4,80.0,5,"OA 15, OA 16, OA 18, OA 19",OA 17
+2° Ciclo,7° Básico,Música,Unidad 1,3,1,33.3,2,OA 3,"OA 1, OA 7"
+2° Ciclo,7° Básico,Música,Unidad 2,5,0,0.0,0,,"OA 2, OA 4, OA 5, OA 6, OA 7"
+2° Ciclo,7° Básico,Música,Unidad 3,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 5"
+2° Ciclo,7° Básico,Música,Unidad 4,6,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 6, OA 7"
+2° Ciclo,7° Básico,Orientación,Unidad 1,2,0,0.0,0,,"OA 1, OA 2"
+2° Ciclo,7° Básico,Orientación,Unidad 2,2,0,0.0,0,,"OA 3, OA 4"
+2° Ciclo,7° Básico,Orientación,Unidad 3,2,0,0.0,0,,"OA 5, OA 6"
+2° Ciclo,7° Básico,Orientación,Unidad 4,2,0,0.0,0,,"OA 7, OA 8"
+2° Ciclo,7° Básico,Orientación,Unidad 5,2,0,0.0,0,,"OA 9, OA 10"
+2° Ciclo,7° Básico,Tecnología,Unidad 1,4,0,0.0,0,,"OA 1, OA 4, OA 5, OA 6"
+2° Ciclo,7° Básico,Tecnología,Unidad 2,4,2,50.0,4,"OA 2, OA 5","OA 1, OA 4"
+2° Ciclo,7° Básico,Tecnología,Unidad 3,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 6"
+2° Ciclo,7° Básico,Tecnología,Unidad 4,4,2,50.0,2,"OA 5, OA 6","OA 3, OA 4"
+2° Ciclo,8° Básico,Artes Visuales,Unidad 1,4,2,50.0,2,"OA 1, OA 2","OA 4, OA 5"
+2° Ciclo,8° Básico,Artes Visuales,Unidad 2,4,1,25.0,1,OA 2,"OA 1, OA 4, OA 5"
+2° Ciclo,8° Básico,Artes Visuales,Unidad 3,3,0,0.0,0,,"OA 3, OA 4, OA 5"
+2° Ciclo,8° Básico,Artes Visuales,Unidad 4,3,2,66.7,3,"OA 5, OA 6",OA 4
+2° Ciclo,8° Básico,Ciencias Naturales,Unidad 1,3,3,100.0,52,"OA 5, OA 6, OA 7",
+2° Ciclo,8° Básico,Ciencias Naturales,Unidad 2,4,3,75.0,19,"OA 1, OA 2, OA 3",OA 4
+2° Ciclo,8° Básico,Ciencias Naturales,Unidad 3,4,3,75.0,10,"OA 8, OA 10, OA 11",OA 9
+2° Ciclo,8° Básico,Ciencias Naturales,Unidad 4,4,3,75.0,9,"OA 12, OA 13, OA 14",OA 15
+2° Ciclo,8° Básico,Educación Física y Salud,Unidad 1,5,4,80.0,17,"OA 1, OA 2, OA 3, OA 5",OA 4
+2° Ciclo,8° Básico,Educación Física y Salud,Unidad 2,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+2° Ciclo,8° Básico,Educación Física y Salud,Unidad 3,5,1,20.0,1,OA 1,"OA 2, OA 3, OA 4, OA 5"
+2° Ciclo,8° Básico,Educación Física y Salud,Unidad 4,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+2° Ciclo,8° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 1,8,6,75.0,24,"OA 1, OA 2, OA 3, OA 5, OA 6, OA 7","OA 4, OA 17"
+2° Ciclo,8° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 2,6,4,66.7,9,"OA 8, OA 10, OA 11, OA 13","OA 9, OA 12"
+2° Ciclo,8° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 3,5,4,80.0,8,"OA 14, OA 15, OA 16, OA 18",OA 19
+2° Ciclo,8° Básico,"Historia, Geografía y Ciencias Sociales",Unidad 4,3,3,100.0,5,"OA 20, OA 21, OA 22",
+2° Ciclo,8° Básico,Inglés,Unidad 1,16,7,43.8,12,"OA 7, OA 8, OA 9, OA 11, OA 12, OA 14, OA 16","OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 10, OA 13, OA 15"
+2° Ciclo,8° Básico,Inglés,Unidad 2,16,2,12.5,2,"OA 1, OA 9","OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 10, OA 11, OA 12, OA 13, OA 14, OA 15, OA 16"
+2° Ciclo,8° Básico,Inglés,Unidad 3,16,5,31.2,7,"OA 5, OA 8, OA 9, OA 14, OA 16","OA 1, OA 2, OA 3, OA 4, OA 6, OA 7, OA 10, OA 11, OA 12, OA 13, OA 15"
+2° Ciclo,8° Básico,Inglés,Unidad 4,16,1,6.2,2,OA 9,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 10, OA 11, OA 12, OA 13, OA 14, OA 15, OA 16"
+2° Ciclo,8° Básico,Lengua y Literatura,Unidad 1,10,10,100.0,132,"OA 1, OA 2, OA 3, OA 6, OA 8, OA 11, OA 12, OA 14, OA 16, OA 22",
+2° Ciclo,8° Básico,Lengua y Literatura,Unidad 2,8,6,75.0,21,"OA 2, OA 3, OA 4, OA 8, OA 25, OA 26","OA 1, OA 23"
+2° Ciclo,8° Básico,Lengua y Literatura,Unidad 3,9,2,22.2,5,"OA 3, OA 8","OA 1, OA 2, OA 12, OA 13, OA 17, OA 18, OA 22"
+2° Ciclo,8° Básico,Lengua y Literatura,Unidad 4,9,3,33.3,5,"OA 3, OA 16, OA 21","OA 1, OA 2, OA 4, OA 8, OA 15, OA 19"
+2° Ciclo,8° Básico,Lengua y Literatura,Unidad 5,10,0,0.0,0,,"OA 1, OA 2, OA 5, OA 7, OA 8, OA 11, OA 14, OA 16, OA 20, OA 22"
+2° Ciclo,8° Básico,Lengua y Literatura,Unidad 6,9,0,0.0,0,,"OA 1, OA 2, OA 3, OA 8, OA 9, OA 11, OA 15, OA 16, OA 22"
+2° Ciclo,8° Básico,Lengua y Literatura,Unidad 7,11,0,0.0,0,,"OA 1, OA 9, OA 10, OA 15, OA 16, OA 21, OA 22, OA 23, OA 24, OA 25, OA 26"
+2° Ciclo,8° Básico,Matemática,Unidad 1,5,5,100.0,130,"OA 1, OA 2, OA 3, OA 4, OA 5",
+2° Ciclo,8° Básico,Matemática,Unidad 2,5,5,100.0,17,"OA 6, OA 7, OA 8, OA 9, OA 10",
+2° Ciclo,8° Básico,Matemática,Unidad 3,4,4,100.0,31,"OA 11, OA 12, OA 13, OA 14",
+2° Ciclo,8° Básico,Matemática,Unidad 4,3,2,66.7,2,"OA 16, OA 17",OA 15
+2° Ciclo,8° Básico,Música,Unidad 1,3,1,33.3,2,OA 3,"OA 1, OA 7"
+2° Ciclo,8° Básico,Música,Unidad 2,5,0,0.0,0,,"OA 2, OA 4, OA 5, OA 6, OA 7"
+2° Ciclo,8° Básico,Música,Unidad 3,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 5"
+2° Ciclo,8° Básico,Música,Unidad 4,6,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 6, OA 7"
+2° Ciclo,8° Básico,Orientación,Unidad 1,2,0,0.0,0,,"OA 1, OA 2"
+2° Ciclo,8° Básico,Orientación,Unidad 2,2,0,0.0,0,,"OA 3, OA 4"
+2° Ciclo,8° Básico,Orientación,Unidad 3,2,0,0.0,0,,"OA 5, OA 6"
+2° Ciclo,8° Básico,Orientación,Unidad 4,2,0,0.0,0,,"OA 7, OA 8"
+2° Ciclo,8° Básico,Orientación,Unidad 5,2,0,0.0,0,,"OA 9, OA 10"
+2° Ciclo,8° Básico,Tecnología,Unidad 1,4,1,25.0,2,OA 1,"OA 4, OA 5, OA 6"
+2° Ciclo,8° Básico,Tecnología,Unidad 2,4,3,75.0,5,"OA 2, OA 4, OA 5",OA 6
+2° Ciclo,8° Básico,Tecnología,Unidad 3,6,1,16.7,1,OA 3,"OA 1, OA 2, OA 4, OA 5, OA 6"
+2° Ciclo,8° Básico,Tecnología,Unidad 4,4,0,0.0,0,,"OA 3, OA 4, OA 5, OA 6"
+Enseñanza Media,1° Medio,Artes Visuales,Unidad 1,5,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 6"
+Enseñanza Media,1° Medio,Artes Visuales,Unidad 2,3,0,0.0,0,,"OA 1, OA 4, OA 5"
+Enseñanza Media,1° Medio,Artes Visuales,Unidad 3,4,0,0.0,0,,"OA 1, OA 2, OA 5, OA 6"
+Enseñanza Media,1° Medio,Artes Visuales,Unidad 4,2,0,0.0,0,,"OA 4, OA 5"
+Enseñanza Media,1° Medio,Biología,Unidad 1,3,3,100.0,31,"OA 1, OA 2, OA 3",
+Enseñanza Media,1° Medio,Biología,Unidad 2,2,2,100.0,14,"OA 4, OA 5",
+Enseñanza Media,1° Medio,Biología,Unidad 3,2,0,0.0,0,,"OA 6, OA 7"
+Enseñanza Media,1° Medio,Biología,Unidad 4,1,0,0.0,0,,OA 8
+Enseñanza Media,1° Medio,Educación Física y Salud,Unidad 1,5,3,60.0,16,"OA 1, OA 3, OA 4","OA 2, OA 5"
+Enseñanza Media,1° Medio,Educación Física y Salud,Unidad 2,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,1° Medio,Educación Física y Salud,Unidad 3,5,1,20.0,1,OA 1,"OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,1° Medio,Educación Física y Salud,Unidad 4,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,1° Medio,Física,Unidad 1,2,2,100.0,7,"OA 9, OA 10",
+Enseñanza Media,1° Medio,Física,Unidad 2,1,1,100.0,8,OA 11,
+Enseñanza Media,1° Medio,Física,Unidad 3,2,0,0.0,0,,"OA 12, OA 13"
+Enseñanza Media,1° Medio,Física,Unidad 4,3,2,66.7,1,"OA 14, OA 15",OA 16
+Enseñanza Media,1° Medio,"Historia, Geografía y Ciencias Sociales",Unidad 1,6,5,83.3,11,"OA 1, OA 2, OA 3, OA 8, OA 11",OA 9
+Enseñanza Media,1° Medio,"Historia, Geografía y Ciencias Sociales",Unidad 2,10,7,70.0,10,"OA 5, OA 6, OA 7, OA 16, OA 17, OA 18, OA 23","OA 4, OA 10, OA 25"
+Enseñanza Media,1° Medio,"Historia, Geografía y Ciencias Sociales",Unidad 3,5,5,100.0,9,"OA 12, OA 13, OA 14, OA 15, OA 24",
+Enseñanza Media,1° Medio,"Historia, Geografía y Ciencias Sociales",Unidad 4,4,3,75.0,5,"OA 19, OA 20, OA 21",OA 22
+Enseñanza Media,1° Medio,Inglés,Unidad 1,16,11,68.8,24,"OA 2, OA 3, OA 5, OA 6, OA 8, OA 9, OA 10, OA 12, OA 14, OA 15, OA 16","OA 1, OA 4, OA 7, OA 11, OA 13"
+Enseñanza Media,1° Medio,Inglés,Unidad 2,16,5,31.2,6,"OA 2, OA 5, OA 9, OA 10, OA 16","OA 1, OA 3, OA 4, OA 6, OA 7, OA 8, OA 11, OA 12, OA 13, OA 14, OA 15"
+Enseñanza Media,1° Medio,Inglés,Unidad 3,16,1,6.2,1,OA 8,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 9, OA 10, OA 11, OA 12, OA 13, OA 14, OA 15, OA 16"
+Enseñanza Media,1° Medio,Inglés,Unidad 4,16,5,31.2,3,"OA 2, OA 9, OA 13, OA 14, OA 16","OA 1, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 10, OA 11, OA 12, OA 15"
+Enseñanza Media,1° Medio,Lengua y Literatura,Unidad 1,6,5,83.3,51,"OA 3, OA 4, OA 7, OA 8, OA 12",OA 21
+Enseñanza Media,1° Medio,Lengua y Literatura,Unidad 2,7,3,42.9,21,"OA 1, OA 9, OA 14","OA 11, OA 17, OA 18, OA 20"
+Enseñanza Media,1° Medio,Lengua y Literatura,Unidad 3,6,5,83.3,28,"OA 2, OA 5, OA 6, OA 23, OA 24",OA 16
+Enseñanza Media,1° Medio,Lengua y Literatura,Unidad 4,5,5,100.0,11,"OA 10, OA 13, OA 15, OA 19, OA 22",
+Enseñanza Media,1° Medio,Matemática,Unidad 1,4,4,100.0,141,"OA 1, OA 2, OA 3, OA 7",
+Enseñanza Media,1° Medio,Matemática,Unidad 2,3,3,100.0,21,"OA 4, OA 5, OA 6",
+Enseñanza Media,1° Medio,Matemática,Unidad 3,4,1,25.0,1,OA 8,"OA 9, OA 10, OA 11"
+Enseñanza Media,1° Medio,Matemática,Unidad 4,4,3,75.0,5,"OA 12, OA 14, OA 15",OA 13
+Enseñanza Media,1° Medio,Música,Unidad 1,3,0,0.0,0,,"OA 1, OA 3, OA 7"
+Enseñanza Media,1° Medio,Música,Unidad 2,5,0,0.0,0,,"OA 2, OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,1° Medio,Música,Unidad 3,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 5"
+Enseñanza Media,1° Medio,Música,Unidad 4,5,0,0.0,0,,"OA 1, OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,1° Medio,Orientación,Unidad 1,2,0,0.0,1,,"OA 1, OA 2"
+Enseñanza Media,1° Medio,Orientación,Unidad 2,2,0,0.0,0,,"OA 3, OA 4"
+Enseñanza Media,1° Medio,Orientación,Unidad 3,4,0,0.0,0,,"OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,1° Medio,Orientación,Unidad 4,3,0,0.0,0,,"OA 4, OA 7, OA 8"
+Enseñanza Media,1° Medio,Orientación,Unidad 5,2,0,0.0,0,,"OA 9, OA 10"
+Enseñanza Media,1° Medio,Química,Unidad 1,1,1,100.0,24,OA 17,
+Enseñanza Media,1° Medio,Química,Unidad 2,1,1,100.0,4,OA 18,
+Enseñanza Media,1° Medio,Química,Unidad 3,1,1,100.0,15,OA 19,
+Enseñanza Media,1° Medio,Química,Unidad 4,1,1,100.0,5,OA 20,
+Enseñanza Media,1° Medio,Tecnología,Unidad 1,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+Enseñanza Media,1° Medio,Tecnología,Unidad 2,6,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6"
+Enseñanza Media,2° Medio,Artes Visuales,Unidad 1,3,0,0.0,0,,"OA 1, OA 3, OA 4"
+Enseñanza Media,2° Medio,Artes Visuales,Unidad 2,4,2,50.0,1,"OA 1, OA 2","OA 3, OA 4"
+Enseñanza Media,2° Medio,Artes Visuales,Unidad 3,2,0,0.0,0,,"OA 3, OA 5"
+Enseñanza Media,2° Medio,Artes Visuales,Unidad 4,4,0,0.0,0,,"OA 2, OA 3, OA 5, OA 6"
+Enseñanza Media,2° Medio,Biología,Unidad 1,2,2,100.0,16,"OA 1, OA 2",
+Enseñanza Media,2° Medio,Biología,Unidad 2,3,2,66.7,3,"OA 3, OA 4",OA 5
+Enseñanza Media,2° Medio,Biología,Unidad 3,2,2,100.0,2,"OA 6, OA 7",
+Enseñanza Media,2° Medio,Biología,Unidad 4,1,0,0.0,0,,OA 8
+Enseñanza Media,2° Medio,Educación Física y Salud,Unidad 1,5,3,60.0,23,"OA 1, OA 3, OA 4","OA 2, OA 5"
+Enseñanza Media,2° Medio,Educación Física y Salud,Unidad 2,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,2° Medio,Educación Física y Salud,Unidad 3,5,1,20.0,1,OA 1,"OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,2° Medio,Educación Física y Salud,Unidad 4,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,2° Medio,Física,Unidad 1,1,1,100.0,4,OA 9,
+Enseñanza Media,2° Medio,Física,Unidad 2,1,1,100.0,5,OA 10,
+Enseñanza Media,2° Medio,Física,Unidad 3,2,2,100.0,5,"OA 11, OA 12",
+Enseñanza Media,2° Medio,Física,Unidad 4,2,2,100.0,4,"OA 13, OA 14",
+Enseñanza Media,2° Medio,"Historia, Geografía y Ciencias Sociales",Unidad 1,7,6,85.7,23,"OA 1, OA 2, OA 3, OA 4, OA 6, OA 7",OA 5
+Enseñanza Media,2° Medio,"Historia, Geografía y Ciencias Sociales",Unidad 2,8,7,87.5,10,"OA 8, OA 9, OA 10, OA 11, OA 12, OA 13, OA 14",OA 15
+Enseñanza Media,2° Medio,"Historia, Geografía y Ciencias Sociales",Unidad 3,6,3,50.0,2,"OA 16, OA 17, OA 20","OA 18, OA 19, OA 21"
+Enseñanza Media,2° Medio,"Historia, Geografía y Ciencias Sociales",Unidad 4,4,0,0.0,0,,"OA 22, OA 23, OA 24, OA 25"
+Enseñanza Media,2° Medio,Inglés,Unidad 1,16,7,43.8,25,"OA 2, OA 5, OA 7, OA 8, OA 9, OA 14, OA 16","OA 1, OA 3, OA 4, OA 6, OA 10, OA 11, OA 12, OA 13, OA 15"
+Enseñanza Media,2° Medio,Inglés,Unidad 2,16,2,12.5,4,"OA 2, OA 9","OA 1, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 10, OA 11, OA 12, OA 13, OA 14, OA 15, OA 16"
+Enseñanza Media,2° Medio,Inglés,Unidad 3,16,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8, OA 9, OA 10, OA 11, OA 12, OA 13, OA 14, OA 15, OA 16"
+Enseñanza Media,2° Medio,Inglés,Unidad 4,16,6,37.5,3,"OA 2, OA 5, OA 8, OA 9, OA 14, OA 16","OA 1, OA 3, OA 4, OA 6, OA 7, OA 10, OA 11, OA 12, OA 13, OA 15"
+Enseñanza Media,2° Medio,Lengua y Literatura,Transversal (todas las unidades),12,0,0.0,0,,"OA 1, OA 2, OA 8, OA 9, OA 12, OA 14, OA 15, OA 18, OA 19, OA 21, OA 22, OA 24"
+Enseñanza Media,2° Medio,Lengua y Literatura,Unidad 1,5,4,80.0,74,"OA 3, OA 7, OA 11, OA 13",OA 20
+Enseñanza Media,2° Medio,Lengua y Literatura,Unidad 2,7,3,42.9,15,"OA 3, OA 10, OA 13","OA 16, OA 17, OA 20, OA 23"
+Enseñanza Media,2° Medio,Lengua y Literatura,Unidad 3,5,2,40.0,13,"OA 4, OA 23","OA 6, OA 11, OA 13"
+Enseñanza Media,2° Medio,Lengua y Literatura,Unidad 4,6,2,33.3,21,"OA 3, OA 5","OA 6, OA 11, OA 20, OA 23"
+Enseñanza Media,2° Medio,Matemática,Unidad 1,3,3,100.0,121,"OA 1, OA 2, OA 7",
+Enseñanza Media,2° Medio,Matemática,Unidad 2,3,3,100.0,12,"OA 3, OA 4, OA 5",
+Enseñanza Media,2° Medio,Matemática,Unidad 3,3,2,66.7,15,"OA 6, OA 8",OA 9
+Enseñanza Media,2° Medio,Matemática,Unidad 4,3,1,33.3,1,OA 10,"OA 11, OA 12"
+Enseñanza Media,2° Medio,Música,Unidad 1,3,0,0.0,0,,"OA 1, OA 3, OA 7"
+Enseñanza Media,2° Medio,Música,Unidad 2,5,0,0.0,0,,"OA 2, OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,2° Medio,Música,Unidad 3,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 5, OA 7"
+Enseñanza Media,2° Medio,Música,Unidad 4,5,0,0.0,0,,"OA 1, OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,2° Medio,Orientación,Unidad 1,5,0,0.0,0,,"OA 1, OA 2, OA 5, OA 6, OA 8"
+Enseñanza Media,2° Medio,Orientación,Unidad 2,3,0,0.0,0,,"OA 2, OA 3, OA 4"
+Enseñanza Media,2° Medio,Orientación,Unidad 3,4,0,0.0,0,,"OA 2, OA 4, OA 5, OA 6"
+Enseñanza Media,2° Medio,Orientación,Unidad 4,4,0,0.0,0,,"OA 2, OA 5, OA 7, OA 8"
+Enseñanza Media,2° Medio,Orientación,Unidad 5,2,0,0.0,0,,"OA 9, OA 10"
+Enseñanza Media,2° Medio,Química,Unidad 1,1,1,100.0,24,OA 15,
+Enseñanza Media,2° Medio,Química,Unidad 2,1,1,100.0,2,OA 16,
+Enseñanza Media,2° Medio,Química,Unidad 3,1,1,100.0,6,OA 17,
+Enseñanza Media,2° Medio,Química,Unidad 4,1,1,100.0,1,OA 18,
+Enseñanza Media,2° Medio,Tecnología,Unidad 1,4,1,25.0,1,OA 3,"OA 1, OA 2, OA 4"
+Enseñanza Media,2° Medio,Tecnología,Unidad 2,6,1,16.7,1,OA 5,"OA 1, OA 2, OA 3, OA 4, OA 6"
+Enseñanza Media,3° Medio,Artes Visuales,Unidad 1,4,0,0.0,0,,"OA 1, OA 2, OA 4, OA 5"
+Enseñanza Media,3° Medio,Artes Visuales,Unidad 2,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,3° Medio,Artes Visuales,Unidad 3,5,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 6"
+Enseñanza Media,3° Medio,Artes Visuales,Unidad 4,3,0,0.0,0,,"OA 5, OA 6, OA 7"
+Enseñanza Media,3° Medio,Ciencias para la Ciudadanía: Ambiente y sostenibilidad,Unidad 1,1,0,0.0,0,,OA 3
+Enseñanza Media,3° Medio,Ciencias para la Ciudadanía: Ambiente y sostenibilidad,Unidad 2,2,0,0.0,0,,"OA 1, OA 2"
+Enseñanza Media,3° Medio,Ciencias para la Ciudadanía: Bienestar y salud,Unidad 1,2,0,0.0,0,,"OA 1, OA 2"
+Enseñanza Media,3° Medio,Ciencias para la Ciudadanía: Bienestar y salud,Unidad 2,1,0,0.0,0,,OA 3
+Enseñanza Media,3° Medio,"Ciencias para la Ciudadanía: Seguridad, prevención y autocuidado",Unidad 1,1,0,0.0,0,,OA 3
+Enseñanza Media,3° Medio,"Ciencias para la Ciudadanía: Seguridad, prevención y autocuidado",Unidad 2,2,0,0.0,0,,"OA 1, OA 2"
+Enseñanza Media,3° Medio,Ciencias para la Ciudadanía: Tecnología y sociedad,Unidad 1,2,0,0.0,0,,"OA 2, OA 3"
+Enseñanza Media,3° Medio,Ciencias para la Ciudadanía: Tecnología y sociedad,Unidad 2,2,0,0.0,0,,"OA 1, OA 3"
+Enseñanza Media,3° Medio,Educación Ciudadana,Unidad 1,4,2,50.0,9,"OA 1, OA 3","OA 6, OA 8"
+Enseñanza Media,3° Medio,Educación Ciudadana,Unidad 2,2,2,100.0,8,"OA 2, OA 5",
+Enseñanza Media,3° Medio,Educación Ciudadana,Unidad 3,3,3,100.0,6,"OA 3, OA 7, OA 8",
+Enseñanza Media,3° Medio,Educación Ciudadana,Unidad 4,1,0,0.0,0,,OA 4
+Enseñanza Media,3° Medio,Educación Física y Salud,Unidad 1,2,1,50.0,1,OA 1,OA 2
+Enseñanza Media,3° Medio,Educación Física y Salud,Unidad 2,3,1,33.3,1,OA 1,"OA 2, OA 3"
+Enseñanza Media,3° Medio,Educación Física y Salud,Unidad 3,2,1,50.0,3,OA 4,OA 1
+Enseñanza Media,3° Medio,Educación Física y Salud,Unidad 4,3,0,0.0,0,,"OA 1, OA 4, OA 5"
+Enseñanza Media,3° Medio,Filosofía,Unidad 1,2,2,100.0,7,"OA 1, OA 6",
+Enseñanza Media,3° Medio,Filosofía,Unidad 2,3,3,100.0,30,"OA 2, OA 3, OA 6",
+Enseñanza Media,3° Medio,Filosofía,Unidad 3,2,2,100.0,11,"OA 2, OA 4",
+Enseñanza Media,3° Medio,Filosofía,Unidad 4,2,0,0.0,0,,"OA 5, OA 6"
+Enseñanza Media,3° Medio,Historia,Unidad 1,4,2,50.0,4,"OA 1, OA 2","OA 5, OA 6"
+Enseñanza Media,3° Medio,Historia,Unidad 2,6,2,33.3,1,"OA 2, OA 6","OA 1, OA 4, OA 5, OA 7"
+Enseñanza Media,3° Medio,Historia,Unidad 3,5,1,20.0,1,OA 7,"OA 2, OA 3, OA 5, OA 6"
+Enseñanza Media,3° Medio,Historia,Unidad 4,4,0,0.0,0,,"OA 1, OA 3, OA 4, OA 7"
+Enseñanza Media,3° Medio,Inglés,Unidad 1,2,1,50.0,5,OA 1,OA 4
+Enseñanza Media,3° Medio,Inglés,Unidad 2,2,1,50.0,10,OA 3,OA 4
+Enseñanza Media,3° Medio,Inglés,Unidad 3,2,1,50.0,1,OA 3,OA 1
+Enseñanza Media,3° Medio,Inglés,Unidad 4,2,1,50.0,4,OA 3,OA 2
+Enseñanza Media,3° Medio,Lengua y Literatura,Unidad 1,3,3,100.0,31,"OA 2, OA 6, OA 8",
+Enseñanza Media,3° Medio,Lengua y Literatura,Unidad 2,3,3,100.0,28,"OA 1, OA 6, OA 9",
+Enseñanza Media,3° Medio,Lengua y Literatura,Unidad 3,3,2,66.7,13,"OA 4, OA 5",OA 9
+Enseñanza Media,3° Medio,Lengua y Literatura,Unidad 4,3,1,33.3,10,OA 3,"OA 5, OA 7"
+Enseñanza Media,3° Medio,Matemática,Unidad 1,1,1,100.0,11,OA 2,
+Enseñanza Media,3° Medio,Matemática,Unidad 2,2,1,50.0,35,OA 3,OA 2
+Enseñanza Media,3° Medio,Matemática,Unidad 3,2,2,100.0,16,"OA 3, OA 4",
+Enseñanza Media,3° Medio,Matemática,Unidad 4,1,1,100.0,17,OA 1,
+Enseñanza Media,3° Medio,Música,Unidad 1,3,0,0.0,0,,"OA 1, OA 4, OA 5"
+Enseñanza Media,3° Medio,Música,Unidad 2,5,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 6"
+Enseñanza Media,3° Medio,Música,Unidad 3,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+Enseñanza Media,3° Medio,Música,Unidad 4,3,0,0.0,0,,"OA 3, OA 6, OA 7"
+Enseñanza Media,4° Medio,Artes Visuales,Unidad 1,4,0,0.0,0,,"OA 1, OA 2, OA 4, OA 5"
+Enseñanza Media,4° Medio,Artes Visuales,Unidad 2,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,4° Medio,Artes Visuales,Unidad 3,5,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 6"
+Enseñanza Media,4° Medio,Artes Visuales,Unidad 4,3,0,0.0,0,,"OA 5, OA 6, OA 7"
+Enseñanza Media,4° Medio,Educación Ciudadana,Unidad 1,2,2,100.0,9,"OA 1, OA 2",
+Enseñanza Media,4° Medio,Educación Ciudadana,Unidad 2,2,2,100.0,8,"OA 6, OA 8",
+Enseñanza Media,4° Medio,Educación Ciudadana,Unidad 3,2,0,0.0,0,,"OA 5, OA 7"
+Enseñanza Media,4° Medio,Educación Ciudadana,Unidad 4,2,2,100.0,3,"OA 3, OA 4",
+Enseñanza Media,4° Medio,Educación Física y Salud,Unidad 1,2,1,50.0,1,OA 1,OA 2
+Enseñanza Media,4° Medio,Educación Física y Salud,Unidad 2,3,1,33.3,2,OA 1,"OA 2, OA 3"
+Enseñanza Media,4° Medio,Educación Física y Salud,Unidad 3,2,1,50.0,3,OA 4,OA 1
+Enseñanza Media,4° Medio,Educación Física y Salud,Unidad 4,3,0,0.0,0,,"OA 1, OA 4, OA 5"
+Enseñanza Media,4° Medio,Filosofía,Unidad 1,1,0,0.0,0,,OA 1
+Enseñanza Media,4° Medio,Filosofía,Unidad 2,2,2,100.0,4,"OA 2, OA 4",
+Enseñanza Media,4° Medio,Filosofía,Unidad 3,2,1,50.0,2,OA 3,OA 4
+Enseñanza Media,4° Medio,Filosofía,Unidad 4,1,1,100.0,1,OA 5,
+Enseñanza Media,4° Medio,Historia,Unidad 1,4,0,0.0,0,,"OA 1, OA 2, OA 5, OA 6"
+Enseñanza Media,4° Medio,Historia,Unidad 2,6,2,33.3,1,"OA 2, OA 6","OA 1, OA 4, OA 5, OA 7"
+Enseñanza Media,4° Medio,Historia,Unidad 3,5,1,20.0,1,OA 7,"OA 2, OA 3, OA 5, OA 6"
+Enseñanza Media,4° Medio,Historia,Unidad 4,4,0,0.0,0,,"OA 1, OA 3, OA 4, OA 7"
+Enseñanza Media,4° Medio,Inglés,Unidad 1,2,2,100.0,7,"OA 2, OA 3",
+Enseñanza Media,4° Medio,Inglés,Unidad 2,3,1,33.3,2,OA 1,"OA 2, OA 3"
+Enseñanza Media,4° Medio,Inglés,Unidad 3,2,0,0.0,0,,"OA 2, OA 3"
+Enseñanza Media,4° Medio,Inglés,Unidad 4,2,1,50.0,5,OA 4,OA 1
+Enseñanza Media,4° Medio,Lengua y Literatura,Unidad 1,2,1,50.0,24,OA 1,OA 8
+Enseñanza Media,4° Medio,Lengua y Literatura,Unidad 2,2,2,100.0,10,"OA 2, OA 7",
+Enseñanza Media,4° Medio,Lengua y Literatura,Unidad 3,3,3,100.0,18,"OA 3, OA 4, OA 6",
+Enseñanza Media,4° Medio,Lengua y Literatura,Unidad 4,3,2,66.7,6,"OA 5, OA 6",OA 4
+Enseñanza Media,4° Medio,Matemática,Unidad 1,1,1,100.0,25,OA 2,
+Enseñanza Media,4° Medio,Matemática,Unidad 2,2,2,100.0,5,"OA 1, OA 2",
+Enseñanza Media,4° Medio,Matemática,Unidad 3,1,1,100.0,9,OA 3,
+Enseñanza Media,4° Medio,Matemática,Unidad 4,2,2,100.0,25,"OA 3, OA 4",
+Enseñanza Media,4° Medio,Música,Unidad 1,3,0,0.0,0,,"OA 1, OA 4, OA 5"
+Enseñanza Media,4° Medio,Música,Unidad 2,5,0,0.0,0,,"OA 2, OA 3, OA 4, OA 5, OA 6"
+Enseñanza Media,4° Medio,Música,Unidad 3,4,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4"
+Enseñanza Media,4° Medio,Música,Unidad 4,3,0,0.0,0,,"OA 3, OA 6, OA 7"
+Enseñanza Media,Electivos,"Artes Visuales, Audiovisuales y Multimediales",General,7,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,Electivos,Biología Celular y Molecular,General,7,7,100.0,30,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7",
+Enseñanza Media,Electivos,Biología de los Ecosistemas,General,5,5,100.0,17,"OA 1, OA 2, OA 3, OA 4, OA 5",
+Enseñanza Media,Electivos,Ciencias de la Salud,General,5,5,100.0,16,"OA 1, OA 2, OA 3, OA 4, OA 5",
+Enseñanza Media,Electivos,Ciencias del Ejercicio Físico y Deportivo,General,6,5,83.3,10,"OA 1, OA 2, OA 3, OA 4, OA 5",OA 6
+Enseñanza Media,Electivos,Comprensión Histórica del Presente,General,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,Electivos,Creación y Composición Musical,General,7,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,Electivos,Diseño y Arquitectura,General,7,1,14.3,1,OA 3,"OA 1, OA 2, OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,Electivos,Economía y Sociedad,General,8,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7, OA 8"
+Enseñanza Media,Electivos,Estética,General,7,4,57.1,6,"OA 2, OA 3, OA 5, OA 7","OA 1, OA 4, OA 6"
+Enseñanza Media,Electivos,Expresión Corporal,General,4,4,100.0,15,"OA 1, OA 2, OA 3, OA 4",
+Enseñanza Media,Electivos,Filosofía Política,General,6,3,50.0,4,"OA 2, OA 3, OA 6","OA 1, OA 4, OA 5"
+Enseñanza Media,Electivos,Física,General,6,3,50.0,7,"OA 2, OA 3, OA 6","OA 1, OA 4, OA 5"
+Enseñanza Media,Electivos,"Geografía, Territorio y Desafíos Socioambientales",General,6,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6"
+Enseñanza Media,Electivos,Geometría 3D,General,5,2,40.0,4,"OA 1, OA 2","OA 3, OA 4, OA 5"
+Enseñanza Media,Electivos,Interpretación Musical,General,7,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,Electivos,Interpretación y Creación en Danza,General,8,5,62.5,13,"OA 1, OA 2, OA 3, OA 5, OA 7","OA 4, OA 6, OA 8"
+Enseñanza Media,Electivos,Interpretación y Creación en Teatro,General,8,3,37.5,6,"OA 1, OA 2, OA 7","OA 3, OA 4, OA 5, OA 6, OA 8"
+Enseñanza Media,Electivos,Lectura y Escritura Especializadas,General,5,2,40.0,2,"OA 1, OA 3","OA 2, OA 4, OA 5"
+Enseñanza Media,Electivos,"Límites, Derivadas e Integrales",General,5,3,60.0,13,"OA 1, OA 2, OA 4","OA 3, OA 5"
+Enseñanza Media,Electivos,Participación y Argumentación en Democracia,General,7,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6, OA 7"
+Enseñanza Media,Electivos,Pensamiento Computacional,General,6,5,83.3,14,"OA 1, OA 2, OA 3, OA 4, OA 6",OA 5
+Enseñanza Media,Electivos,Probabilidad y Estadística,General,4,4,100.0,69,"OA 1, OA 2, OA 3, OA 4",
+Enseñanza Media,Electivos,Promoción de Estilos de Vida Activos y Saludables,General,6,2,33.3,6,"OA 1, OA 5","OA 2, OA 3, OA 4, OA 6"
+Enseñanza Media,Electivos,Química,General,7,3,42.9,24,"OA 1, OA 2, OA 7","OA 3, OA 4, OA 5, OA 6"
+Enseñanza Media,Electivos,Seminario de Filosofía,General,5,0,0.0,0,,"OA 1, OA 2, OA 3, OA 4, OA 5"
+Enseñanza Media,Electivos,Taller de Literatura,General,6,6,100.0,23,"OA 1, OA 2, OA 3, OA 4, OA 5, OA 6",
