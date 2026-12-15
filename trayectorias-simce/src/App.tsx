@@ -158,11 +158,9 @@ export default function App() {
           <div className="topbar-links">
             <a
               href={dataset.meta.banco_app_url}
-              target="_blank"
-              rel="noopener noreferrer"
               className="topbar-link"
             >
-              <BookOpen size={13} /> Banco Docente <ExternalLink size={11} />
+              <BookOpen size={13} /> Banco Docente
             </a>
             <a
               href={dataset.meta.sheet_matrix_url}

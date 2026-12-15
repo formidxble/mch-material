@@ -4,8 +4,8 @@ Permite:
 - Explorar carpetas de Google Drive desde la app (sin depender de Drive para escritorio).
 - Descargar archivos (.docx, .doc, .pdf, .pptx, .xlsx, .odt) y exportar documentos nativos
   de Google (Docs -> .docx, Sheets -> .xlsx, Slides -> .pptx) para revisarlos localmente.
-- Subir archivos locales ya limpios y ordenados a `Banco Material/Material/<Curso>/<Asig>/<Unidad>`.
-- Mover y renombrar archivos que ya estaban en Drive (p. ej. desde `Material por ubicar`)
+- Subir archivos locales ya limpios y ordenados a `mch-material/archivos/<Curso>/<Asig>/<Unidad>`.
+- Mover y renombrar archivos que ya estaban en Drive (p. ej. desde `archivos x ubicar`)
   sin volver a subirlos ni perder su historial.
 """
 from __future__ import annotations
@@ -23,11 +23,11 @@ TOKEN_PATH = os.path.join(CONFIG_DIR, "token.json")
 
 SCOPES = ["https://www.googleapis.com/auth/drive"]
 
-# IDs conocidos del proyecto Banco Material (se usan como accesos rápidos si existen en la cuenta)
+# IDs conocidos del proyecto mch-material (se usan como accesos rápidos si existen en la cuenta)
 IDS_PROYECTO = [
-    ("Banco Material", "1Glwq7I7BMc8FINIfLqglivgJFJgKlYLl"),
-    ("Material por ubicar", "14nexQIhiE12lqVyi80LZAfl6CbHWxWCv"),
-    ("Material", "1xw20x9I5jbkHiRSrDEIB1PMBI3KTL_tu"),
+    ("mch-material", "1Glwq7I7BMc8FINIfLqglivgJFJgKlYLl"),
+    ("archivos x ubicar", "14nexQIhiE12lqVyi80LZAfl6CbHWxWCv"),
+    ("archivos", "1xw20x9I5jbkHiRSrDEIB1PMBI3KTL_tu"),
 ]
 
 EXPORT_GOOGLE = {
@@ -186,7 +186,10 @@ def accesos_rapidos() -> list[dict]:
             pass
     # Buscar por nombre si no estaban por ID
     if not out:
-        q = f"mimeType='{FOLDER_MIME}' and trashed=false and (name='Banco Material' or name='Material por ubicar')"
+        q = (
+            f"mimeType='{FOLDER_MIME}' and trashed=false and "
+            "(name='mch-material' or name='archivos x ubicar' or name='Banco Material' or name='Material por ubicar')"
+        )
         res = svc.files().list(q=q, fields="files(id,name)", pageSize=10,
                                includeItemsFromAllDrives=True, supportsAllDrives=True).execute()
         for f in res.get("files", []):

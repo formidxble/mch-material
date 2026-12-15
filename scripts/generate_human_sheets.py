@@ -25,7 +25,7 @@ from openpyxl.utils import get_column_letter
 def clean_text(s: str) -> str:
     return ILLEGAL_CHARACTERS_RE.sub("", s or "")
 
-DATA_JSON = Path("/home/antigravity/for-mi-da-ble/banco-material-docente/public/data/banco-docente.json")
+DATA_JSON = Path(__file__).resolve().parent.parent / "public" / "data" / "banco-docente.json"
 OUT_DIR = Path("/tmp")
 
 CURSO_ORDER = [

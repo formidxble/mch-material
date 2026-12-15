@@ -1,6 +1,6 @@
 # Revisor Local de Material Docente (sin tokens de IA)
 
-Herramienta en Python para **macOS** (compatible también con Linux/Windows) que recorre tu carpeta local de **Google Drive para escritorio** (`Banco Material`), cataloga todos los documentos, detecta errores mecánicos **sin gastar tokens de IA** y genera **paquetes compactos e incrementales** para hacer la revisión semántica (disciplinar y curricular) en la nube gastando una fracción mínima de tokens.
+Herramienta en Python para **macOS** (compatible también con Linux/Windows) que recorre tu carpeta local de **Google Drive para escritorio** (`mch-material`), cataloga todos los documentos, detecta errores mecánicos **sin gastar tokens de IA** y genera **paquetes compactos e incrementales** para hacer la revisión semántica (disciplinar y curricular) en la nube gastando una fracción mínima de tokens.
 
 ---
 
@@ -23,10 +23,10 @@ Herramienta en Python para **macOS** (compatible también con Linux/Windows) que
 
 ## Instalación en macOS (una sola vez)
 
-1. Abre **Terminal** y clona el repositorio (o descárgalo):
+1. Abre **Terminal** y clona el repositorio unificado (o descárgalo):
    ```bash
-   git clone https://github.com/formidxble/material.git
-   cd material
+   git clone https://github.com/formidxble/mch-material.git
+   cd mch-material/app-ordenar-material
    ```
 2. Instala las dos dependencias opcionales recomendadas (para leer PDF y ampliar el corrector de tildes):
    ```bash
@@ -53,14 +53,14 @@ Ideal cuando descargas guías, pruebas o presentaciones de internet y quieres **
 
 ### Flujo en la app
 1. **Ingresa archivos** de cualquiera de estas formas:
-   - **☁️ Desde Google Drive (nube)**: haz clic en **Explorar Google Drive** para navegar tus carpetas (`Banco Material`, `Material por ubicar`, `Material`, o cualquier enlace de carpeta). Lee `.docx`, `.doc`, `.pdf`, `.pptx`, `.xlsx`, `.odt` **y también documentos nativos de Google (Docs, Sheets y Slides)**.
+   - **☁️ Desde Google Drive (nube)**: haz clic en **Explorar Google Drive** para navegar tus carpetas (`mch-material`, `archivos x ubicar`, `archivos`, o cualquier enlace de carpeta). Lee `.docx`, `.doc`, `.pdf`, `.pptx`, `.xlsx`, `.odt` **y también documentos nativos de Google (Docs, Sheets y Slides)**.
    - **Arrastra archivos o carpetas locales** descargadas de internet (o usa los botones nativos de Finder).
-2. La app analiza todo localmente (0 tokens), sugiere **nombre limpio (`YYYY-MM-DD_Tema.ext`)** y **ruta exacta de Drive** (`Material/<Curso>/<Asignatura>/<Unidad>/` o `Material por ubicar/`), deduciendo incluso la **Unidad** a partir de los OA MINEDUC detectados, y alerta si hay **PII/RUT** o errores mecánicos.
+2. La app analiza todo localmente (0 tokens), sugiere **nombre limpio (`YYYY-MM-DD_Tema.ext`)** y **ruta exacta de Drive** (`archivos/<Curso>/<Asignatura>/<Unidad>/` o `archivos x ubicar/`), deduciendo incluso la **Unidad** a partir de los OA MINEDUC detectados, y alerta si hay **PII/RUT** o errores mecánicos.
 3. **(Opcional) Revisión semántica y clasificación asistida por IA**:
    - Haz clic en **📋 Copiar paquete compacto para IA (`para_ia.md`)** y pégalo en el chat de IA.
    - Pega el bloque `jsonl` que te devuelva en **✨ Pegar respuesta JSONL de la IA** → la app actualiza toda la bandeja automáticamente.
 4. **Guardar / Ordenar**:
-   - **☁️ Subir / Mover directo en Google Drive**: sube tus descargas locales a la carpeta exacta de `Banco Material/Material/...` y **mueve/renombra en el lugar** los archivos que ya estaban en Drive (por ejemplo, sacándolos de `Material por ubicar/` sin duplicarlos).
+   - **☁️ Subir / Mover directo en Google Drive**: sube tus descargas locales a la carpeta exacta de `mch-material/archivos/...` y **mueve/renombra en el lugar** los archivos que ya estaban en Drive (por ejemplo, sacándolos de `archivos x ubicar/` sin duplicarlos).
    - **📦 Guardar carpeta local + `para_ia.md`**: crea una copia local ordenada si prefieres subirla manualmente.
 
 ### Configuración única para conectar la API de Google Drive (2 minutos)
@@ -76,7 +76,7 @@ Ideal cuando descargas guías, pruebas o presentaciones de internet y quieres **
 
 ### 1. Catalogar, revisar localmente y generar lotes semánticos
 
-Si usas **Google Drive para escritorio**, el script busca automáticamente `Banco Material/Material`:
+Si usas **Google Drive para escritorio**, el script busca automáticamente `mch-material/archivos` (con respaldo de `Banco Material/Material`):
 
 ```bash
 python3 revisar.py revisar
@@ -85,7 +85,7 @@ python3 revisar.py revisar
 O indicando explícitamente la carpeta (puedes arrastrar la carpeta desde Finder a la Terminal):
 
 ```bash
-python3 revisar.py revisar "/Users/tu_usuario/Library/CloudStorage/GoogleDrive-.../Mi unidad/Banco Material/Material"
+python3 revisar.py revisar "/Users/tu_usuario/Library/CloudStorage/GoogleDrive-.../Mi unidad/mch-material/archivos"
 ```
 
 Si quieres además enlazar cada documento a Google Drive en el reporte HTML/CSV (leyendo los atributos de Google Drive para escritorio en macOS):
