@@ -25,10 +25,19 @@ jobs:
         with:
           node-version: 22
           cache: "npm"
-      - name: Instalar dependencias
-        run: npm ci
-      - name: Compilar aplicación estática
-        run: npm run build
+          cache-dependency-path: |
+            package-lock.json
+            trayectorias-simce/package-lock.json
+      - name: Instalar dependencias (app principal y Trayectorias SIMCE)
+        run: |
+          npm ci
+          npm --prefix trayectorias-simce ci
+      - name: Compilar aplicación unificada
+        run: npm run build:all
+      - name: Verificar artefactos generados
+        run: |
+          test -f dist/index.html
+          test -f dist/trayectorias/index.html
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Subir artefacto dist/

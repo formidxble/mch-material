@@ -7,7 +7,7 @@
  * 2. Menú: Extensiones -> Apps Script.
  * 3. Pega este archivo y guarda.
  * 4. Botón "Implementar" -> "Nueva implementación" -> Tipo: "Aplicación web".
- *    - Ejecutar como: "Yo" (la cuenta dueña de las carpetas Material-*)
+ *    - Ejecutar como: "Yo" (la cuenta dueña de la carpeta mch-material/archivos)
  *    - Quién tiene acceso: "Cualquier persona" (o usuarios del dominio @andaliensur.cl)
  * 5. Copia la URL `https://script.google.com/macros/s/.../exec` y pégala en la pestaña
  *    "Reubicaciones -> Conectar Drive directo" de la App Docente.
@@ -15,6 +15,7 @@
  * NUNCA toca `OA por Unidad – Programas de Estudio MINEDUC`.
  */
 
+// Carpeta `archivos/` dentro de `mch-material` (se mantiene exclusivamente en Google Drive)
 const UNIFIED_MATERIAL_ROOT_ID = "1xw20x9I5jbkHiRSrDEIB1PMBI3KTL_tu";
 
 function getOrCreateSubfolder_(parent, name) {

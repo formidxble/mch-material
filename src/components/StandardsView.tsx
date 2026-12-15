@@ -567,9 +567,7 @@ export default function StandardsView({
         </div>
         <div className="no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <a
-            href="https://for-mi-da-ble.github.io/trayectorias-simce/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="./trayectorias/"
             className="btn btn-primary"
           >
             <ExternalLink size={14} /> Mapa Visual de Trayectorias SIMCE

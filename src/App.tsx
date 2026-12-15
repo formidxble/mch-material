@@ -6,6 +6,7 @@ import {
   BookOpen,
   ClipboardList,
   ExternalLink,
+  GitBranch,
   Search,
   ShieldAlert,
 } from "lucide-react";
@@ -364,7 +365,7 @@ export default function App() {
             <div className="brand-mark">CMC</div>
             <div>
               <div className="brand-title">Planificador y Banco Docente</div>
-              <div className="brand-sub">Colegio Marina de Chile · Carpeta Única Material/ (Kínder a 4° Medio + Electivos)</div>
+              <div className="brand-sub">Colegio Marina de Chile · Drive mch-material/archivos/ (Kínder a 4° Medio + Electivos)</div>
             </div>
           </div>
 
@@ -438,13 +439,21 @@ export default function App() {
 
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <a
+              href="./trayectorias/"
+              className="topbar-link"
+              style={{ background: "rgba(255, 255, 255, 0.2)", fontWeight: 600 }}
+              title="Abrir Atlas Visual de Trayectorias SIMCE"
+            >
+              <GitBranch size={13} /> Trayectorias SIMCE
+            </a>
+            <a
               href="https://drive.google.com/drive/folders/1xw20x9I5jbkHiRSrDEIB1PMBI3KTL_tu"
               target="_blank"
               rel="noopener noreferrer"
               className="topbar-link"
-              title="Abrir carpeta única Material/ en Google Drive"
+              title="Abrir carpeta mch-material/archivos/ en Google Drive (se mantiene en Drive)"
             >
-              Carpeta Material <ExternalLink size={12} />
+              Drive: archivos/ <ExternalLink size={12} />
             </a>
             <a
               href={dataset.meta.sheet_bd_url}
