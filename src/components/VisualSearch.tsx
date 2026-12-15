@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, ExternalLink, Eye, Layers, LayoutGrid, List, RotateCcw, Search } from "lucide-react";
+import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, ExternalLink, Eye, Layers, LayoutGrid, List, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { CICLO_ORDER, FUENTE_ORDER, getSourceBadgeClass, groupMaterialsForDisplay, isExternalSource, normText, sortCursos, type BancoDataset, type MaterialItem } from "../types";
 import MaterialCard from "./MaterialCard";
 
@@ -29,9 +29,17 @@ export default function VisualSearch({
   const [origen, setOrigen] = useState("");
   const [anio, setAnio] = useState("");
   const [collapseVersions, setCollapseVersions] = useState(true);
+  const [moreFiltersOpen, setMoreFiltersOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
   const [page, setPage] = useState(1);
   const pageSize = viewMode === "cards" ? 24 : 35;
+
+  const extraFiltersCount =
+    (ciclo ? 1 : 0) +
+    (unidad ? 1 : 0) +
+    (origen ? 1 : 0) +
+    (anio ? 1 : 0) +
+    (!collapseVersions ? 1 : 0);
 
   const allMaterialsById = useMemo(() => {
     const map = new Map<string, MaterialItem>();
@@ -129,28 +137,17 @@ export default function VisualSearch({
             Busca por tema, OA (ej. <code>OA 3</code>), contenido del encabezado, curso o tipo de evaluación en todo el colegio.
           </p>
         </div>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+        <div className="segmented" role="group" aria-label="Modo de visualización">
           <button
             type="button"
-            className={`btn btn-sm ${collapseVersions ? "btn-primary" : ""}`}
-            onClick={() => {
-              setCollapseVersions((v) => !v);
-              setPage(1);
-            }}
-            title="Agrupa versiones 2025/2026 y revisiones del mismo documento en una sola tarjeta con selector"
-          >
-            <Layers size={14} /> {collapseVersions ? "Versiones agrupadas" : "Ver versiones sueltas"}
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${viewMode === "cards" ? "btn-primary" : ""}`}
+            className={`segmented-btn ${viewMode === "cards" ? "active" : ""}`}
             onClick={() => setViewMode("cards")}
           >
             <LayoutGrid size={14} /> Tarjetas
           </button>
           <button
             type="button"
-            className={`btn btn-sm ${viewMode === "table" ? "btn-primary" : ""}`}
+            className={`segmented-btn ${viewMode === "table" ? "active" : ""}`}
             onClick={() => setViewMode("table")}
           >
             <List size={14} /> Tabla
@@ -159,8 +156,8 @@ export default function VisualSearch({
       </div>
 
       <div className="selector-panel">
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-          <div className="search-wrap">
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          <div className="search-wrap" style={{ flex: "1 1 260px" }}>
             <Search size={15} />
             <input
               type="search"
@@ -173,32 +170,10 @@ export default function VisualSearch({
               }}
             />
           </div>
-          {(q || ciclo || curso || asig || unidad || tipo || origen || anio) && (
-            <button type="button" className="btn btn-sm" onClick={reset}>
-              <RotateCcw size={13} /> Limpiar
-            </button>
-          )}
-        </div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}>
-          <select
-            className="select"
-            value={ciclo}
-            onChange={(e) => {
-              setCiclo(e.target.value);
-              setCurso("");
-              setAsig("");
-              setPage(1);
-            }}
-          >
-            <option value="">Ciclo: Todos</option>
-            {CICLO_ORDER.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
 
           <select
             className="select"
+            style={{ width: 155 }}
             value={curso}
             onChange={(e) => {
               setCurso(e.target.value);
@@ -214,6 +189,7 @@ export default function VisualSearch({
 
           <select
             className="select"
+            style={{ width: 175 }}
             value={asig}
             onChange={(e) => {
               setAsig(e.target.value);
@@ -228,22 +204,7 @@ export default function VisualSearch({
 
           <select
             className="select"
-            value={unidad}
-            onChange={(e) => {
-              setUnidad(e.target.value);
-              setPage(1);
-            }}
-          >
-            <option value="">Unidad: Todas</option>
-            <option value="Unidad 1">Unidad 1</option>
-            <option value="Unidad 2">Unidad 2</option>
-            <option value="Unidad 3">Unidad 3</option>
-            <option value="Unidad 4">Unidad 4</option>
-            <option value="Transversal">Transversal</option>
-          </select>
-
-          <select
-            className="select"
+            style={{ width: 155 }}
             value={tipo}
             onChange={(e) => {
               setTipo(e.target.value);
@@ -256,44 +217,115 @@ export default function VisualSearch({
             ))}
           </select>
 
-          <select
-            className="select"
-            value={origen}
-            onChange={(e) => {
-              setOrigen(e.target.value);
-              setPage(1);
-            }}
-            aria-label="Filtrar por origen del material"
+          <button
+            type="button"
+            className={`btn btn-sm ${moreFiltersOpen || extraFiltersCount > 0 ? "btn-primary" : ""}`}
+            onClick={() => setMoreFiltersOpen((v) => !v)}
+            aria-expanded={moreFiltersOpen}
           >
-            <option value="">Origen: Todos</option>
-            <option value="Docentes Colegio">
-              Docentes Colegio ({(origenCounts.map.get("Docentes Colegio") || 0).toLocaleString("es-CL")})
-            </option>
-            <option value="__EXT__">
-              Solo Externos ({origenCounts.extTotal.toLocaleString("es-CL")})
-            </option>
-            {FUENTE_ORDER.filter((f) => f !== "Docentes Colegio" && (origenCounts.map.get(f) || 0) > 0).map((f) => (
-              <option key={f} value={f}>
-                ↳ {f} ({origenCounts.map.get(f) || 0})
-              </option>
-            ))}
-          </select>
+            <SlidersHorizontal size={13} /> Más filtros
+            {extraFiltersCount > 0 && <span className="filter-count-dot tabular">{extraFiltersCount}</span>}
+          </button>
 
-          <select
-            className="select"
-            value={anio}
-            onChange={(e) => {
-              setAnio(e.target.value);
-              setPage(1);
-            }}
-          >
-            <option value="">Año / Versiones: Todos</option>
-            <option value="2026">Solo 2026</option>
-            <option value="2025">Solo 2025</option>
-            <option value="__CROSS__">Versiones 2025 + 2026</option>
-            <option value="__MULTI__">Todos con varias versiones</option>
-          </select>
+          {(q || ciclo || curso || asig || unidad || tipo || origen || anio || !collapseVersions) && (
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                reset();
+                setCollapseVersions(true);
+              }}
+            >
+              <RotateCcw size={13} /> Limpiar
+            </button>
+          )}
         </div>
+
+        {moreFiltersOpen && (
+          <div className="filter-drawer-grid" style={{ paddingTop: 10, borderTop: "1px solid var(--border)" }}>
+            <select
+              className="select"
+              value={ciclo}
+              onChange={(e) => {
+                setCiclo(e.target.value);
+                setCurso("");
+                setAsig("");
+                setPage(1);
+              }}
+            >
+              <option value="">Ciclo: Todos</option>
+              {CICLO_ORDER.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+
+            <select
+              className="select"
+              value={unidad}
+              onChange={(e) => {
+                setUnidad(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">Unidad: Todas</option>
+              <option value="Unidad 1">Unidad 1</option>
+              <option value="Unidad 2">Unidad 2</option>
+              <option value="Unidad 3">Unidad 3</option>
+              <option value="Unidad 4">Unidad 4</option>
+              <option value="Transversal">Transversal</option>
+            </select>
+
+            <select
+              className="select"
+              value={origen}
+              onChange={(e) => {
+                setOrigen(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filtrar por origen del material"
+            >
+              <option value="">Origen: Todos</option>
+              <option value="Docentes Colegio">
+                Docentes Colegio ({(origenCounts.map.get("Docentes Colegio") || 0).toLocaleString("es-CL")})
+              </option>
+              <option value="__EXT__">
+                Solo Externos ({origenCounts.extTotal.toLocaleString("es-CL")})
+              </option>
+              {FUENTE_ORDER.filter((f) => f !== "Docentes Colegio" && (origenCounts.map.get(f) || 0) > 0).map((f) => (
+                <option key={f} value={f}>
+                  ↳ {f} ({origenCounts.map.get(f) || 0})
+                </option>
+              ))}
+            </select>
+
+            <select
+              className="select"
+              value={anio}
+              onChange={(e) => {
+                setAnio(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">Año / Versiones: Todos</option>
+              <option value="2026">Solo 2026</option>
+              <option value="2025">Solo 2025</option>
+              <option value="__CROSS__">Versiones 2025 + 2026</option>
+              <option value="__MULTI__">Todos con varias versiones</option>
+            </select>
+
+            <label style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12.5, fontWeight: 600, cursor: "pointer", padding: "6px 4px" }}>
+              <input
+                type="checkbox"
+                checked={collapseVersions}
+                onChange={(e) => {
+                  setCollapseVersions(e.target.checked);
+                  setPage(1);
+                }}
+              />
+              Agrupar versiones
+            </label>
+          </div>
+        )}
 
         <div className="tabular" style={{ fontSize: 12.5, color: "var(--ink-500)" }}>
           <strong>{grouped.length.toLocaleString("es-CL")}</strong>{" "}

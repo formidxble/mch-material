@@ -1,14 +1,18 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRightLeft,
   Award,
   BarChart3,
   BookOpen,
+  ChevronDown,
   ClipboardList,
   ExternalLink,
+  FolderOpen,
   GitBranch,
   Search,
   ShieldAlert,
+  Table2,
+  Wrench,
 } from "lucide-react";
 import {
   normText,
@@ -43,6 +47,14 @@ type ActiveTab =
   | "relocations"
   | "coverage"
   | "audit";
+type NavSection = "banco" | "planificacion" | "curriculo" | "gestion";
+
+function sectionForTab(tab: ActiveTab): NavSection {
+  if (tab === "planner" || tab === "search") return "banco";
+  if (tab === "basket") return "planificacion";
+  if (tab === "standards" || tab === "trajectories" || tab === "coverage") return "curriculo";
+  return "gestion";
+}
 
 const PLAN_STORAGE_KEY = "cmc_banco_docente_plan_v1";
 const REL_STORAGE_KEY = "cmc_banco_docente_relocations_v1";
@@ -82,6 +94,26 @@ export default function App() {
   const [previewMaterial, setPreviewMaterial] = useState<MaterialItem | null>(null);
   const [relocateTarget, setRelocateTarget] = useState<MaterialItem | null>(null);
   const [toast, setToast] = useState("");
+  const [linksMenuOpen, setLinksMenuOpen] = useState(false);
+  const linksMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!linksMenuOpen) return;
+    const handleClick = (e: MouseEvent) => {
+      if (linksMenuRef.current && !linksMenuRef.current.contains(e.target as Node)) {
+        setLinksMenuOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLinksMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleClick);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [linksMenuOpen]);
 
   const [plan, setPlan] = useState<LessonPlanState>(() => {
     try {
@@ -377,6 +409,8 @@ export default function App() {
     );
   }
 
+  const activeSection = sectionForTab(tab);
+
   return (
     <div>
       <header className="topbar">
@@ -384,46 +418,24 @@ export default function App() {
           <div className="brand">
             <div className="brand-mark">CMC</div>
             <div>
-              <div className="brand-title">Planificador y Banco Docente</div>
-              <div className="brand-sub">Colegio Marina de Chile · Drive mch-material/archivos/ (Kínder a 4° Medio + Electivos)</div>
+              <div className="brand-title">Banco Docente</div>
+              <div className="brand-sub">Colegio Marina de Chile · Kínder a 4° Medio</div>
             </div>
           </div>
 
           <nav className="nav-tabs" aria-label="Navegación principal">
             <button
               type="button"
-              className={`nav-tab ${tab === "planner" ? "active" : ""}`}
-              onClick={() => setTab("planner")}
-            >
-              <BookOpen size={15} /> Planificador
-            </button>
-            <button
-              type="button"
-              className={`nav-tab ${tab === "standards" ? "active" : ""}`}
+              className={`nav-tab ${activeSection === "banco" ? "active" : ""}`}
               onClick={() => {
-                setStdJumpTarget(null);
-                setTab("standards");
+                if (activeSection !== "banco") setTab("planner");
               }}
             >
-              <Award size={15} /> Estándares SIMCE
+              <BookOpen size={15} /> Banco
             </button>
             <button
               type="button"
-              className={`nav-tab ${tab === "trajectories" ? "active" : ""}`}
-              onClick={() => setTab("trajectories")}
-            >
-              <GitBranch size={15} /> Trayectorias SIMCE
-            </button>
-            <button
-              type="button"
-              className={`nav-tab ${tab === "search" ? "active" : ""}`}
-              onClick={() => setTab("search")}
-            >
-              <Search size={15} /> Buscador ({dataset.meta.totals.materiales.toLocaleString("es-CL")})
-            </button>
-            <button
-              type="button"
-              className={`nav-tab ${tab === "basket" ? "active" : ""}`}
+              className={`nav-tab ${activeSection === "planificacion" ? "active" : ""}`}
               onClick={() => setTab("basket")}
             >
               <ClipboardList size={15} /> Mi Planificación
@@ -433,60 +445,191 @@ export default function App() {
             </button>
             <button
               type="button"
-              className={`nav-tab ${tab === "relocations" ? "active" : ""}`}
-              onClick={() => setTab("relocations")}
+              className={`nav-tab ${activeSection === "curriculo" ? "active" : ""}`}
+              onClick={() => {
+                if (activeSection !== "curriculo") {
+                  setStdJumpTarget(null);
+                  setTab(standards ? "standards" : "coverage");
+                }
+              }}
             >
-              <ArrowRightLeft size={15} /> Reubicaciones
+              <Award size={15} /> Currículo y SIMCE
+            </button>
+            <button
+              type="button"
+              className={`nav-tab ${activeSection === "gestion" ? "active" : ""}`}
+              onClick={() => {
+                if (activeSection !== "gestion") {
+                  setTab(teacherAudit ? "audit" : "relocations");
+                }
+              }}
+            >
+              <Wrench size={15} /> Gestión UTP
               {relocations.length > 0 && (
                 <span className="nav-pill-count tabular" style={{ background: "#fb923c" }}>
                   {relocations.length}
                 </span>
               )}
             </button>
-            <button
-              type="button"
-              className={`nav-tab ${tab === "coverage" ? "active" : ""}`}
-              onClick={() => setTab("coverage")}
-            >
-              <BarChart3 size={15} /> Cobertura OA
-            </button>
-            {teacherAudit && (
-              <button
-                type="button"
-                className={`nav-tab ${tab === "audit" ? "active" : ""}`}
-                onClick={() => setTab("audit")}
-              >
-                <ShieldAlert size={15} /> Revisión Docente
-                <span className="nav-pill-count tabular" style={{ background: "#dc2626" }}>
-                  {teacherAudit.meta.total_con_errores}
-                </span>
-              </button>
-            )}
           </nav>
 
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            <a
-              href="https://drive.google.com/drive/folders/1xw20x9I5jbkHiRSrDEIB1PMBI3KTL_tu"
-              target="_blank"
-              rel="noopener noreferrer"
+          <div className="topbar-menu-wrap" ref={linksMenuRef}>
+            <button
+              type="button"
               className="topbar-link"
-              title="Abrir carpeta mch-material/archivos/ en Google Drive (se mantiene en Drive)"
+              aria-expanded={linksMenuOpen}
+              aria-haspopup="menu"
+              onClick={() => setLinksMenuOpen((v) => !v)}
             >
-              Drive: archivos/ <ExternalLink size={12} />
-            </a>
-            <a
-              href={dataset.meta.sheet_bd_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="topbar-link"
-            >
-              BD Sheets <ExternalLink size={12} />
-            </a>
+              Enlaces <ChevronDown size={13} />
+            </button>
+            {linksMenuOpen && (
+              <div className="topbar-dropdown" role="menu">
+                <a
+                  href="https://drive.google.com/drive/folders/1xw20x9I5jbkHiRSrDEIB1PMBI3KTL_tu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dropdown-item"
+                  role="menuitem"
+                  onClick={() => setLinksMenuOpen(false)}
+                >
+                  <span className="dropdown-item-left">
+                    <FolderOpen size={14} style={{ color: "var(--navy-700)" }} />
+                    Google Drive (archivos/)
+                  </span>
+                  <ExternalLink size={12} style={{ opacity: 0.6 }} />
+                </a>
+                <a
+                  href={dataset.meta.sheet_bd_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dropdown-item"
+                  role="menuitem"
+                  onClick={() => setLinksMenuOpen(false)}
+                >
+                  <span className="dropdown-item-left">
+                    <Table2 size={14} style={{ color: "var(--navy-700)" }} />
+                    Base de Datos (Sheets)
+                  </span>
+                  <ExternalLink size={12} style={{ opacity: 0.6 }} />
+                </a>
+                <a
+                  href="./trayectorias/"
+                  className="dropdown-item"
+                  role="menuitem"
+                  onClick={() => setLinksMenuOpen(false)}
+                >
+                  <span className="dropdown-item-left">
+                    <GitBranch size={14} style={{ color: "var(--navy-700)" }} />
+                    Atlas Trayectorias (app aparte)
+                  </span>
+                  <ExternalLink size={12} style={{ opacity: 0.6 }} />
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </header>
 
       <main className="shell">
+        {activeSection === "banco" && (
+          <div className="subnav-bar no-print">
+            <div className="segmented" role="tablist" aria-label="Vistas del Banco">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "planner"}
+                className={`segmented-btn ${tab === "planner" ? "active" : ""}`}
+                onClick={() => setTab("planner")}
+              >
+                <BookOpen size={14} /> Por Curso y Unidad
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "search"}
+                className={`segmented-btn ${tab === "search" ? "active" : ""}`}
+                onClick={() => setTab("search")}
+              >
+                <Search size={14} /> Buscador Global ({dataset.meta.totals.materiales.toLocaleString("es-CL")})
+              </button>
+            </div>
+          </div>
+        )}
+
+        {activeSection === "curriculo" && (
+          <div className="subnav-bar no-print">
+            <div className="segmented" role="tablist" aria-label="Vistas de Currículo y SIMCE">
+              {standards && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "standards"}
+                  className={`segmented-btn ${tab === "standards" ? "active" : ""}`}
+                  onClick={() => {
+                    setStdJumpTarget(null);
+                    setTab("standards");
+                  }}
+                >
+                  <Award size={14} /> Estándares SIMCE
+                </button>
+              )}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "trajectories"}
+                className={`segmented-btn ${tab === "trajectories" ? "active" : ""}`}
+                onClick={() => setTab("trajectories")}
+              >
+                <GitBranch size={14} /> Trayectorias SIMCE
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "coverage"}
+                className={`segmented-btn ${tab === "coverage" ? "active" : ""}`}
+                onClick={() => setTab("coverage")}
+              >
+                <BarChart3 size={14} /> Cobertura OA y Privacidad
+              </button>
+            </div>
+          </div>
+        )}
+
+        {activeSection === "gestion" && (
+          <div className="subnav-bar no-print">
+            <div className="segmented" role="tablist" aria-label="Vistas de Gestión UTP">
+              {teacherAudit && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "audit"}
+                  className={`segmented-btn ${tab === "audit" ? "active" : ""}`}
+                  onClick={() => setTab("audit")}
+                >
+                  <ShieldAlert size={14} /> Revisión Docente
+                  <span className="badge badge-err tabular" style={{ padding: "1px 6px", fontSize: 10.5 }}>
+                    {teacherAudit.meta.total_con_errores}
+                  </span>
+                </button>
+              )}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "relocations"}
+                className={`segmented-btn ${tab === "relocations" ? "active" : ""}`}
+                onClick={() => setTab("relocations")}
+              >
+                <ArrowRightLeft size={14} /> Reubicaciones
+                {relocations.length > 0 && (
+                  <span className="badge badge-warn tabular" style={{ padding: "1px 6px", fontSize: 10.5 }}>
+                    {relocations.length}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+        )}
         {tab === "planner" && (
           <PlannerBoard
             dataset={dataset}
