@@ -1,0 +1,857 @@
+{
+ "fuente": "Síntesis de resultados SIMCE e IDPS 2025, Agencia de Calidad de la Educación",
+ "anio": 2025,
+ "resultados": [
+  {
+   "curso": "4° Básico",
+   "asignatura": "Lectura",
+   "anio": 2025,
+   "puntaje": 287,
+   "nacional": 276,
+   "gse": 276,
+   "dependencia": 269,
+   "niveles": {
+    "insuficiente": 24.3,
+    "elemental": 18.9,
+    "adecuado": 56.8
+   },
+   "historia": [
+    {
+     "anio": 2016,
+     "puntaje": 261,
+     "nacional": 267,
+     "insuficiente": 33.3,
+     "elemental": 34.8,
+     "adecuado": 31.9
+    },
+    {
+     "anio": 2017,
+     "puntaje": 285,
+     "nacional": 269,
+     "insuficiente": 21.8,
+     "elemental": 21.8,
+     "adecuado": 56.4
+    },
+    {
+     "anio": 2018,
+     "puntaje": 264,
+     "nacional": 271,
+     "insuficiente": 36.4,
+     "elemental": 25.8,
+     "adecuado": 37.9
+    },
+    {
+     "anio": 2022,
+     "puntaje": 235,
+     "nacional": 267,
+     "insuficiente": 56.4,
+     "elemental": 28.2,
+     "adecuado": 15.4
+    },
+    {
+     "anio": 2023,
+     "puntaje": 261,
+     "nacional": 272,
+     "insuficiente": 32.7,
+     "elemental": 32.7,
+     "adecuado": 34.6
+    },
+    {
+     "anio": 2024,
+     "puntaje": 283,
+     "nacional": 278,
+     "insuficiente": 21.7,
+     "elemental": 30.4,
+     "adecuado": 47.8
+    },
+    {
+     "anio": 2025,
+     "puntaje": 287,
+     "nacional": 276,
+     "insuficiente": 24.3,
+     "elemental": 18.9,
+     "adecuado": 56.8
+    }
+   ],
+   "ejes": [
+    {
+     "eje": "Localizar",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 3
+      },
+      {
+       "anio": 2023,
+       "valor": 5
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Interpretar y relacionar",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 4
+      },
+      {
+       "anio": 2023,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Reflexionar",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 5
+      },
+      {
+       "anio": 2023,
+       "valor": 5
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    }
+   ],
+   "vs_nacional": "más alto",
+   "vs_gse": "más alto",
+   "vs_anterior": "similar"
+  },
+  {
+   "curso": "4° Básico",
+   "asignatura": "Matemática",
+   "anio": 2025,
+   "puntaje": 260,
+   "nacional": 262,
+   "gse": 260,
+   "dependencia": 253,
+   "niveles": {
+    "insuficiente": 42.5,
+    "elemental": 35.0,
+    "adecuado": 22.5
+   },
+   "historia": [
+    {
+     "anio": 2016,
+     "puntaje": 255,
+     "nacional": 262,
+     "insuficiente": 38.7,
+     "elemental": 49.3,
+     "adecuado": 12.0
+    },
+    {
+     "anio": 2017,
+     "puntaje": 274,
+     "nacional": 261,
+     "insuficiente": 22.2,
+     "elemental": 46.3,
+     "adecuado": 31.5
+    },
+    {
+     "anio": 2018,
+     "puntaje": 255,
+     "nacional": 260,
+     "insuficiente": 40.0,
+     "elemental": 43.1,
+     "adecuado": 16.9
+    },
+    {
+     "anio": 2022,
+     "puntaje": 228,
+     "nacional": 250,
+     "insuficiente": 60.0,
+     "elemental": 35.0,
+     "adecuado": 5.0
+    },
+    {
+     "anio": 2023,
+     "puntaje": 229,
+     "nacional": 259,
+     "insuficiente": 60.0,
+     "elemental": 36.0,
+     "adecuado": 4.0
+    },
+    {
+     "anio": 2024,
+     "puntaje": 257,
+     "nacional": 264,
+     "insuficiente": 32.6,
+     "elemental": 47.8,
+     "adecuado": 19.6
+    },
+    {
+     "anio": 2025,
+     "puntaje": 260,
+     "nacional": 262,
+     "insuficiente": 42.5,
+     "elemental": 35.0,
+     "adecuado": 22.5
+    }
+   ],
+   "ejes": [
+    {
+     "eje": "Números y operaciones",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 4
+      },
+      {
+       "anio": 2023,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Patrones y álgebra",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 4
+      },
+      {
+       "anio": 2023,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Geometría",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 5
+      },
+      {
+       "anio": 2023,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 4
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Medición",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 4
+      },
+      {
+       "anio": 2023,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Datos y probabilidades",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 5
+      },
+      {
+       "anio": 2023,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    }
+   ],
+   "vs_nacional": "similar",
+   "vs_gse": "similar",
+   "vs_anterior": "similar"
+  },
+  {
+   "curso": "8° Básico",
+   "asignatura": "Lectura",
+   "anio": 2025,
+   "puntaje": 227,
+   "nacional": 238,
+   "gse": 237,
+   "dependencia": 226,
+   "niveles": {
+    "insuficiente": 51.0,
+    "elemental": 37.3,
+    "adecuado": 11.8
+   },
+   "historia": [
+    {
+     "anio": 2017,
+     "puntaje": 248,
+     "nacional": 244,
+     "insuficiente": null,
+     "elemental": null,
+     "adecuado": null,
+     "no_representativo": true
+    },
+    {
+     "anio": 2019,
+     "puntaje": 215,
+     "nacional": 241,
+     "insuficiente": null,
+     "elemental": null,
+     "adecuado": null
+    },
+    {
+     "anio": 2025,
+     "puntaje": 227,
+     "nacional": 238,
+     "insuficiente": 51.0,
+     "elemental": 37.3,
+     "adecuado": 11.8
+    }
+   ],
+   "ejes": [
+    {
+     "eje": "Localizar",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Interpretar y relacionar",
+     "valor": 4,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 4
+      }
+     ]
+    },
+    {
+     "eje": "Reflexionar",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    }
+   ],
+   "vs_nacional": "más bajo",
+   "vs_gse": "más bajo",
+   "vs_anterior": "similar"
+  },
+  {
+   "curso": "8° Básico",
+   "asignatura": "Matemática",
+   "anio": 2025,
+   "puntaje": 244,
+   "nacional": 258,
+   "gse": 256,
+   "dependencia": 243,
+   "niveles": {
+    "insuficiente": 50.0,
+    "elemental": 43.8,
+    "adecuado": 6.3
+   },
+   "historia": [
+    {
+     "anio": 2017,
+     "puntaje": 256,
+     "nacional": 260,
+     "insuficiente": null,
+     "elemental": null,
+     "adecuado": null
+    },
+    {
+     "anio": 2019,
+     "puntaje": 243,
+     "nacional": 263,
+     "insuficiente": null,
+     "elemental": null,
+     "adecuado": null
+    },
+    {
+     "anio": 2025,
+     "puntaje": 244,
+     "nacional": 258,
+     "insuficiente": 50.0,
+     "elemental": 43.8,
+     "adecuado": 6.3
+    }
+   ],
+   "ejes": [
+    {
+     "eje": "Números",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Álgebra y funciones",
+     "valor": 4,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 4
+      }
+     ]
+    },
+    {
+     "eje": "Geometría",
+     "valor": 4,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 4
+      }
+     ]
+    },
+    {
+     "eje": "Probabilidad y estadística",
+     "valor": 4,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 4
+      }
+     ]
+    }
+   ],
+   "vs_nacional": "más bajo",
+   "vs_gse": "más bajo",
+   "vs_anterior": "similar"
+  },
+  {
+   "curso": "8° Básico",
+   "asignatura": "Historia",
+   "anio": 2025,
+   "puntaje": 243,
+   "nacional": 250,
+   "gse": 248,
+   "dependencia": 237,
+   "niveles": null,
+   "historia": [
+    {
+     "anio": 2019,
+     "puntaje": 226,
+     "nacional": 250,
+     "insuficiente": null,
+     "elemental": null,
+     "adecuado": null
+    },
+    {
+     "anio": 2025,
+     "puntaje": 243,
+     "nacional": 250,
+     "insuficiente": null,
+     "elemental": null,
+     "adecuado": null
+    }
+   ],
+   "ejes": [
+    {
+     "eje": "Historia",
+     "valor": 4,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 4
+      }
+     ]
+    },
+    {
+     "eje": "Geografía",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Formación Ciudadana",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    }
+   ],
+   "vs_nacional": "similar",
+   "vs_gse": "similar",
+   "vs_anterior": "más alto",
+   "nota": "El informe no entrega niveles: no hay Estándares de Aprendizaje vigentes para esta prueba."
+  },
+  {
+   "curso": "2° Medio",
+   "asignatura": "Lectura",
+   "anio": 2025,
+   "puntaje": 236,
+   "nacional": 250,
+   "gse": 256,
+   "dependencia": 237,
+   "niveles": {
+    "insuficiente": 57.9,
+    "elemental": 28.9,
+    "adecuado": 13.2
+   },
+   "historia": [
+    {
+     "anio": 2016,
+     "puntaje": 259,
+     "nacional": 247,
+     "insuficiente": 44.7,
+     "elemental": 34.2,
+     "adecuado": 21.1,
+     "no_representativo": true
+    },
+    {
+     "anio": 2017,
+     "puntaje": 255,
+     "nacional": 252,
+     "insuficiente": 44.0,
+     "elemental": 36.0,
+     "adecuado": 20.0
+    },
+    {
+     "anio": 2018,
+     "puntaje": 246,
+     "nacional": 249,
+     "insuficiente": 58.1,
+     "elemental": 30.6,
+     "adecuado": 11.3,
+     "no_representativo": true
+    },
+    {
+     "anio": 2022,
+     "puntaje": 236,
+     "nacional": 243,
+     "insuficiente": 58.7,
+     "elemental": 29.3,
+     "adecuado": 12.0
+    },
+    {
+     "anio": 2023,
+     "puntaje": null,
+     "nacional": null,
+     "insuficiente": 67.7,
+     "elemental": 22.6,
+     "adecuado": 9.7
+    },
+    {
+     "anio": 2024,
+     "puntaje": 240,
+     "nacional": 249,
+     "insuficiente": 54.6,
+     "elemental": 28.9,
+     "adecuado": 16.5
+    },
+    {
+     "anio": 2025,
+     "puntaje": 236,
+     "nacional": 250,
+     "insuficiente": 57.9,
+     "elemental": 28.9,
+     "adecuado": 13.2
+    }
+   ],
+   "ejes": [
+    {
+     "eje": "Localizar",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 5
+      },
+      {
+       "anio": 2023,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Interpretar y relacionar",
+     "valor": 4,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 5
+      },
+      {
+       "anio": 2023,
+       "valor": 5
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 4
+      }
+     ]
+    },
+    {
+     "eje": "Reflexionar",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 5
+      },
+      {
+       "anio": 2023,
+       "valor": 5
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    }
+   ],
+   "vs_nacional": "más bajo",
+   "vs_gse": "más bajo",
+   "vs_anterior": "similar"
+  },
+  {
+   "curso": "2° Medio",
+   "asignatura": "Matemática",
+   "anio": 2025,
+   "puntaje": 248,
+   "nacional": 263,
+   "gse": 267,
+   "dependencia": 242,
+   "niveles": {
+    "insuficiente": 56.5,
+    "elemental": 33.3,
+    "adecuado": 10.1
+   },
+   "historia": [
+    {
+     "anio": 2016,
+     "puntaje": 262,
+     "nacional": 266,
+     "insuficiente": 37.5,
+     "elemental": 47.5,
+     "adecuado": 15.0,
+     "no_representativo": true
+    },
+    {
+     "anio": 2017,
+     "puntaje": 272,
+     "nacional": 266,
+     "insuficiente": 36.7,
+     "elemental": 46.8,
+     "adecuado": 16.5
+    },
+    {
+     "anio": 2018,
+     "puntaje": 233,
+     "nacional": 264,
+     "insuficiente": 59.3,
+     "elemental": 37.3,
+     "adecuado": 3.4,
+     "no_representativo": true
+    },
+    {
+     "anio": 2022,
+     "puntaje": 231,
+     "nacional": 252,
+     "insuficiente": 65.7,
+     "elemental": 29.3,
+     "adecuado": 5.1
+    },
+    {
+     "anio": 2023,
+     "puntaje": null,
+     "nacional": null,
+     "insuficiente": 66.0,
+     "elemental": 26.6,
+     "adecuado": 7.4
+    },
+    {
+     "anio": 2024,
+     "puntaje": 250,
+     "nacional": 259,
+     "insuficiente": 49.5,
+     "elemental": 46.4,
+     "adecuado": 4.1
+    },
+    {
+     "anio": 2025,
+     "puntaje": 248,
+     "nacional": 263,
+     "insuficiente": 56.5,
+     "elemental": 33.3,
+     "adecuado": 10.1
+    }
+   ],
+   "ejes": [
+    {
+     "eje": "Números",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 5
+      },
+      {
+       "anio": 2024,
+       "valor": 5
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Álgebra y funciones",
+     "valor": 4,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 4
+      },
+      {
+       "anio": 2025,
+       "valor": 4
+      }
+     ]
+    },
+    {
+     "eje": "Geometría",
+     "valor": 5,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 4
+      },
+      {
+       "anio": 2025,
+       "valor": 5
+      }
+     ]
+    },
+    {
+     "eje": "Probabilidad y estadística",
+     "valor": 4,
+     "historia": [
+      {
+       "anio": 2022,
+       "valor": 4
+      },
+      {
+       "anio": 2024,
+       "valor": 4
+      },
+      {
+       "anio": 2025,
+       "valor": 4
+      }
+     ]
+    }
+   ],
+   "vs_nacional": "más bajo",
+   "vs_gse": "más bajo",
+   "vs_anterior": "similar"
+  }
+ ]
+}

@@ -15,5 +15,5 @@ salida_revisor/
 # Auditoría docente: solo en Drive (carpeta mch-material), nunca en el repo público
 auditoria-docentes*.json
 
-# Resultados SIMCE del colegio: fuera del repo público hasta que la persona a cargo lo autorice
-public/data/simce-2025.json
+# Paneles generados con datos privados DIA/SIMCE
+evaluaciones/panel-*.html
