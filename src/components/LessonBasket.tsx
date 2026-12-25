@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { Copy, Download, ExternalLink, Eye, Printer, Trash2 } from "lucide-react";
+import { displayName } from "../display";
 import type { BancoDataset, LessonMoment, LessonPlanState, MaterialItem } from "../types";
 
 interface LessonBasketProps {
@@ -221,7 +222,7 @@ export default function LessonBasket({
             Tu bandeja de planificación está vacía
           </h2>
           <p style={{ margin: 0, fontSize: 13 }}>
-            Mientras exploras el <strong>Planificador</strong> o el <strong>Buscador Rápido</strong>, haz clic en{" "}
+            Mientras exploras <strong>Por Curso y Unidad</strong> o el <strong>Buscador Global</strong>, haz clic en{" "}
             <strong>"Planificar"</strong> en cualquier guía, presentación, lectura o prueba para armar tu clase aquí (se guarda automáticamente en tu navegador).
           </p>
         </div>
@@ -293,7 +294,7 @@ export default function LessonBasket({
                           <span className="badge badge-navy">{material.tipo}</span>
                           <span className="badge badge-neutral">{material.unidad}</span>
                         </div>
-                        <div style={{ fontWeight: 700, fontSize: 13 }}>{material.name}</div>
+                        <div style={{ fontWeight: 700, fontSize: 13 }} title={material.name}>{displayName(material).title}</div>
                         <div style={{ fontSize: 11.5, color: "var(--ink-500)" }}>
                           {material.curso} · {material.asignatura}
                         </div>
