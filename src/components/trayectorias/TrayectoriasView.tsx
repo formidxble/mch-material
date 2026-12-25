@@ -4,6 +4,7 @@ import {
   ExternalLink,
   LayoutGrid,
   Rocket,
+  Route,
   Table2,
   TrendingUp,
 } from "lucide-react";
@@ -12,13 +13,14 @@ import {
   type SubjectGroup,
   type TrajectoriesDataset,
 } from "./types";
+import StandardPath from "./StandardPath";
 import InteractiveMesh from "./InteractiveMesh";
 import TrajectoryMap from "./TrajectoryMap";
 import ProgressionLadder from "./ProgressionLadder";
 import LevelJumpSimulator from "./LevelJumpSimulator";
 import "./trayectorias.css";
 
-type ActiveSubView = "mesh" | "map" | "ladder" | "jumps";
+type ActiveSubView = "path" | "mesh" | "map" | "ladder" | "jumps";
 
 const DEFAULT_MILESTONE: Record<SubjectGroup, string> = {
   Lectura: "4_Lectura",
@@ -39,7 +41,7 @@ export default function TrayectoriasView({
   onCopyText,
   onOpenUnitInPlanner,
 }: TrayectoriasViewProps) {
-  const [view, setView] = useState<ActiveSubView>("mesh");
+  const [view, setView] = useState<ActiveSubView>("path");
   const [subject, setSubject] = useState<SubjectGroup>("Matemática");
   const [milestoneId, setMilestoneId] = useState<string>("4_Matematica");
   const [threadId, setThreadId] = useState<string>("MAT-NUM");
@@ -109,6 +111,15 @@ export default function TrayectoriasView({
           <button
             type="button"
             role="tab"
+            aria-selected={view === "path"}
+            className={`trayectorias-subnav-tab ${view === "path" ? "active" : ""}`}
+            onClick={() => setView("path")}
+          >
+            <Route size={15} /> Camino al estándar
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={view === "mesh"}
             className={`trayectorias-subnav-tab ${view === "mesh" ? "active" : ""}`}
             onClick={() => setView("mesh")}
@@ -155,6 +166,19 @@ export default function TrayectoriasView({
           </a>
         </div>
       </div>
+
+      {view === "path" && (
+        <StandardPath
+          dataset={dataset}
+          subject={subject}
+          onSelectSubject={handleSelectSubject}
+          milestoneId={milestoneId}
+          onSelectMilestone={setMilestoneId}
+          threadId={threadId}
+          onSelectThread={setThreadId}
+          onOpenOaInPlanner={handleOpenOaInPlanner}
+        />
+      )}
 
       {view === "mesh" && (
         <InteractiveMesh

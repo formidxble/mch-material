@@ -403,7 +403,7 @@ export default function App() {
           Cargando Banco de Material Docente — Colegio Marina de Chile...
         </div>
         <p style={{ color: "var(--ink-500)", fontSize: 13 }}>
-          Preparando 4.061 recursos unificados y 2.663 Objetivos de Aprendizaje MINEDUC
+          Preparando los recursos y los Objetivos de Aprendizaje MINEDUC
         </p>
       </div>
     );
@@ -466,7 +466,7 @@ export default function App() {
             >
               <Wrench size={15} /> Gestión UTP
               {relocations.length > 0 && (
-                <span className="nav-pill-count tabular" style={{ background: "#fb923c" }}>
+                <span className="nav-pill-count tabular">
                   {relocations.length}
                 </span>
               )}

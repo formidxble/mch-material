@@ -159,7 +159,8 @@ export interface StandardsDataset {
   unitLinks: Record<string, UnitStandardLink>;
 }
 
-export type AuditSeverity = "critico" | "moderado" | "limpio";
+/** critico: impide responder o cambia la nota · moderado: corregir antes de reutilizar · leve: detalle de forma */
+export type AuditSeverity = "critico" | "moderado" | "leve" | "limpio";
 
 export type AuditErrorCategory =
   | "oa_incoherente"
@@ -174,7 +175,7 @@ export type AuditErrorCategory =
 
 export interface TeacherAuditFinding {
   categoria: AuditErrorCategory;
-  severidad: "critico" | "moderado";
+  severidad: Exclude<AuditSeverity, "limpio">;
   titulo: string;
   evidencia: string;
 }
@@ -212,6 +213,7 @@ export interface TeacherAuditSummary {
   docs_2026: number;
   criticos: number;
   moderados: number;
+  leves?: number;
   limpios: number;
   con_errores: number;
   tasa_error_pct: number;
@@ -231,6 +233,7 @@ export interface TeacherAuditDataset {
     total_con_errores: number;
     total_criticos: number;
     total_moderados: number;
+    total_leves?: number;
     total_limpios: number;
     total_teachers?: number;
   };
