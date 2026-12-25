@@ -246,9 +246,9 @@ export default function LevelJumpSimulator({
           onClick={() => setJump("insuf_to_elem")}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-            <span className="badge badge-err">Insuficiente</span>
+            <span className="badge badge-lv0">Insuficiente</span>
             <ArrowRight size={13} />
-            <span className="badge badge-warn">Elemental</span>
+            <span className="badge badge-lv1">Elemental</span>
           </div>
           <strong style={{ fontSize: 14, color: "var(--ink-950)", display: "block" }}>
             Salto 1 · Nivelación y piso mínimo
@@ -268,9 +268,9 @@ export default function LevelJumpSimulator({
           onClick={() => setJump("elem_to_adec")}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-            <span className="badge badge-warn">Elemental</span>
+            <span className="badge badge-lv1">Elemental</span>
             <ArrowRight size={13} />
-            <span className="badge badge-ok">Adecuado</span>
+            <span className="badge badge-lv2">Adecuado</span>
           </div>
           <strong style={{ fontSize: 14, color: "var(--ink-950)", display: "block" }}>
             Salto 2 · Consolidación de meta SIMCE
@@ -290,9 +290,9 @@ export default function LevelJumpSimulator({
           onClick={() => setJump("adec_to_adv")}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-            <span className="badge badge-ok">Adecuado</span>
+            <span className="badge badge-lv2">Adecuado</span>
             <ArrowRight size={13} />
-            <span className="badge badge-adv">Expectativa Curricular</span>
+            <span className="badge badge-lv3">Expectativa Curricular</span>
           </div>
           <strong style={{ fontSize: 14, color: "var(--ink-950)", display: "block" }}>
             Salto 3 · Desafío y problemas no rutinarios

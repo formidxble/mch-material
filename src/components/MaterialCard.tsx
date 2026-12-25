@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, ExternalLink, Eye, FileSpreadsheet, FileText, Globe, Layers, Presentation, School } from "lucide-react";
-import { getSourceBadgeClass, isExternalSource, type FileKind, type MaterialItem } from "../types";
+import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, ExternalLink, Eye, FileSpreadsheet, FileText, Globe, Presentation } from "lucide-react";
+import { displayExcerpt, displayName } from "../display";
+import { getSourceBadgeClass, isExternalSource, type FileKind, type MaterialItem, type OaEntry } from "../types";
 
 interface MaterialCardProps {
   material: MaterialItem;
@@ -13,6 +14,8 @@ interface MaterialCardProps {
   onRelocate: (m: MaterialItem) => void;
   onClickOa?: (oa: string) => void;
   showCourseBadge?: boolean;
+  showUnit?: boolean;
+  oaCatalog?: Record<string, OaEntry[]>;
 }
 
 const KIND_LABELS: Record<FileKind, string> = {
@@ -40,6 +43,8 @@ export default function MaterialCard({
   onRelocate,
   onClickOa,
   showCourseBadge = false,
+  showUnit = false,
+  oaCatalog,
 }: MaterialCardProps) {
   const versionList = versions && versions.length > 1 ? versions : [material];
   const [selectedId, setSelectedId] = useState<string>(material.id);
@@ -52,34 +57,54 @@ export default function MaterialCard({
   const activePlanned = plannedIds ? plannedIds.has(active.id) : isPlanned;
   const external = isExternalSource(active.origen);
   const hasMultiple = versionList.length > 1;
-  const yearsLabel = active.versionYears.length > 1 ? active.versionYears.join(" / ") : String(active.anio);
+  const { title, dateLabel } = displayName(active);
+  const excerpt = displayExcerpt(active.extracto);
+  const context = showCourseBadge
+    ? `${active.curso} · ${active.asignatura} · ${active.unidad}`
+    : showUnit
+      ? active.unidad
+      : "";
+  const openIn =
+    active.kind === "doc"
+      ? "Google Docs"
+      : active.kind === "ppt"
+        ? "Google Slides"
+        : active.kind === "xls"
+          ? "Google Sheets"
+          : "Google Drive";
+  const catalogUnit = active.curso === "Electivos" ? "General" : active.unidad;
+  const catalogOas = oaCatalog?.[`${active.curso}|${active.asignatura}|${catalogUnit}`];
+  const describeOa = (code: string) => {
+    const desc = catalogOas?.find((o) => o.oa === code)?.desc;
+    return [desc ? `${code}: ${desc}` : code, onClickOa ? "Clic para filtrar" : ""].filter(Boolean).join("\n");
+  };
 
   return (
     <article className={`mat-card ${activePlanned ? "planned" : ""}`}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div className="mat-body">
         <div className="mat-card-top">
-          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <div className="mat-kind">
             <span className={`file-badge ${active.kind}`}>
               <KindIcon kind={active.kind} /> {KIND_LABELS[active.kind]}
             </span>
-            <span className="badge badge-navy">{active.tipo}</span>
-            <span
-              className={`badge ${getSourceBadgeClass(active.origen)}`}
-              title={
-                external
-                  ? `Material externo: ${active.origen}`
-                  : "Material elaborado por docentes del Colegio Marina de Chile"
-              }
-            >
-              {external ? <Globe size={11} /> : <School size={11} />}
-              {active.origen}
-            </span>
-            {hasMultiple && (
+            <span className="mat-type">{active.tipo}</span>
+          </div>
+          <span className="mat-date tabular">{dateLabel}</span>
+        </div>
+
+        <div>
+          <h3 className="mat-title" title={active.name}>{title}</h3>
+          {context && <div className="mat-sub">{context}</div>}
+        </div>
+
+        {(external || isRelocated) && (
+          <div className="mat-flags">
+            {external && (
               <span
-                className="badge badge-versions"
-                title={`Este material cuenta con ${versionList.length} versiones agrupadas (${yearsLabel}). Usa los botones inferiores para alternar entre versiones.`}
+                className={`badge ${getSourceBadgeClass(active.origen)}`}
+                title={`Material externo: ${active.origen}`}
               >
-                <Layers size={11} /> {versionList.length} versiones · {yearsLabel}
+                <Globe size={11} /> {active.origen}
               </span>
             )}
             {isRelocated && (
@@ -88,63 +113,46 @@ export default function MaterialCard({
               </span>
             )}
           </div>
-          <span className="mono tabular" style={{ fontSize: 11.5, color: "var(--ink-500)", fontWeight: 600 }}>
-            {active.anio}
-          </span>
-        </div>
+        )}
 
-        <div>
-          <div className="mat-title">{active.name}</div>
-          {showCourseBadge && (
-            <div className="mat-sub">
-              {active.curso} · {active.asignatura} · {active.unidad}
-            </div>
-          )}
-        </div>
+        {excerpt && <p className="mat-excerpt mat-excerpt-short">{excerpt}</p>}
 
         {hasMultiple && (
           <div className="version-strip" role="group" aria-label="Seleccionar versión del material">
-            <span className="version-strip-label">Versiones:</span>
-            {versionList.map((v, idx) => (
+            <span className="version-strip-label">{versionList.length} versiones:</span>
+            {versionList.map((v) => (
               <button
                 key={v.id}
                 type="button"
                 className={`version-pill ${v.id === active.id ? "active" : ""}`}
+                aria-pressed={v.id === active.id}
                 onClick={() => setSelectedId(v.id)}
                 title={`${v.name} (${v.anio} · ${KIND_LABELS[v.kind]})`}
               >
                 {v.versionTag || `${v.anio}`}
-                {idx === 0 && versionList.length > 1 ? " ★" : ""}
               </button>
             ))}
           </div>
         )}
 
-        {active.extracto && (
-          <div className="mat-excerpt" title={active.extracto}>
-            {active.extracto}
-          </div>
-        )}
-
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-          {active.oas.length > 0 ? (
-            active.oas.map((oa) => (
+        <div className="mat-oas">
+          {active.oas.length === 0 && <span className="mat-sub">Sin OA etiquetado</span>}
+          {active.oas.map((oa) =>
+            onClickOa ? (
               <button
                 key={oa}
                 type="button"
-                className="badge badge-ok mono"
-                style={{ cursor: onClickOa ? "pointer" : "default" }}
-                onClick={() => onClickOa?.(oa)}
-                title={`Filtrar por ${oa}`}
+                className="badge badge-ok mono mat-oa-btn"
+                onClick={() => onClickOa(oa)}
+                title={describeOa(oa)}
               >
                 {oa}
               </button>
-            ))
-          ) : (
-            <span className="badge badge-neutral">Sin OA etiquetado</span>
-          )}
-          {!showCourseBadge && (
-            <span className="badge badge-neutral">{active.unidad}</span>
+            ) : (
+              <span key={oa} className="badge badge-ok mono" title={describeOa(oa)}>
+                {oa}
+              </span>
+            ),
           )}
         </div>
       </div>
@@ -159,40 +167,37 @@ export default function MaterialCard({
           <Eye size={13} /> Vista previa
         </button>
 
-        <a
-          href={active.driveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-sm"
-          title={
-            active.kind === "doc"
-              ? "Abrir documento completo en Google Docs (todas las páginas)"
-              : "Abrir archivo completo en Google Drive"
-          }
-        >
-          <ExternalLink size={12} />{" "}
-          {active.kind === "doc" ? "Docs" : active.kind === "ppt" ? "Slides" : active.kind === "xls" ? "Sheets" : "Drive"}
-        </a>
-
-        <button
-          type="button"
-          className="btn btn-sm"
-          onClick={() => onRelocate(active)}
-          title="Marcar que no corresponde aquí o reubicar en otro curso/asignatura/unidad"
-        >
-          <ArrowRightLeft size={12} /> Reubicar
-        </button>
-
         <button
           type="button"
           className={`btn btn-sm ${activePlanned ? "btn-ok" : ""}`}
-          style={{ marginLeft: "auto" }}
           onClick={() => onTogglePlan(active)}
           title={activePlanned ? "Quitar de Mi Planificación" : "Agregar a Mi Planificación de Clase"}
         >
           {activePlanned ? <BookmarkCheck size={13} /> : <BookmarkPlus size={13} />}
           {activePlanned ? "En mi clase" : "Planificar"}
         </button>
+
+        <div className="mat-actions-secondary">
+          <a
+            href={active.driveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-sm btn-icon"
+            title={`Abrir en ${openIn}`}
+            aria-label={`Abrir en ${openIn}`}
+          >
+            <ExternalLink size={14} />
+          </a>
+          <button
+            type="button"
+            className="btn btn-sm btn-icon"
+            onClick={() => onRelocate(active)}
+            title="No corresponde aquí / reubicar en otro curso, asignatura o unidad"
+            aria-label="Reubicar o marcar que no corresponde"
+          >
+            <ArrowRightLeft size={14} />
+          </button>
+        </div>
       </div>
     </article>
   );

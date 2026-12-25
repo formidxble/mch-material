@@ -1,0 +1,142 @@
+/* Camino al estándar: dirección visual «Cobalto» y su versión en papel. */
+.camino {
+  --cobalt: #1f3fd6;
+  --cobalt-ink: #0e1a4a;
+  --cobalt-text: #34426f;
+  --gap: #ffc247;
+  font-family: "Schibsted Grotesk", Inter, sans-serif;
+  color: var(--cobalt-ink);
+  background: #fff;
+}
+.camino button, .camino select { font: inherit; color: inherit; cursor: pointer; }
+.camino button:focus-visible, .camino select:focus-visible { outline: 3px solid #7db4ff; outline-offset: 2px; }
+.camino h1, .camino h2, .camino h3, .camino h4, .camino p { margin: 0; font-family: inherit; }
+
+.camino-hero { background: var(--cobalt); border-image: conic-gradient(#1f3fd6 0 0) fill 0 / 0 / 1px 100vmax; color: #fff; padding: 22px 0 28px; }
+.camino-hero h1 { font-size: 38px; font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-top: 26px; color: #fff; }
+.camino-summary { margin-top: 8px !important; font-size: 16px; color: #dce4ff; }
+.camino-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.camino-pick { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 11px; background: #1933b3; }
+.camino-pick button { border: 0; background: none; border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 500; color: #fff; }
+.camino-pick button:hover { background: #2a49cf; }
+.camino-pick button[aria-pressed="true"] { background: #fff; color: var(--cobalt-ink); font-weight: 700; }
+.camino .camino-print { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1.5px solid #a9b9ff; border-radius: 11px; background: none; font-size: 14px; font-weight: 700; color: #fff; }
+.camino-print:hover { background: #3150de; }
+
+.camino-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-top: 24px; }
+.camino-skills button { border: 0; border-radius: 12px; padding: 12px 14px; background: #3150de; color: #fff; text-align: left; font-size: 15px; font-weight: 700; }
+.camino-skills button:hover { background: #4262ea; }
+.camino-skills button[aria-pressed="true"] { background: #fff; color: var(--cobalt-ink); }
+.camino-bars { display: flex; gap: 4px; margin-top: 10px; }
+.camino-bars i { flex: 1; height: 6px; border-radius: 3px; }
+.camino-hero i.is-full { background: #fff; }
+.camino-hero i.is-part { background: rgba(255, 255, 255, 0.45); }
+.camino-hero i.is-gap { background: var(--gap); }
+.camino-hero i.is-none { background: rgba(255, 255, 255, 0.12); }
+.camino-skills [aria-pressed="true"] i.is-full { background: var(--cobalt); }
+.camino-skills [aria-pressed="true"] i.is-part { background: #a5b4f1; }
+.camino-skills [aria-pressed="true"] i.is-none { background: #e8ecfb; }
+.camino-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 13px; color: #dce4ff; }
+.camino-key i { display: inline-block; width: 18px; height: 6px; border-radius: 3px; margin-right: 4px; vertical-align: 2px; }
+
+.camino-body { padding: 30px 0 32px; scroll-margin-top: 70px; }
+.camino-body h2 { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--cobalt-ink); }
+.camino-topic { margin-top: 6px !important; font-size: 16px; color: var(--cobalt-text); }
+.camino-select { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 12px; font-size: 14px; color: var(--cobalt-text); }
+.camino-select select { max-width: 100%; padding: 8px 10px; border: 1.5px solid #bcc9ff; border-radius: 10px; background: #fff; font-weight: 700; color: var(--cobalt-ink); }
+
+.camino-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 22px 0 30px; }
+.camino-levels > div { border-top: 6px solid #bcc9ff; padding-top: 10px; }
+.camino-levels > div:nth-child(2) { border-color: #6e88f5; }
+.camino-levels > div:nth-child(3) { border-color: var(--cobalt); }
+.camino-levels h4 { font-size: 16px; font-weight: 700; color: inherit; }
+.camino-levels span { font-size: 13px; color: #52608f; }
+.camino-levels p { margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--cobalt-text); max-width: 60ch; }
+
+.camino-courses { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; }
+.camino-courses h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: inherit; break-after: avoid; }
+.camino-empty { font-size: 13px; color: #52608f; }
+.camino-oa { padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; background: #eef2ff; font-size: 13.5px; line-height: 1.4; }
+.camino-oa b { font-size: 15px; }
+.camino-oa p { margin-top: 2px; overflow-wrap: anywhere; }
+.camino-direct { float: right; font-size: 12px; font-weight: 700; color: var(--cobalt); line-height: 21px; }
+.camino-oa em, .camino-oa button { display: inline-block; margin-top: 8px; font-style: normal; font-weight: 700; color: var(--cobalt); }
+.camino-oa button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+.camino-oa.is-gap { background: #ffefc9; }
+.camino-oa.is-gap em, .camino-oa.is-gap .camino-direct { color: #6b4500; }
+
+/* Papel: fondo blanco, tinta azul. Usa solo texto y bordes, sin rellenos,
+   para que salga igual con los gráficos de fondo desactivados o en B/N. */
+.camino-paper { --cobalt-ink: #16309f; --cobalt-text: #16309f; max-width: 860px; margin: 0 auto; padding: 24px 36px 32px; overflow: visible; }
+.camino-paper-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid #bcc9ff; font-size: 14px; }
+.camino-paper-bar button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1.5px solid #bcc9ff; border-radius: 10px; background: #fff; font-weight: 700; }
+.camino-paper-scope { display: flex; flex-wrap: wrap; gap: 6px; margin-right: auto; }
+.camino-paper-scope button[aria-pressed="true"] { border-color: var(--cobalt); box-shadow: inset 0 0 0 1px var(--cobalt); }
+.camino-paper-bar .camino-paper-go { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.camino-paper h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: inherit; }
+.camino-paper-sub { margin-top: 4px !important; font-size: 14px; }
+.camino-paper-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 13px; }
+.camino-paper-table caption { text-align: left; font-size: 12.5px; padding-bottom: 4px; }
+.camino-paper-table th, .camino-paper-table td { padding: 5px 8px; border-bottom: 1px solid #bcc9ff; text-align: center; font-variant-numeric: tabular-nums; }
+.camino-paper-table th:first-child { text-align: left; padding-left: 0; }
+.camino-paper-table tbody th { font-weight: 500; }
+.camino-paper-table thead th { border-bottom: 2px solid var(--cobalt); }
+.camino-paper-table .is-current th, .camino-paper-table .is-current td { font-weight: 800; border-bottom: 2px solid var(--cobalt); }
+.camino-gap { display: inline-block; padding: 0 8px; border: 1.5px dashed var(--cobalt); border-radius: 5px; }
+.camino-paper-skill { margin-top: 28px; }
+.camino-paper-skill h2 { font-size: 19px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: inherit; break-after: avoid; }
+.camino-paper-std { break-inside: avoid; }
+.camino-paper-std h3 { margin-top: 10px; font-size: 14px; font-weight: 700; color: inherit; }
+.camino-paper .camino-levels { gap: 18px; margin: 10px 0 18px; }
+.camino-paper .camino-levels > div { border-top-width: 2px; padding-top: 6px; }
+.camino-paper .camino-levels > div:nth-child(2) { border-top-width: 4px; }
+.camino-paper .camino-levels > div:nth-child(3) { border-top-width: 6px; }
+.camino-paper .camino-levels > div { border-color: var(--cobalt); }
+.camino-paper .camino-levels h4 { font-size: 13.5px; }
+.camino-paper .camino-levels span { font-size: 12px; color: inherit; }
+.camino-paper .camino-levels p { margin-top: 3px; font-size: 12.5px; }
+.camino-paper .camino-oa { padding: 8px 10px; border: 1px solid #8ea2f0; border-radius: 8px; background: none; font-size: 12px; break-inside: avoid; }
+.camino-paper .camino-oa b { font-size: 13.5px; }
+.camino-paper .camino-oa em { margin-top: 4px; }
+.camino-paper .camino-oa.is-gap { border: 2px dashed var(--cobalt); }
+.camino-paper .camino-oa.is-gap em, .camino-paper .camino-oa .camino-direct { color: inherit; }
+.camino-paper .camino-direct { float: none; display: block; font-size: 11.5px; line-height: 1.3; }
+.camino-paper-foot { margin-top: 18px !important; padding-top: 8px; border-top: 1px solid #bcc9ff; font-size: 11.5px; }
+
+@media print {
+  .camino-paper { max-width: none; padding: 0; }
+  .camino-paper h1 { font-size: 24px; }
+  .camino-paper-sub { font-size: 12.5px; }
+  .camino-paper-table { margin-top: 10px; font-size: 11.5px; }
+  .camino-paper-table caption { font-size: 11px; padding-bottom: 0; }
+  .camino-paper-table th, .camino-paper-table td { padding: 2px 8px; }
+  .camino-gap { border-width: 1px; line-height: 1.2; }
+  .camino-paper-skill { margin-top: 16px; }
+  .camino-paper-skill h2 { font-size: 16px; }
+  .camino-paper-std h3 { margin-top: 6px; font-size: 12.5px; }
+  .camino-paper .camino-levels { gap: 14px; margin: 6px 0 12px; }
+  .camino-paper .camino-levels h4 { font-size: 12px; }
+  .camino-paper .camino-levels span { font-size: 11px; }
+  .camino-paper .camino-levels p { font-size: 11px; line-height: 1.35; }
+  .camino-paper .camino-courses { gap: 8px; }
+  .camino-paper .camino-courses h4 { font-size: 12.5px; margin-bottom: 5px; }
+  .camino-paper .camino-oa { padding: 5px 8px; margin-bottom: 6px; font-size: 11px; line-height: 1.3; }
+  .camino-paper .camino-oa b { font-size: 12px; }
+  .camino-paper .camino-oa em { margin-top: 2px; }
+  .camino-paper .camino-direct { font-size: 11px; }
+  .camino-paper-foot { margin-top: 10px !important; padding-top: 5px; font-size: 10.5px; }
+}
+
+@media screen and (max-width: 900px) {
+  .camino-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 640px) {
+  .camino-hero, .camino-body { padding: 18px 0 22px; }
+  .camino-paper { padding: 18px 16px 24px; }
+  .camino-hero h1 { font-size: 28px; }
+  .camino .camino-print { margin-left: 0; }
+  .camino-skills { grid-template-columns: 1fr 1fr; }
+  .camino-skills button { padding: 10px 12px; font-size: 14px; }
+  .camino-levels, .camino-courses { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .camino-select select { width: 100%; }
+}

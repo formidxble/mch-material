@@ -398,9 +398,9 @@ function CutScoreStrip({
           Umbrales oficiales de puntaje SIMCE por hito (escala 160–360 pts)
         </span>
         <div style={{ display: "flex", gap: 10, fontSize: 11, color: "var(--ink-500)" }}>
-          <span><strong style={{ color: "var(--insuf-fg)" }}>■</strong> Insuficiente</span>
-          <span><strong style={{ color: "var(--elem-fg)" }}>■</strong> Elemental</span>
-          <span><strong style={{ color: "var(--adec-fg)" }}>■</strong> Adecuado</span>
+          <span><strong style={{ color: "#cdd3e8" }}>■</strong> Insuficiente</span>
+          <span><strong style={{ color: "#8ea2f0" }}>■</strong> Elemental</span>
+          <span><strong style={{ color: "#1f3fd6" }}>■</strong> Adecuado</span>
         </div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10 }}>
@@ -431,9 +431,9 @@ function CutScoreStrip({
                 </span>
               </div>
               <div style={{ display: "flex", height: 9, borderRadius: 999, overflow: "hidden", background: "#e5e7eb" }}>
-                <div style={{ width: `${wInsuf}%`, background: "#e57373" }} />
-                <div style={{ width: `${wElem}%`, background: "#eab308" }} />
-                <div style={{ width: `${wAdec}%`, background: "#0f766e" }} />
+                <div style={{ width: `${wInsuf}%`, background: "#cdd3e8" }} />
+                <div style={{ width: `${wElem}%`, background: "#8ea2f0" }} />
+                <div style={{ width: `${wAdec}%`, background: "#1f3fd6" }} />
               </div>
               <div className="mono" style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: "var(--ink-500)", marginTop: 4 }}>
                 <span>&lt;{m.cutElemental}</span>

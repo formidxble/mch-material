@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, Copy, Download, ExternalLink, FolderOpen, Layers, X } from "lucide-react";
+import { displayName } from "../display";
 import type { MaterialItem, OaEntry } from "../types";
 
 interface PreviewModalProps {
@@ -33,6 +34,16 @@ export default function PreviewModal({
     setViewerMode(material?.kind === "doc" ? "docs" : "drive");
   }, [material?.driveId, material?.kind]);
 
+  const isOpen = material !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [isOpen, onClose]);
+
   if (!material) return null;
 
   const isWord = material.kind === "doc";
@@ -62,7 +73,7 @@ export default function PreviewModal({
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="Vista previa del material">
       <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-head">
+        <div className="modal-head modal-head-stack">
           <div style={{ minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 3 }}>
               <span className="badge badge-navy mono">{material.id}</span>
@@ -76,8 +87,11 @@ export default function PreviewModal({
               )}
             </div>
             <h2 style={{ margin: 0, fontSize: 15.5, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis" }}>
-              {material.name}
+              {displayName(material).title}
             </h2>
+            <div className="mat-sub" style={{ wordBreak: "break-word" }}>
+              {displayName(material).dateLabel} · {material.name}
+            </div>
             {versions && versions.length > 1 && onSelectVersion && (
               <div className="version-strip" style={{ marginTop: 6 }}>
                 <span className="version-strip-label">Cambiar versión:</span>

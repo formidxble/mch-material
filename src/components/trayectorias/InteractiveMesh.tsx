@@ -608,8 +608,8 @@ export default function InteractiveMesh({
           <p>
             Explora los <strong>Objetivos de Aprendizaje (OA)</strong> organizados curso a curso al estilo de una{" "}
             <strong>malla curricular interactiva</strong>. Pasa el cursor o haz clic en cualquier OA para iluminar en{" "}
-            <strong style={{ color: "#1d4ed8" }}>azul lo que se construye antes</strong> y en{" "}
-            <strong style={{ color: "#0f766e" }}>verde lo que proyecta después</strong>, o elige un{" "}
+            <strong>azul lo que se construye antes</strong> y en{" "}
+            <strong>verde lo que proyecta después</strong>, o elige un{" "}
             <strong>Estándar SIMCE</strong> para ver su ruta exacta de OA requeridos.
           </p>
         </div>
@@ -956,7 +956,7 @@ export default function InteractiveMesh({
                         col.oas.map((oa) => {
                           const role = roleByOaId.get(oa.id) || "idle";
                           const mainThread = threadById.get(oa.threads[0]);
-                          const accentColor = mainThread?.color || "#1c3d6e";
+                          const accentColor = mainThread?.color || "#1f3fd6";
                           const isGap = highlightGaps && !oa.covered;
 
                           return (
