@@ -2293,3 +2293,23 @@ a:hover {
     border-color: #8ea2f0;
   }
 }
+
+/* Importación: resumen público del avance */
+.import-view { padding: 26px 0 40px; }
+.import-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.import-head h1 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.import-head p, .import-note { margin: 8px 0 0; font-size: 15px; color: var(--ink-700); }
+.import-steps { margin: 26px 0 0; padding: 0; list-style: none; }
+.import-steps li { display: grid; grid-template-columns: 210px 90px minmax(0, 1fr) 48px; gap: 12px; align-items: center; padding: 9px 0; font-size: 15px; }
+.import-steps em { font-style: normal; font-size: 13px; color: var(--ink-500); }
+.import-steps i { height: 12px; border-radius: 6px; background: #e8ecfb; overflow: hidden; }
+.import-steps i b { display: block; height: 100%; background: #1f3fd6; }
+.import-steps strong { text-align: right; font-variant-numeric: tabular-nums; }
+.import-table { margin-top: 26px; overflow-x: auto; }
+.import-table table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.import-table th, .import-table td { padding: 9px 12px 9px 0; text-align: left; border-bottom: 1px solid #dbe2fb; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .import-steps li { grid-template-columns: minmax(0, 1fr) 48px; gap: 4px 12px; }
+  .import-steps em { display: none; }
+  .import-steps i { grid-column: 1 / -1; grid-row: 2; }
+}

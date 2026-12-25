@@ -1,0 +1,10 @@
+{
+ "fuente": "Temarios PAES Regular, Admisión 2026 (DEMRE)",
+ "pruebas": {
+  "Competencia Lectora": {"habilidades": ["Localizar", "Interpretar", "Evaluar"], "ejes": [], "opciones": [4], "estimulo": "obligatorio"},
+  "Matemática 1 (M1)": {"habilidades": ["Resolver problemas", "Modelar", "Representar", "Argumentar"], "ejes": ["Números", "Álgebra y funciones", "Geometría", "Probabilidad y estadística"], "opciones": [4]},
+  "Matemática 2 (M2)": {"habilidades": ["Resolver problemas", "Modelar", "Representar", "Argumentar"], "ejes": ["Números", "Álgebra y funciones", "Geometría", "Probabilidad y estadística"], "opciones": [4, 5]},
+  "Ciencias": {"habilidades": ["Observar y plantear preguntas", "Planificar y conducir una investigación", "Procesar y analizar la evidencia", "Evaluar", "Comunicar"], "ejes": ["Biología", "Física", "Química"], "opciones": [4, 5]},
+  "Historia y Ciencias Sociales": {"habilidades": ["Pensamiento temporal y espacial", "Análisis de fuentes de información", "Pensamiento crítico"], "ejes": ["Historia: Mundo, América y Chile", "Formación ciudadana", "Sistema económico"], "opciones": [4]}
+ }
+}

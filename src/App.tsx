@@ -12,6 +12,7 @@ import {
   Search,
   ShieldAlert,
   Table2,
+  Upload,
   Wrench,
 } from "lucide-react";
 import {
@@ -35,6 +36,7 @@ import StandardsView from "./components/StandardsView";
 import TrayectoriasView from "./components/trayectorias/TrayectoriasView";
 import { type TrajectoriesDataset } from "./components/trayectorias/types";
 import TeacherAuditView from "./components/TeacherAuditView";
+import ImportView, { type ImportSummary } from "./components/ImportView";
 import PreviewModal from "./components/PreviewModal";
 import RelocateModal from "./components/RelocateModal";
 
@@ -45,6 +47,7 @@ type ActiveTab =
   | "search"
   | "basket"
   | "relocations"
+  | "importacion"
   | "coverage"
   | "audit";
 type NavSection = "banco" | "planificacion" | "curriculo" | "gestion";
@@ -82,6 +85,7 @@ export default function App() {
   const [trajectories, setTrajectories] = useState<TrajectoriesDataset | null>(null);
   const [trajectoriesError, setTrajectoriesError] = useState("");
   const [teacherAudit, setTeacherAudit] = useState<TeacherAuditDataset | null>(null);
+  const [importacion, setImportacion] = useState<ImportSummary | null>(null);
   const [loadError, setLoadError] = useState("");
   const [tab, setTab] = useState<ActiveTab>("planner");
 
@@ -193,6 +197,15 @@ export default function App() {
       })
       .then((data: TrajectoriesDataset) => setTrajectories(data))
       .catch((err) => setTrajectoriesError(String(err)));
+
+    fetch("./data/importacion.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: ImportSummary | null) => {
+        if (data) setImportacion(data);
+      })
+      .catch(() => {
+        // optional enrichment
+      });
 
     fetch("./data/auditoria-docentes.json")
       .then((res) => (res.ok ? res.json() : null))
@@ -613,6 +626,17 @@ export default function App() {
                   </span>
                 </button>
               )}
+              {importacion && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "importacion"}
+                  className={`segmented-btn ${tab === "importacion" ? "active" : ""}`}
+                  onClick={() => setTab("importacion")}
+                >
+                  <Upload size={14} /> Importación
+                </button>
+              )}
               <button
                 type="button"
                 role="tab"
@@ -725,6 +749,8 @@ export default function App() {
             onCopyText={handleCopyText}
           />
         )}
+
+        {tab === "importacion" && importacion && <ImportView data={importacion} />}
 
         {tab === "coverage" && (
           <CoveragePrepView
