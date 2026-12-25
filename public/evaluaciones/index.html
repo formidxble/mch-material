@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de Resultados DIA y SIMCE · Colegio Marina de Chile</title>
+<style>
+:root {
+  --navy-950:#0e1a4a; --navy-900:#1a34b8; --navy-800:#1f3fd6; --navy-600:#4262ea;
+  --navy-200:#c4d1ff; --navy-100:#e3e9ff; --navy-50:#eef2ff; --warm:#f4f6ff;
+  --border:#d9e1ff; --border-strong:#bcc9ff; --control:#7080b0;
+  --ink-900:#0e1a4a; --ink-700:#34426f; --ink-500:#52608f; --ink-400:#6d7ba8;
+  --lv1:#d97706; --lv1-bar:#eab308; --lv1-soft:#fef3c7;
+  --lv2:#4262ea; --lv3:#0e1a4a;
+  --bad-bg:#fdeeee; --bad-fg:#a81c1c; --bad-bd:#f5c2c2; --bad-bar:#c83232;
+  --warn-bg:#ffefc9; --warn-fg:#6b4500; --warn-bd:#ffd98a; --warn-bar:#d98a00;
+  --ok-bg:#e3e9ff; --ok-fg:#1a34b8; --ok-bd:#bcc9ff; --ok-bar:#1f3fd6;
+  --good-bg:#e6f4ee; --good-fg:#0d6542; --good-bd:#a7dfc6;
+  --radius:14px; --radius-sm:9px;
+}
+*,*::before,*::after { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html,body { margin:0; padding:0; background:#f8f9ff; color:var(--ink-900);
+  font-family:"Schibsted Grotesk","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:14.5px; line-height:1.45; -webkit-font-smoothing:antialiased; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+p { margin:4px 0; }
+a { color:var(--navy-800); text-decoration:none; }
+a:hover { text-decoration:underline; }
+:focus-visible { outline:3px solid var(--navy-600); outline-offset:2px; }
+.tabular { font-variant-numeric:tabular-nums; }
+
+/* Header */
+.topbar { background:linear-gradient(135deg,var(--navy-950) 0%,var(--navy-800) 68%,var(--navy-600) 100%);
+  color:#fff; position:sticky; top:0; z-index:40; box-shadow:0 4px 18px rgba(14,26,74,.14); }
+.topbar-in { max-width:1360px; margin:0 auto; padding:14px 22px 0; }
+.top-row { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-bottom:12px; }
+.brand { display:flex; gap:12px; align-items:center; min-width:0; }
+.brand-mark { width:40px; height:40px; border-radius:11px; background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28); display:grid; place-items:center; font-weight:800; font-size:14px; letter-spacing:.5px; flex:0 0 auto; }
+.brand h1 { font-size:18px; font-weight:750; letter-spacing:-.01em; }
+.brand .sub { font-size:12.5px; color:rgba(255,255,255,.86); margin-top:2px; }
+.top-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.btn-top { appearance:none; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14); color:#fff;
+  font:inherit; font-size:13px; font-weight:600; padding:7px 13px; border-radius:9px; cursor:pointer; white-space:nowrap; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+.btn-top:hover { background:rgba(255,255,255,.24); text-decoration:none; }
+.tabs { display:flex; gap:4px; overflow-x:auto; scrollbar-width:thin; }
+.tabs button { appearance:none; border:0; background:transparent; color:rgba(255,255,255,.88); font:inherit;
+  font-size:13.5px; font-weight:600; padding:10px 16px; border-radius:10px 10px 0 0; cursor:pointer; white-space:nowrap; min-height:42px; }
+.tabs button:hover { background:rgba(255,255,255,.1); color:#fff; }
+.tabs button[aria-selected="true"] { background:#f8f9ff; color:var(--navy-900); }
+
+/* Layout */
+main { max-width:1360px; margin:0 auto; padding:20px 22px 64px; }
+.card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px; box-shadow:0 2px 8px rgba(14,26,74,.035); }
+.card + .card { margin-top:16px; }
+.card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.card-head h2 { font-size:16.5px; color:var(--ink-900); }
+.card-head h3 { font-size:15px; color:var(--ink-900); }
+.nota { color:var(--ink-500); font-size:13px; }
+.nota-metodo { background:var(--navy-50); border:1px solid var(--border-strong); color:var(--navy-950);
+  border-radius:11px; padding:10px 14px; font-size:13px; margin-bottom:16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.nota-metodo strong { color:var(--navy-900); }
+.priv-foot { margin-top:26px; padding-top:14px; border-top:1px solid var(--border); font-size:12.5px; color:var(--ink-500); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+/* Buttons & Inputs */
+.btn { appearance:none; border:1px solid var(--border-strong); background:#fff; color:var(--ink-900);
+  font:inherit; font-size:13px; font-weight:600; padding:7px 12px; border-radius:9px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; min-height:36px; }
+.btn:hover { background:var(--navy-50); border-color:var(--navy-600); }
+.btn.primario { background:var(--navy-800); border-color:var(--navy-800); color:#fff; }
+.btn.primario:hover { background:var(--navy-900); }
+.btn.sm { padding:4px 10px; font-size:12.5px; min-height:30px; border-radius:7px; }
+.seg { display:inline-flex; background:var(--warm); border:1px solid var(--border); border-radius:10px; padding:3px; gap:2px; flex-wrap:wrap; }
+.seg button { appearance:none; border:0; background:transparent; color:var(--ink-700); font:inherit; font-size:12.5px;
+  font-weight:600; padding:6px 11px; border-radius:7px; cursor:pointer; white-space:nowrap; }
+.seg button[aria-pressed="true"] { background:#fff; color:var(--navy-900); box-shadow:0 1px 4px rgba(14,26,74,.1); }
+.filtros { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px; align-items:end; }
+label.campo { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:650; color:var(--ink-700); min-width:0; }
+input[type=search],input[type=number],select { font:inherit; font-size:13.5px; padding:7px 10px; min-height:36px;
+  border:1px solid var(--control); border-radius:8px; background:#fff; color:var(--ink-900); width:100%; min-width:0; }
+
+/* KPI Grid */
+.kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+.kpi { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:15px 16px; display:flex; flex-direction:column; gap:4px; }
+.kpi .etq { font-size:12px; font-weight:650; color:var(--ink-500); text-transform:uppercase; letter-spacing:.03em; }
+.kpi .val { font-size:26px; font-weight:800; color:var(--navy-950); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.kpi .det { font-size:12.5px; color:var(--ink-700); }
+.kpi.alerta { border-color:var(--bad-bd); background:#fffafa; }
+.kpi.alerta .val { color:var(--bad-fg); }
+
+/* Chips */
+.chip { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:650; border-radius:999px;
+  padding:2px 8px; border:1px solid var(--border-strong); background:var(--warm); color:var(--ink-700); white-space:nowrap; }
+.chip.ok { background:var(--ok-bg); border-color:var(--ok-bd); color:var(--ok-fg); }
+.chip.good { background:var(--good-bg); border-color:var(--good-bd); color:var(--good-fg); }
+.chip.warn { background:var(--warn-bg); border-color:var(--warn-bd); color:var(--warn-fg); }
+.chip.bad { background:var(--bad-bg); border-color:var(--bad-bd); color:var(--bad-fg); }
+
+/* Meta control */
+.meta-bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--warm); border:1px solid var(--border);
+  border-radius:11px; padding:10px 14px; margin-bottom:16px; font-size:12.5px; }
+.meta-bar input[type=range] { width:150px; accent-color:var(--navy-800); }
+.meta-bar input[type=number] { width:66px; min-height:30px; padding:4px 7px; font-size:13px; }
+
+/* Grids */
+.grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:16px; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.grid-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; }
+.grid-simce-cmp { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
+
+/* Charts */
+.chart-wrap { width:100%; overflow-x:auto; }
+.chart-wrap svg { display:block; max-width:100%; height:auto; }
+.leyenda { display:flex; flex-wrap:wrap; gap:6px 14px; list-style:none; margin:8px 0 0; padding:0; font-size:12px; color:var(--ink-700); }
+.leyenda li { display:inline-flex; align-items:center; gap:6px; }
+.sw { display:inline-block; width:11px; height:11px; border-radius:3px; flex:0 0 auto; }
+.sw.l1 { background:#e08a00; } .sw.l2 { background:#4262ea; } .sw.l3 { background:#0e1a4a; }
+.sw.meta { width:14px; height:0; border-top:2px dashed #b91c1c; border-radius:0; }
+.sw.nac { width:14px; height:0; border-top:2px dashed #64748b; border-radius:0; }
+
+/* Bars & Stacked */
+.apilada { display:flex; height:16px; border-radius:6px; overflow:hidden; background:var(--navy-50); gap:1.5px; }
+.apilada.sm { height:10px; border-radius:4px; }
+.apilada i { display:block; height:100%; }
+.apilada i.l1 { background:#d97706; }
+.apilada i.l2 { background:#4262ea; }
+.apilada i.l3 { background:#0e1a4a; }
+
+.barras { list-style:none; margin:6px 0 0; padding:0; }
+.barras li { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(70px,1fr) 48px; gap:8px; align-items:center; font-size:12.5px; padding:3px 0; }
+.barras .nom { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink-700); }
+.barras .pct { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; }
+.medida { height:8px; border-radius:99px; background:#edf0ff; overflow:hidden; }
+.medida i { display:block; height:100%; border-radius:99px; }
+.medida i.bad { background:var(--bad-bar); }
+.medida i.warn { background:var(--warn-bar); }
+.medida i.ok { background:var(--ok-bar); }
+
+/* Cycle cards */
+.ciclo-box { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
+.ciclo-hito { background:var(--warm); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+.ciclo-hito .tit { font-size:12px; font-weight:700; color:var(--navy-900); text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px; }
+.ciclo-list { list-style:none; margin:0; padding:0; }
+.ciclo-list li + li { border-top:1px solid var(--border); }
+.ciclo-row { width:100%; appearance:none; border:0; background:transparent; padding:7px 4px; text-align:left; font:inherit;
+  cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:8px; align-items:center; border-radius:6px; }
+.ciclo-row:hover { background:var(--warm); }
+.ciclo-row .lbl { font-size:12.5px; color:var(--ink-900); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ciclo-row .sub-n { font-size:11.5px; color:var(--ink-500); font-variant-numeric:tabular-nums; }
+
+/* SIMCE score strip */
+.score-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px; }
+.score-tile { background:var(--warm); border:1px solid var(--border); border-radius:11px; padding:11px 13px; }
+.score-tile.main { background:var(--navy-950); border-color:var(--navy-950); color:#fff; }
+.score-tile .k { font-size:11.5px; font-weight:650; opacity:.82; }
+.score-tile .v { font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; margin:2px 0; }
+.score-tile .d { font-size:12px; opacity:.9; }
+
+/* Ejes grid */
+.ejes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:10px; }
+.eje-card { border:1px solid var(--border); border-radius:10px; padding:10px 12px; background:#fff; }
+.eje-card.bajo { border-color:var(--warn-bd); background:#fffaf0; }
+.eje-card .eje-nom { font-size:12.5px; font-weight:650; color:var(--ink-900); min-height:32px; }
+.eje-card .eje-val { font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
+.mini-bars { display:flex; align-items:flex-end; gap:6px; height:44px; margin-top:6px; padding-top:4px; }
+.mini-bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; color:var(--ink-500); }
+.mini-bar-col i { display:block; width:100%; max-width:22px; border-radius:3px 3px 0 0; background:var(--navy-600); }
+.mini-bar-col i.bajo { background:var(--warn-bar); }
+
+/* DIA Cards */
+.dia-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
+.dia-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.dia-card h3 { font-size:15px; color:var(--navy-950); }
+.dia-card .asig-sub { font-size:12.5px; color:var(--ink-500); }
+.dia-oa-mini { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:5px; }
+.dia-card-foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:6px; border-top:1px solid var(--border); }
+
+/* Tables */
+.table-wrap { width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:11px; background:#fff; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th,td { text-align:left; padding:9px 11px; border-bottom:1px solid var(--border); vertical-align:top; }
+th { background:var(--warm); font-size:11.5px; font-weight:700; color:var(--ink-700); text-transform:uppercase; letter-spacing:.02em; position:sticky; top:0; }
+td.n,th.n { text-align:right; font-variant-numeric:tabular-nums; }
+tbody tr:last-child td { border-bottom:0; }
+tbody tr.hl { background:var(--navy-50); }
+.drawer-row td { background:var(--warm); padding:12px 16px; }
+.mat-list { list-style:none; margin:6px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:6px 14px; }
+.mat-list li { font-size:12.5px; background:#fff; border:1px solid var(--border); border-radius:8px; padding:7px 10px; }
+.std-detail { background:#fff; border:1px solid var(--border-strong); border-radius:8px; padding:8px 11px; margin-top:6px; font-size:12.5px; }
+.std-detail + .std-detail { margin-top:6px; }
+
+/* Matrix table */
+.matriz-tbl th, .matriz-tbl td { border-right:1px solid var(--border); min-width:148px; }
+.matriz-tbl th:first-child, .matriz-tbl td:first-child { position:sticky; left:0; z-index:2; background:#fff; min-width:104px; font-weight:700; }
+.matriz-tbl thead th:first-child { background:var(--warm); z-index:3; }
+.matriz-tbl td.cell-empty { background:#fafbff; color:var(--ink-400); text-align:center; vertical-align:middle; font-size:12px; }
+.cell-btn { width:100%; appearance:none; border:0; background:transparent; padding:2px; text-align:left; font:inherit; cursor:pointer; display:flex; flex-direction:column; gap:5px; border-radius:6px; }
+.cell-btn:hover { background:var(--navy-50); }
+.cell-meta { display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-700); gap:6px; }
+
+/* Tooltip */
+#tooltip { position:fixed; z-index:90; pointer-events:none; max-width:300px; background:var(--navy-950); color:#fff;
+  font-size:12px; line-height:1.4; padding:8px 11px; border-radius:9px; box-shadow:0 10px 26px rgba(14,26,74,.28); }
+#tooltip strong { display:block; margin-bottom:2px; font-size:12.5px; }
+
+.vacio { border:1px dashed var(--border-strong); border-radius:12px; padding:24px; text-align:center; color:var(--ink-500); background:#fff; }
+.pill-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.pill-btn { appearance:none; border:1px solid var(--border-strong); background:#fff; color:var(--ink-700);
+  font:inherit; font-size:12.5px; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer; }
+.pill-btn:hover { background:var(--navy-50); }
+.pill-btn[aria-pressed="true"] { background:var(--navy-800); border-color:var(--navy-800); color:#fff; }
+.pill-btn small { opacity:.82; margin-left:4px; font-variant-numeric:tabular-nums; }
+
+@media (max-width:1020px) {
+  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .grid-2, .grid-3 { grid-template-columns:1fr; }
+}
+@media (max-width:640px) {
+  .topbar-in, main { padding-left:14px; padding-right:14px; }
+  .kpis { grid-template-columns:1fr; }
+  .grid-cards, .grid-simce-cmp { grid-template-columns:1fr; }
+}
+@media print {
+  body { background:#fff; }
+  .topbar { position:static; background:var(--navy-950) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .top-actions, .tabs, .filtros, .meta-bar, .no-print, #tooltip { display:none !important; }
+  main { padding:10px 0; max-width:none; }
+  .card, .dia-card, .ciclo-box, .kpi { break-inside:avoid; box-shadow:none; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-mark">CMC</div>
+        <div>
+          <h1>Panel de Resultados DIA y SIMCE</h1>
+          <div class="sub" id="sub-meta">Colegio Marina de Chile · Cargando…</div>
+        </div>
+      </div>
+      <div class="top-actions no-print">
+        <a class="btn-top" id="btn-volver" href="../" hidden>← Volver al Banco Docente</a>
+        <button type="button" class="btn-top" id="btn-csv">Exportar prioridades CSV</button>
+        <button type="button" class="btn-top" id="btn-print">Imprimir / PDF</button>
+      </div>
+    </div>
+    <nav class="tabs no-print" role="tablist" aria-label="Vistas del panel">
+      <button type="button" role="tab" data-tab="panorama" aria-selected="true">Panorama del Colegio</button>
+      <button type="button" role="tab" data-tab="simce" aria-selected="false">SIMCE Histórico y Ejes</button>
+      <button type="button" role="tab" data-tab="dia" aria-selected="false">DIA por Curso</button>
+      <button type="button" role="tab" data-tab="prioridades" aria-selected="false">Matriz OA y Prioridades</button>
+      <button type="button" role="tab" data-tab="mapa" aria-selected="false">Mapa por Nivel y Asignatura</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+<div id="tooltip" hidden></div>
+
+<script id="panel-datos" type="application/json">{"_cargar":"../data/evaluacion-dia-simce.json"}</script>
+<script>
+(function () {
+'use strict';
+
+var D = JSON.parse(document.getElementById('panel-datos').textContent || '{}');
+var META = { totales: {} };
+var SIMCE = [];
+var DIA = [];
+var PRI = [];
+var MATRIZ = [];
+var PRI_MAP = {};
+
+function aplicarDatos(raw) {
+  D = raw || {};
+  META = D.meta || { totales: {} };
+  SIMCE = D.simce || [];
+  DIA = D.dia || [];
+  PRI = D.prioridades || [];
+  MATRIZ = D.matriz_niveles || [];
+  PRI_MAP = {};
+  PRI.forEach(function (p) { PRI_MAP[p.curso + '|' + p.asignatura + '|' + p.oa] = p; });
+  if (DIA.length && !DIA.some(function (x) { return x.id === S.diaSelId; })) S.diaSelId = DIA[0].id;
+}
+
+var ORDEN_CURSOS = ['1° Básico','2° Básico','3° Básico','4° Básico','5° Básico','6° Básico','7° Básico','8° Básico','1° Medio','2° Medio'];
+var ORDEN_CICLOS = ['1° Ciclo','2° Ciclo','Enseñanza Media'];
+var ASIGS_MATRIZ = ['Lenguaje y Comunicación','Lengua y Literatura','Matemática','Historia, Geografía y Ciencias Sociales','Ciencias Naturales','Inglés'];
+var ASIG_CORTA = {
+  'Lenguaje y Comunicación':'Lenguaje',
+  'Lengua y Literatura':'Lengua y Lit.',
+  'Matemática':'Matemática',
+  'Historia, Geografía y Ciencias Sociales':'Historia',
+  'Ciencias Naturales':'Ciencias',
+  'Inglés':'Inglés'
+};
+
+var STORE_META = 'mch_meta_adecuado_v1';
+var metaGuardada = 30;
+try {
+  var gm = parseFloat(localStorage.getItem(STORE_META) || '30');
+  if (isFinite(gm) && gm >= 5 && gm <= 90) metaGuardada = gm;
+} catch (e) {}
+
+var S = {
+  tab: 'panorama',
+  metaAdecuado: metaGuardada,
+  simceIdx: 0,
+  simceComparar: false,
+  simceModo: 'puntaje',
+  diaCiclo: '',
+  diaCurso: '',
+  diaAsig: '',
+  diaLetra: '',
+  diaVista: 'tarjetas',
+  diaSelId: DIA.length ? DIA[0].id : '',
+  diaOaOrden: 'oa',
+  diaPregOa: '',
+  diaPregEje: '',
+  diaPregBajo: false,
+  diaPregBusca: '',
+  priCiclo: '',
+  priCurso: '',
+  priAsig: '',
+  priUmbral: '50',
+  priRecurso: '',
+  priEstandar: '',
+  priBusca: '',
+  priSelKey: ''
+};
+
+/* ---------- DOM y helpers ---------- */
+function el(tag, props) {
+  var n = document.createElement(tag);
+  if (props) Object.keys(props).forEach(function (k) {
+    var v = props[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = String(v);
+    else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), v);
+    else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'hidden') n[k] = v;
+    else n.setAttribute(k, v === true ? '' : String(v));
+  });
+  for (var i = 2; i < arguments.length; i++) addChild(n, arguments[i]);
+  return n;
+}
+function svgEl(tag, props) {
+  var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  if (props) Object.keys(props).forEach(function (k) {
+    var v = props[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === 'text') n.textContent = String(v);
+    else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, String(v));
+  });
+  for (var i = 2; i < arguments.length; i++) addChild(n, arguments[i]);
+  return n;
+}
+function addChild(parent, child) {
+  if (child === null || child === undefined || child === false || child === '') return;
+  if (Array.isArray(child)) child.forEach(function (c) { addChild(parent, c); });
+  else parent.appendChild(typeof child === 'object' ? child : document.createTextNode(String(child)));
+}
+function vaciar(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+function esNum(x) { return typeof x === 'number' && isFinite(x); }
+function num(x, dec) { return esNum(x) ? x.toLocaleString('es-CL', { maximumFractionDigits: dec === undefined ? 1 : dec }) : '—'; }
+function pct(x) { return esNum(x) ? num(x, 1) + '%' : '—'; }
+function sinTildes(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function unicos(arr) { return arr.filter(function (v, i) { return v && arr.indexOf(v) === i; }); }
+function oaNum(c) { var m = String(c || '').match(/\d+/); return m ? parseInt(m[0], 10) : 999; }
+function ordCurso(a, b) {
+  var i = ORDEN_CURSOS.indexOf(a), j = ORDEN_CURSOS.indexOf(b);
+  return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || String(a).localeCompare(String(b), 'es');
+}
+function sevClase(val) { return !esNum(val) ? 'ok' : val < 40 ? 'bad' : val < 60 ? 'warn' : 'ok'; }
+function chipLogro(val, texto) {
+  var c = !esNum(val) ? '' : val < 40 ? 'bad' : val < 60 ? 'warn' : 'ok';
+  return el('span', { class: 'chip tabular ' + c, text: texto || pct(val) });
+}
+function chipSig(val) {
+  if (!val) return null;
+  var cls = val === 'más alto' ? 'good' : val === 'más bajo' ? 'bad' : '';
+  return el('span', { class: 'chip ' + cls, text: val });
+}
+function selector(label, opts, val, onChange, todo) {
+  var s = el('select', { onchange: function () { onChange(s.value); } });
+  if (todo !== undefined) s.appendChild(el('option', { value: '', text: todo }));
+  opts.forEach(function (o) {
+    var pair = Array.isArray(o) ? o : [o, o];
+    s.appendChild(el('option', { value: pair[0], text: pair[1] }));
+  });
+  s.value = val;
+  return el('label', { class: 'campo' }, label, s);
+}
+function barraApilada(n, chica, etq) {
+  if (!n) return el('p', { class: 'nota', text: 'Este informe no entrega distribución por niveles de logro.' });
+  var k = etq || [['I', 'Nivel I'], ['II', 'Nivel II'], ['III', 'Nivel III']];
+  var c = ['l1', 'l2', 'l3'];
+  var bar = el('div', { class: 'apilada' + (chica ? ' sm' : ''), role: 'img',
+    'aria-label': k.map(function (p) { return p[1] + ' ' + pct(n[p[0]]); }).join(', ') });
+  k.forEach(function (p, i) {
+    var v = n[p[0]] || 0;
+    if (v > 0) {
+      var seg = el('i', { class: c[i] });
+      seg.style.flex = v + ' 1 0';
+      bar.appendChild(seg);
+    }
+  });
+  return bar;
+}
+function leyendaNiveles(n, etq) {
+  if (!n) return null;
+  var k = etq || [['I', 'Nivel I'], ['II', 'Nivel II'], ['III', 'Nivel III']];
+  var c = ['l1', 'l2', 'l3'];
+  return el('ul', { class: 'leyenda' }, k.map(function (p, i) {
+    return el('li', null, el('i', { class: 'sw ' + c[i], 'aria-hidden': 'true' }), p[1] + ': ' + pct(n[p[0]]));
+  }));
+}
+
+/* ---------- Tooltip ---------- */
+var tipEl = document.getElementById('tooltip');
+function showTip(ev, titulo, lineas) {
+  vaciar(tipEl);
+  tipEl.appendChild(el('strong', { text: titulo }));
+  (lineas || []).filter(Boolean).forEach(function (l) { tipEl.appendChild(el('div', { text: l })); });
+  tipEl.hidden = false;
+  moveTip(ev);
+}
+function moveTip(ev) {
+  if (tipEl.hidden) return;
+  var x = (ev.clientX || 0) + 14, y = (ev.clientY || 0) + 14;
+  var r = tipEl.getBoundingClientRect();
+  if (x + r.width > window.innerWidth - 10) x = Math.max(8, (ev.clientX || 0) - r.width - 14);
+  if (y + r.height > window.innerHeight - 10) y = Math.max(8, (ev.clientY || 0) - r.height - 14);
+  tipEl.style.left = x + 'px';
+  tipEl.style.top = y + 'px';
+}
+function hideTip() { tipEl.hidden = true; }
+function bindTip(node, titulo, lineas) {
+  node.addEventListener('mouseenter', function (e) { showTip(e, titulo, lineas); });
+  node.addEventListener('mousemove', moveTip);
+  node.addEventListener('mouseleave', hideTip);
+  node.addEventListener('focus', function (e) {
+    var r = node.getBoundingClientRect();
+    showTip({ clientX: r.left + r.width / 2, clientY: r.top }, titulo, lineas);
+  });
+  node.addEventListener('blur', hideTip);
+}
+
+/* ---------- Header & Nav ---------- */
+function actualizarSubMeta() {
+  var partes = [];
+  if (META.simce_anio) partes.push('SIMCE ' + META.simce_anio);
+  if (META.dia_anio) partes.push('DIA ' + (META.dia_periodo ? META.dia_periodo.charAt(0).toUpperCase() + META.dia_periodo.slice(1) + ' ' : '') + META.dia_anio);
+  if (META.totales && META.totales.dia_informes) partes.push(META.totales.dia_informes + ' informes DIA');
+  document.getElementById('sub-meta').textContent = 'Colegio Marina de Chile' + (partes.length ? ' · ' + partes.join(' · ') : '');
+}
+(function initHeader() {
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
+    b.addEventListener('click', function () { ir(b.getAttribute('data-tab')); });
+  });
+  document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
+  document.getElementById('btn-csv').addEventListener('click', exportarCsv);
+})();
+
+function ir(tab) {
+  S.tab = tab;
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
+    b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === tab));
+  });
+  render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function render() {
+  hideTip();
+  var app = vaciar(document.getElementById('app'));
+  if (S.tab === 'panorama') renderPanorama(app);
+  else if (S.tab === 'simce') renderSimce(app);
+  else if (S.tab === 'dia') renderDia(app);
+  else if (S.tab === 'prioridades') renderPrioridades(app);
+  else if (S.tab === 'mapa') renderMapa(app);
+
+  var fecha = META.generado ? new Date(META.generado).toLocaleString('es-CL', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  var pieTexto = META.publico
+    ? 'Resultados institucionales agregados por curso (SIMCE y DIA) — sin nombres ni datos individuales de estudiantes.'
+    : 'Panel privado local — no contiene nombres ni resultados individuales de estudiantes. Fuera del repositorio público.';
+  app.appendChild(el('footer', { class: 'priv-foot' },
+    el('span', { text: pieTexto }),
+    el('span', { text: (META.simce_fuente ? META.simce_fuente + ' · ' : '') + (fecha ? 'Generado ' + fecha : '') })
+  ));
+}
+
+function exportarCsv() {
+  var rows = filtrarPrioridades();
+  if (!rows.length) rows = PRI.filter(function (p) { return esNum(p.logro) && p.logro < 50; });
+  var esc = function (v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    return /[",;\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  var header = ['Ciclo','Curso','Asignatura','OA','Eje','Logro DIA %','Preguntas','Secciones','Estándares SIMCE','Materiales Drive','Bloques Locales','Sin Recurso','Descripción OA'];
+  var lines = [header.map(esc).join(';')];
+  rows.forEach(function (p) {
+    var sec = (p.secciones || []).map(function (s) { return s.letra + ':' + (esNum(s.logro) ? s.logro + '%' : '-'); }).join(' | ');
+    var stds = (p.estandares || []).map(function (e) { return e.codigo + ' (' + e.vinculo + ')'; }).join(' | ');
+    lines.push([p.ciclo, p.curso, p.asignatura, p.oa, p.eje, esNum(p.logro) ? p.logro : '', p.preguntas_max, sec, stds, p.materiales_n, p.bloques_n, p.sin_recurso ? 'Sí' : 'No', p.desc].map(esc).join(';'));
+  });
+  var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = el('a', { href: url, download: 'prioridades-oa-dia-simce.csv' });
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+/* ---------- 1. PANORAMA ---------- */
+function renderPanorama(cont) {
+  var t = META.totales || {};
+  var adecList = SIMCE.filter(function (s) { return s.niveles && esNum(s.niveles.adecuado); }).map(function (s) { return s.niveles.adecuado; });
+  var minAd = adecList.length ? Math.min.apply(null, adecList) : null;
+  var maxAd = adecList.length ? Math.max.apply(null, adecList) : null;
+  var masAlto = SIMCE.filter(function (s) { return s.vs_nacional === 'más alto'; }).length;
+  var similar = SIMCE.filter(function (s) { return s.vs_nacional === 'similar'; }).length;
+  var masBajo = SIMCE.filter(function (s) { return s.vs_nacional === 'más bajo'; }).length;
+
+  cont.appendChild(el('div', { class: 'kpis' },
+    el('div', { class: 'kpi' },
+      el('span', { class: 'etq', text: 'SIMCE ' + (META.simce_anio || '') + ' · % Adecuado' }),
+      el('span', { class: 'val', text: minAd !== null ? num(minAd) + '% – ' + num(maxAd) + '%' : '—' }),
+      el('span', { class: 'det', text: 'Vs Nacional: ' + masAlto + ' más alto · ' + similar + ' similar · ' + masBajo + ' más bajo' })),
+    el('div', { class: 'kpi' },
+      el('span', { class: 'etq', text: 'Cobertura DIA ' + (META.dia_anio || '') }),
+      el('span', { class: 'val', text: (t.dia_informes || 0) + ' informes' }),
+      el('span', { class: 'det', text: (t.dia_secciones || 0) + ' secciones · ' + (t.dia_cursos || 0) + ' cursos · ' + (t.dia_preguntas || 0).toLocaleString('es-CL') + ' ítems' })),
+    el('div', { class: 'kpi alerta' },
+      el('span', { class: 'etq', text: 'Focos críticos (OA < 50%)' }),
+      el('span', { class: 'val', text: (t.oa_criticos_50 || 0) + ' de ' + (t.oa_unicos || 0) + ' OA' }),
+      el('span', { class: 'det', text: (t.oa_criticos_sin_recurso || 0) + ' sin material ni bloques en el banco' })),
+    el('div', { class: 'kpi' },
+      el('span', { class: 'etq', text: 'Movilidad Diagnóstico → Cierre' }),
+      el('span', { class: 'val', text: esNum(t.avanza_mediana) ? pct(t.avanza_mediana) : '—' }),
+      el('span', { class: 'det', text: 'Mediana % que avanza de nivel (' + (t.avanza_cursos_n || 0) + ' informes con dato)' }))
+  ));
+
+  var range = el('input', { type: 'range', min: 5, max: 90, step: 1, value: S.metaAdecuado, 'aria-label': 'Meta institucional porcentaje en nivel Adecuado' });
+  var inp = el('input', { type: 'number', min: 5, max: 90, step: 1, value: S.metaAdecuado, 'aria-label': 'Meta porcentaje Adecuado' });
+  var setMeta = function (raw) {
+    var v = Math.max(5, Math.min(90, parseInt(raw, 10) || 30));
+    S.metaAdecuado = v;
+    range.value = v;
+    inp.value = v;
+    try { localStorage.setItem(STORE_META, String(v)); } catch (e) {}
+    var slot = document.getElementById('pano-niveles-wrap');
+    if (slot) { vaciar(slot); slot.appendChild(graficoSimceNiveles(SIMCE, S.metaAdecuado)); }
+  };
+  range.addEventListener('input', function () { setMeta(range.value); });
+  inp.addEventListener('change', function () { setMeta(inp.value); });
+
+  cont.appendChild(el('div', { class: 'meta-bar no-print' },
+    el('strong', { text: 'Meta % en nivel Adecuado:' }),
+    range, inp, el('span', { class: 'nota', text: '% (referencia editable; traza la línea punteada en los gráficos de niveles SIMCE).' })
+  ));
+
+  var slotNiv = el('div', { id: 'pano-niveles-wrap', class: 'chart-wrap' }, graficoSimceNiveles(SIMCE, S.metaAdecuado));
+  cont.appendChild(el('div', { class: 'grid-2' },
+    el('section', { class: 'card' },
+      el('div', { class: 'card-head' },
+        el('div', null, el('h2', { text: 'SIMCE ' + (META.simce_anio || '') + ' vs Nacional, GSE y Dependencia' }),
+          el('p', { class: 'nota', text: 'Barras: puntaje del colegio. Marcadores: promedios oficiales de comparación.' }))),
+      el('div', { class: 'chart-wrap' }, graficoSimceComparativo(SIMCE)),
+      el('ul', { class: 'leyenda' },
+        el('li', null, el('i', { class: 'sw', style: 'background:#1f3fd6' }), 'Colegio'),
+        el('li', null, el('i', { class: 'sw', style: 'background:#0e1a4a;border-radius:99px' }), 'Nacional'),
+        el('li', null, el('i', { class: 'sw', style: 'background:#d97706;transform:rotate(45deg);width:9px;height:9px' }), 'Mismo GSE'),
+        el('li', null, el('i', { class: 'sw', style: 'background:#64748b;width:4px;height:12px' }), 'Dependencia'))),
+    el('section', { class: 'card' },
+      el('div', { class: 'card-head' },
+        el('div', null, el('h2', { text: 'Distribución de Niveles SIMCE ' + (META.simce_anio || '') }),
+          el('p', { class: 'nota', text: 'Porcentaje en Insuficiente, Elemental y Adecuado frente a la meta fijada.' }))),
+      slotNiv,
+      el('ul', { class: 'leyenda' },
+        el('li', null, el('i', { class: 'sw l3' }), 'Adecuado'),
+        el('li', null, el('i', { class: 'sw l2' }), 'Elemental'),
+        el('li', null, el('i', { class: 'sw l1' }), 'Insuficiente'),
+        el('li', null, el('i', { class: 'sw meta' }), 'Meta % Adecuado')))
+  ));
+
+  cont.appendChild(el('div', { class: 'nota-metodo' },
+    el('strong', { text: 'Nota metodológica DIA:' }),
+    el('span', { text: 'Cada curso se analiza de forma independiente; el DIA es formativo y no compara paralelos ni arma rankings.' })));
+
+  var gridCiclos = el('div', { class: 'grid-3' });
+  var hitoCurso = { '1° Ciclo': '4° Básico', '2° Ciclo': '8° Básico', 'Enseñanza Media': '2° Medio' };
+  ORDEN_CICLOS.forEach(function (ciclo) {
+    var sims = SIMCE.filter(function (s) { return s.ciclo === ciclo; });
+    var filas = MATRIZ.filter(function (m) { return m.ciclo === ciclo; });
+    var box = el('section', { class: 'ciclo-box' },
+      el('div', { class: 'card-head', style: 'margin-bottom:2px' },
+        el('div', null, el('h3', { text: ciclo }), el('p', { class: 'nota', text: 'Hito SIMCE: ' + hitoCurso[ciclo] }))));
+    if (sims.length) {
+      box.appendChild(el('div', { class: 'ciclo-hito' },
+        el('div', { class: 'tit', text: 'SIMCE ' + (META.simce_anio || '') + ' · ' + hitoCurso[ciclo] }),
+        sims.map(function (s) {
+          return el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;padding:2px 0' },
+            el('span', null, el('strong', { text: s.asignatura + ': ' }), el('span', { class: 'tabular', text: num(s.puntaje, 0) + ' pts' }),
+              s.niveles ? ' · Ad. ' + pct(s.niveles.adecuado) : ' · sin niveles'),
+            chipSig(s.vs_nacional));
+        })));
+    }
+    if (filas.length) {
+      var ul = el('ul', { class: 'ciclo-list' });
+      filas.forEach(function (m) {
+        var btn = el('button', { type: 'button', class: 'ciclo-row', onclick: function () {
+          S.diaCiclo = m.ciclo; S.diaCurso = m.curso; S.diaAsig = m.asignatura; S.diaLetra = ''; S.diaVista = 'tarjetas'; ir('dia');
+        } },
+          el('span', { class: 'lbl', text: m.curso + ' · ' + (ASIG_CORTA[m.asignatura] || m.asignatura) }),
+          el('span', { class: 'sub-n', text: m.oa_criticos_50 ? m.oa_criticos_50 + ' OA <50%' : '0 OA <50%' }),
+          chipLogro(m.logro_promedio));
+        ul.appendChild(el('li', null, btn));
+      });
+      box.appendChild(el('div', { class: 'nota', style: 'font-weight:650' }, 'DIA Cierre ' + (META.dia_anio || '') + ' (clic para abrir curso)'));
+      box.appendChild(ul);
+    } else {
+      box.appendChild(el('p', { class: 'vacio', text: 'Sin informes DIA en este ciclo.' }));
+    }
+    gridCiclos.appendChild(box);
+  });
+  cont.appendChild(el('section', { class: 'card' },
+    el('div', { class: 'card-head' }, el('h2', { text: 'Mapa por Ciclo: Hito SIMCE y Estado DIA' })),
+    gridCiclos));
+}
+
+function graficoSimceComparativo(lista) {
+  if (!lista.length) return el('p', { class: 'vacio', text: 'Sin resultados SIMCE.' });
+  var W = 600, rowH = 44, padT = 18, padB = 30, padL = 162, padR = 76;
+  var H = padT + lista.length * rowH + padB;
+  var minV = 200, maxV = 305;
+  var vals = [];
+  lista.forEach(function (s) { [s.puntaje, s.nacional, s.gse, s.dependencia].forEach(function (v) { if (esNum(v)) vals.push(v); }); });
+  if (vals.length) { minV = Math.floor((Math.min.apply(null, vals) - 12) / 10) * 10; maxV = Math.ceil((Math.max.apply(null, vals) + 12) / 10) * 10; }
+  var x = function (v) { return padL + ((v - minV) / (maxV - minV)) * (W - padL - padR); };
+  var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Comparación de puntajes SIMCE con promedios Nacional, GSE y Dependencia' });
+
+  for (var tk = minV; tk <= maxV; tk += 20) {
+    var gx = x(tk);
+    svg.appendChild(svgEl('line', { x1: gx, y1: padT - 4, x2: gx, y2: H - padB, stroke: '#e5eaff', 'stroke-width': 1 }));
+    svg.appendChild(svgEl('text', { x: gx, y: H - padB + 15, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#52608f', text: tk }));
+  }
+
+  lista.forEach(function (s, i) {
+    var cy = padT + i * rowH + rowH / 2;
+    svg.appendChild(svgEl('text', { x: padL - 10, y: cy + 4, 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 650, fill: '#0e1a4a', text: s.curso + ' · ' + s.asignatura }));
+    var bg = svgEl('rect', { x: padL, y: cy - 10, width: W - padL - padR, height: 20, rx: 4, fill: '#f3f5ff' });
+    svg.appendChild(bg);
+    if (esNum(s.puntaje)) {
+      var bx = Math.max(4, x(s.puntaje) - padL);
+      var col = s.vs_nacional === 'más bajo' ? '#c83232' : s.vs_nacional === 'más alto' ? '#0d6542' : '#1f3fd6';
+      var bar = svgEl('rect', { x: padL, y: cy - 9, width: bx, height: 18, rx: 4, fill: col, 'fill-opacity': 0.88 });
+      bindTip(bar, s.curso + ' · ' + s.asignatura, [
+        'Colegio: ' + num(s.puntaje, 0) + ' pts (' + (s.vs_nacional || '—') + ' vs Nacional)',
+        esNum(s.nacional) ? 'Nacional: ' + num(s.nacional, 0) + ' pts' : '',
+        esNum(s.gse) ? 'Mismo GSE: ' + num(s.gse, 0) + ' pts (' + (s.vs_gse || '—') + ')' : '',
+        esNum(s.dependencia) ? 'Dependencia: ' + num(s.dependencia, 0) + ' pts' : ''
+      ]);
+      svg.appendChild(bar);
+      svg.appendChild(svgEl('text', { x: W - padR + 8, y: cy + 4, 'font-size': 12, 'font-weight': 750, fill: '#0e1a4a', text: num(s.puntaje, 0) + ' pts' }));
+    }
+    if (esNum(s.dependencia)) {
+      var dx = x(s.dependencia);
+      var dMk = svgEl('line', { x1: dx, y1: cy - 13, x2: dx, y2: cy + 13, stroke: '#64748b', 'stroke-width': 2.5 });
+      bindTip(dMk, s.curso + ' · Dependencia', [num(s.dependencia, 0) + ' pts']);
+      svg.appendChild(dMk);
+    }
+    if (esNum(s.gse)) {
+      var gx2 = x(s.gse);
+      var gMk = svgEl('polygon', { points: gx2 + ',' + (cy - 6) + ' ' + (gx2 + 6) + ',' + cy + ' ' + gx2 + ',' + (cy + 6) + ' ' + (gx2 - 6) + ',' + cy, fill: '#d97706', stroke: '#fff', 'stroke-width': 1 });
+      bindTip(gMk, s.curso + ' · Mismo GSE', [num(s.gse, 0) + ' pts (' + (s.vs_gse || '') + ')']);
+      svg.appendChild(gMk);
+    }
+    if (esNum(s.nacional)) {
+      var nx = x(s.nacional);
+      var nMk = svgEl('circle', { cx: nx, cy: cy, r: 5, fill: '#0e1a4a', stroke: '#fff', 'stroke-width': 1.5 });
+      bindTip(nMk, s.curso + ' · Nacional', [num(s.nacional, 0) + ' pts (' + (s.vs_nacional || '') + ')']);
+      svg.appendChild(nMk);
+    }
+  });
+  return svg;
+}
+
+function graficoSimceNiveles(lista, metaPct) {
+  if (!lista.length) return el('p', { class: 'vacio', text: 'Sin resultados SIMCE.' });
+  var W = 600, rowH = 44, padT = 22, padB = 30, padL = 162, padR = 88;
+  var H = padT + lista.length * rowH + padB;
+  var bw = W - padL - padR;
+  var x = function (p) { return padL + (Math.max(0, Math.min(100, p)) / 100) * bw; };
+  var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Distribución porcentual de niveles SIMCE frente a meta institucional' });
+
+  [0, 25, 50, 75, 100].forEach(function (tk) {
+    svg.appendChild(svgEl('text', { x: x(tk), y: H - padB + 15, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#52608f', text: tk + '%' }));
+  });
+  lista.forEach(function (s, i) {
+    var cy = padT + i * rowH + rowH / 2;
+    svg.appendChild(svgEl('text', { x: padL - 10, y: cy + 4, 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 650, fill: '#0e1a4a', text: s.curso + ' · ' + s.asignatura }));
+    if (!s.niveles) {
+      svg.appendChild(svgEl('rect', { x: padL, y: cy - 10, width: bw, height: 20, rx: 4, fill: '#f3f5ff', stroke: '#d9e1ff', 'stroke-dasharray': '4 3' }));
+      svg.appendChild(svgEl('text', { x: padL + bw / 2, y: cy + 4, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#52608f', text: 'Sin Estándares de Aprendizaje vigentes' }));
+      svg.appendChild(svgEl('text', { x: W - padR + 8, y: cy + 4, 'font-size': 11, fill: '#52608f', text: 'N/A' }));
+      return;
+    }
+    var curX = padL;
+    var parts = [
+      ['Adecuado', s.niveles.adecuado, '#0e1a4a'],
+      ['Elemental', s.niveles.elemental, '#4262ea'],
+      ['Insuficiente', s.niveles.insuficiente, '#d97706']
+    ];
+    parts.forEach(function (p) {
+      var w = (p[1] / 100) * bw;
+      if (w <= 0) return;
+      var r = svgEl('rect', { x: curX, y: cy - 10, width: w, height: 20, fill: p[2] });
+      bindTip(r, s.curso + ' · ' + s.asignatura, [p[0] + ': ' + pct(p[1]), 'Meta Adecuado: ' + pct(metaPct)]);
+      svg.appendChild(r);
+      if (w >= 34) {
+        svg.appendChild(svgEl('text', { x: curX + w / 2, y: cy + 4, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#fff', text: num(p[1], 1) + '%' }));
+      }
+      curX += w;
+    });
+    var diff = s.niveles.adecuado - metaPct;
+    svg.appendChild(svgEl('text', { x: W - padR + 8, y: cy + 4, 'font-size': 11, 'font-weight': 700, fill: diff >= 0 ? '#0d6542' : '#a81c1c',
+      text: diff >= 0 ? '+' + num(diff, 1) + ' pp' : num(diff, 1) + ' pp' }));
+  });
+  var mx = x(metaPct);
+  svg.appendChild(svgEl('line', { x1: mx, y1: padT - 4, x2: mx, y2: H - padB, stroke: '#b91c1c', 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+  svg.appendChild(svgEl('text', { x: mx, y: padT - 8, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 750, fill: '#b91c1c', text: 'Meta ' + metaPct + '%' }));
+  return svg;
+}
+
+/* ---------- 2. SIMCE HISTÓRICO Y EJES ---------- */
+function renderSimce(cont) {
+  if (!SIMCE.length) {
+    cont.appendChild(el('p', { class: 'vacio', text: 'No hay resultados SIMCE cargados.' }));
+    return;
+  }
+  var pills = el('div', { class: 'pill-row', style: 'margin-bottom:14px' });
+  SIMCE.forEach(function (s, i) {
+    pills.appendChild(el('button', { type: 'button', class: 'pill-btn', 'aria-pressed': String(!S.simceComparar && S.simceIdx === i),
+      onclick: function () { S.simceComparar = false; S.simceIdx = i; render(); } },
+      s.curso + ' ' + s.asignatura,
+      el('small', { text: s.niveles ? pct(s.niveles.adecuado) : num(s.puntaje, 0) + 'p' })));
+  });
+  pills.appendChild(el('button', { type: 'button', class: 'pill-btn', 'aria-pressed': String(S.simceComparar),
+    onclick: function () { S.simceComparar = !S.simceComparar; render(); } }, 'Comparar las ' + SIMCE.length));
+  cont.appendChild(pills);
+
+  if (S.simceComparar) {
+    var grid = el('div', { class: 'grid-simce-cmp' });
+    SIMCE.forEach(function (s, i) {
+      grid.appendChild(el('article', { class: 'card', style: 'margin:0' },
+        el('div', { class: 'card-head', style: 'margin-bottom:8px' },
+          el('div', null, el('h3', { text: s.curso + ' · ' + s.asignatura }), el('p', { class: 'nota', text: 'SIMCE ' + s.anio })),
+          chipSig(s.vs_nacional)),
+        el('div', { style: 'display:flex;align-items:baseline;gap:10px;margin-bottom:8px' },
+          el('strong', { style: 'font-size:24px;color:var(--navy-950)', class: 'tabular', text: num(s.puntaje, 0) + ' pts' }),
+          el('span', { class: 'nota', text: 'Nac. ' + num(s.nacional, 0) + ' · GSE ' + num(s.gse, 0) })),
+        s.niveles ? [barraApilada(s.niveles, false, [['insuficiente','Insuficiente'],['elemental','Elemental'],['adecuado','Adecuado']]),
+          leyendaNiveles(s.niveles, [['insuficiente','Insuficiente'],['elemental','Elemental'],['adecuado','Adecuado']])]
+          : el('p', { class: 'nota', text: s.nota || 'Sin estándares vigentes.' }),
+        el('div', { style: 'margin-top:8px' }, el('button', { type: 'button', class: 'btn sm', onclick: function () { S.simceComparar = false; S.simceIdx = i; render(); } }, 'Ver trayectoria y ejes'))
+      ));
+    });
+    cont.appendChild(grid);
+    return;
+  }
+
+  var r = SIMCE[Math.min(S.simceIdx, SIMCE.length - 1)];
+  var deltaTxt = function (ref) {
+    if (!esNum(r.puntaje) || !esNum(ref)) return '';
+    var d = Math.round(r.puntaje - ref);
+    return d === 0 ? 'Igual al referente' : (d > 0 ? '+' : '') + d + ' pts colegio vs referente';
+  };
+  cont.appendChild(el('section', { class: 'card' },
+    el('div', { class: 'card-head' },
+      el('div', null, el('h2', { text: r.curso + ' · ' + r.asignatura + ' (SIMCE ' + r.anio + ')' }),
+        el('p', { class: 'nota', text: r.nota || (r.vs_anterior ? 'Vs medición anterior: ' + r.vs_anterior : '') })),
+      el('div', { class: 'seg', role: 'group', 'aria-label': 'Modo de gráfico histórico' },
+        el('button', { type: 'button', 'aria-pressed': String(S.simceModo === 'puntaje'), onclick: function () { S.simceModo = 'puntaje'; render(); } }, 'Puntaje 2016–' + r.anio),
+        el('button', { type: 'button', 'aria-pressed': String(S.simceModo === 'niveles'), onclick: function () { S.simceModo = 'niveles'; render(); } }, 'Niveles %'))),
+    el('div', { class: 'score-strip' },
+      el('div', { class: 'score-tile main' }, el('div', { class: 'k', text: 'Puntaje Colegio' }), el('div', { class: 'v', text: num(r.puntaje, 0) }), el('div', { class: 'd', text: 'Anterior: ' + (r.vs_anterior || '—') })),
+      el('div', { class: 'score-tile' }, el('div', { class: 'k', text: 'Promedio Nacional' }), el('div', { class: 'v', text: num(r.nacional, 0) }), el('div', { class: 'd', text: deltaTxt(r.nacional) + (r.vs_nacional ? ' · ' + r.vs_nacional : '') })),
+      el('div', { class: 'score-tile' }, el('div', { class: 'k', text: 'Mismo GSE' }), el('div', { class: 'v', text: num(r.gse, 0) }), el('div', { class: 'd', text: deltaTxt(r.gse) + (r.vs_gse ? ' · ' + r.vs_gse : '') })),
+      el('div', { class: 'score-tile' }, el('div', { class: 'k', text: 'Misma Dependencia' }), el('div', { class: 'v', text: num(r.dependencia, 0) }), el('div', { class: 'd', text: deltaTxt(r.dependencia) }))),
+    el('div', { class: 'chart-wrap' }, S.simceModo === 'puntaje' ? graficoHistoriaPuntaje(r) : graficoHistoriaNiveles(r, S.metaAdecuado)),
+    el('ul', { class: 'leyenda' }, S.simceModo === 'puntaje'
+      ? [el('li', null, el('i', { class: 'sw', style: 'background:#1f3fd6' }), 'Colegio'),
+         el('li', null, el('i', { class: 'sw nac' }), 'Nacional'),
+         el('li', null, el('i', { class: 'sw', style: 'background:#fff;border:2px solid #1f3fd6;border-radius:99px' }), 'Año no representativo'),
+         el('li', null, el('i', { class: 'sw', style: 'width:14px;height:0;border-top:2px dotted #94a3b8;border-radius:0' }), 'Año sin puntaje informado')]
+      : [el('li', null, el('i', { class: 'sw l3' }), 'Adecuado'),
+         el('li', null, el('i', { class: 'sw l2' }), 'Elemental'),
+         el('li', null, el('i', { class: 'sw l1' }), 'Insuficiente'),
+         el('li', null, el('i', { class: 'sw meta' }), 'Meta ' + S.metaAdecuado + '%')])
+  ));
+
+  // Ejes 0-10
+  var ejesGrid = el('div', { class: 'ejes-grid' });
+  (r.ejes || []).forEach(function (ej) {
+    var bajo = esNum(ej.valor) && ej.valor <= 4;
+    var hist = (ej.historia || []);
+    ejesGrid.appendChild(el('div', { class: 'eje-card' + (bajo ? ' bajo' : '') },
+      el('div', { class: 'eje-nom', text: ej.eje }),
+      el('div', { style: 'display:flex;align-items:baseline;justify-content:space-between;gap:6px' },
+        el('span', { class: 'eje-val', style: bajo ? 'color:#a05a00' : 'color:var(--navy-900)', text: esNum(ej.valor) ? num(ej.valor, 0) + ' / 10' : '—' }),
+        bajo ? el('span', { class: 'chip warn', text: 'Foco' }) : null),
+      hist.length ? el('div', { class: 'mini-bars' }, hist.map(function (h) {
+        var b = el('i', { class: h.valor <= 4 ? 'bajo' : '' });
+        b.style.height = Math.max(4, (h.valor / 10) * 30) + 'px';
+        return el('div', { class: 'mini-bar-col' }, b, el('span', { text: String(h.anio).slice(2) }));
+      })) : null));
+  });
+  cont.appendChild(el('section', { class: 'card' },
+    el('div', { class: 'card-head' }, el('div', null, el('h2', { text: 'Ejes del informe SIMCE (escala 0 a 10)' }),
+      el('p', { class: 'nota', text: 'Se resaltan en ámbar los ejes con puntaje 4/10 o inferior.' }))),
+    r.ejes && r.ejes.length ? ejesGrid : el('p', { class: 'vacio', text: 'Sin desglose de ejes.' })));
+
+  // Puente SIMCE -> DIA
+  var matchingDia = DIA.filter(function (d) { return d.curso === r.curso && d.asignatura === r.asignatura_dia; });
+  cont.appendChild(el('section', { class: 'card' },
+    el('div', { class: 'card-head' },
+      el('div', null, el('h2', { text: 'Puente con DIA Cierre ' + (META.dia_anio || '') + ' (' + r.curso + ' · ' + r.asignatura_dia + ')' }),
+        el('p', { class: 'nota', text: 'Cada sección se lee por separado para identificar OA concretos a reforzar sin comparar paralelos.' }))),
+    matchingDia.length ? el('div', { class: 'grid-cards' }, matchingDia.map(function (d) {
+      var deb = d.oa.filter(function (o) { return esNum(o.logro); }).sort(function (a, b) { return a.logro - b.logro; }).slice(0, 4);
+      return el('div', { class: 'dia-card' },
+        el('div', { class: 'dia-card-head' },
+          el('div', null, el('h3', { text: d.curso + ' ' + d.letra }), el('div', { class: 'asig-sub', text: d.asignatura + (esNum(d.estudiantes) ? ' · ' + d.estudiantes + ' est.' : '') })),
+          esNum(d.avanza) ? el('span', { class: 'chip ok', text: 'Avanza ' + pct(d.avanza) }) : null),
+        barraApilada(d.niveles),
+        leyendaNiveles(d.niveles),
+        deb.length ? el('div', null, el('div', { class: 'nota', style: 'font-weight:650;margin-bottom:4px' }, 'OA con menor logro en esta sección:'),
+          el('div', { class: 'dia-oa-mini' }, deb.map(function (o) { return chipLogro(o.logro, o.oa + ' ' + num(o.logro, 0) + '%'); }))) : null,
+        el('div', { class: 'dia-card-foot' },
+          el('span', { class: 'nota', text: 'Logro medio ítems: ' + pct(d.logro_promedio) }),
+          el('button', { type: 'button', class: 'btn sm primario', onclick: function () { S.diaVista = 'detalle'; S.diaSelId = d.id; ir('dia'); } }, 'Explorar OA y preguntas')));
+    })) : el('p', { class: 'vacio', text: 'No hay informes DIA de ' + r.curso + ' ' + r.asignatura_dia + ' cargados.' })));
+}
+
+function graficoHistoriaPuntaje(r) {
+  var hist = (r.historia || []);
+  if (!hist.length) return el('p', { class: 'vacio', text: 'Sin serie histórica.' });
+  var W = 760, H = 250, padL = 52, padR = 26, padT = 22, padB = 34;
+  var vals = [];
+  hist.forEach(function (h) { if (esNum(h.puntaje)) vals.push(h.puntaje); if (esNum(h.nacional)) vals.push(h.nacional); });
+  if (!vals.length) return el('p', { class: 'vacio', text: 'Sin puntajes históricos disponibles.' });
+  var minV = Math.floor((Math.min.apply(null, vals) - 10) / 10) * 10;
+  var maxV = Math.ceil((Math.max.apply(null, vals) + 10) / 10) * 10;
+  var x = function (i) { return hist.length === 1 ? (padL + W - padR) / 2 : padL + (i / (hist.length - 1)) * (W - padL - padR); };
+  var y = function (v) { return padT + (1 - (v - minV) / (maxV - minV)) * (H - padT - padB); };
+  var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Evolución histórica de puntaje SIMCE frente al Nacional' });
+
+  for (var tk = minV; tk <= maxV; tk += 15) {
+    var gy = y(tk);
+    svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, stroke: '#e8edff', 'stroke-width': 1 }));
+    svg.appendChild(svgEl('text', { x: padL - 8, y: gy + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#52608f', text: tk }));
+  }
+
+  var trazarSerie = function (campo, color, dash) {
+    var prev = null;
+    hist.forEach(function (h, i) {
+      if (!esNum(h[campo])) return;
+      var cx = x(i), cy = y(h[campo]);
+      if (prev) {
+        var salto = (i - prev.i) > 1;
+        svg.appendChild(svgEl('line', {
+          x1: prev.x, y1: prev.y, x2: cx, y2: cy, stroke: color,
+          'stroke-width': dash ? 2 : 2.8,
+          'stroke-dasharray': salto ? '3 5' : (dash ? '6 4' : '')
+        }));
+      }
+      prev = { x: cx, y: cy, i: i };
+    });
+  };
+  trazarSerie('nacional', '#64748b', true);
+  trazarSerie('puntaje', '#1f3fd6', false);
+
+  hist.forEach(function (h, i) {
+    var cx = x(i);
+    svg.appendChild(svgEl('text', { x: cx, y: H - padB + 16, 'text-anchor': 'middle', 'font-size': 11, fill: '#34426f', 'font-weight': 600, text: h.anio }));
+    if (esNum(h.nacional)) {
+      var nc = svgEl('circle', { cx: cx, cy: y(h.nacional), r: 3.5, fill: '#64748b' });
+      bindTip(nc, 'SIMCE ' + h.anio + ' · Nacional', [num(h.nacional, 0) + ' pts']);
+      svg.appendChild(nc);
+    }
+    if (esNum(h.puntaje)) {
+      var cy = y(h.puntaje);
+      var mk = svgEl('circle', {
+        cx: cx, cy: cy, r: 6,
+        fill: h.no_representativo ? '#fff' : '#1f3fd6',
+        stroke: '#1f3fd6', 'stroke-width': 2.5
+      });
+      bindTip(mk, 'SIMCE ' + h.anio + ' · Colegio', [
+        'Puntaje: ' + num(h.puntaje, 0) + ' pts',
+        esNum(h.nacional) ? 'Nacional: ' + num(h.nacional, 0) + ' pts' : '',
+        esNum(h.adecuado) ? 'Nivel Adecuado: ' + pct(h.adecuado) : '',
+        h.no_representativo ? 'Nota: resultado no representativo (baja cobertura).' : ''
+      ]);
+      svg.appendChild(mk);
+      svg.appendChild(svgEl('text', { x: cx, y: cy - 11, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 750, fill: '#0e1a4a', text: num(h.puntaje, 0) }));
+    } else {
+      svg.appendChild(svgEl('text', { x: cx, y: padT + 14, 'text-anchor': 'middle', 'font-size': 10, fill: '#64748b', text: 's/p' }));
+    }
+  });
+  return svg;
+}
+
+function graficoHistoriaNiveles(r, metaPct) {
+  var hist = (r.historia || []).filter(function (h) { return esNum(h.adecuado) || esNum(h.elemental) || esNum(h.insuficiente); });
+  if (!hist.length) return el('p', { class: 'vacio', text: 'Esta prueba no informa distribución histórica por niveles.' });
+  var W = 760, H = 250, padL = 46, padR = 24, padT = 20, padB = 34;
+  var bw = Math.min(62, (W - padL - padR) / hist.length * 0.62);
+  var x = function (i) { return padL + ((i + 0.5) / hist.length) * (W - padL - padR); };
+  var y = function (p) { return padT + (1 - p / 100) * (H - padT - padB); };
+  var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Evolución histórica de niveles de aprendizaje SIMCE' });
+
+  [0, 25, 50, 75, 100].forEach(function (tk) {
+    svg.appendChild(svgEl('line', { x1: padL, y1: y(tk), x2: W - padR, y2: y(tk), stroke: '#e8edff', 'stroke-width': 1 }));
+    svg.appendChild(svgEl('text', { x: padL - 8, y: y(tk) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#52608f', text: tk + '%' }));
+  });
+  hist.forEach(function (h, i) {
+    var cx = x(i), yBot = y(0);
+    [['Adecuado', h.adecuado || 0, '#0e1a4a'], ['Elemental', h.elemental || 0, '#4262ea'], ['Insuficiente', h.insuficiente || 0, '#d97706']].forEach(function (seg) {
+      if (seg[1] <= 0) return;
+      var sh = (seg[1] / 100) * (H - padT - padB);
+      var rect = svgEl('rect', { x: cx - bw / 2, y: yBot - sh, width: bw, height: sh, fill: seg[2] });
+      bindTip(rect, 'SIMCE ' + h.anio, [seg[0] + ': ' + pct(seg[1]), h.no_representativo ? 'Resultado no representativo.' : '']);
+      svg.appendChild(rect);
+      if (sh >= 18) svg.appendChild(svgEl('text', { x: cx, y: yBot - sh / 2 + 4, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#fff', text: num(seg[1], 1) + '%' }));
+      yBot -= sh;
+    });
+    svg.appendChild(svgEl('text', { x: cx, y: H - padB + 16, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: '#34426f', text: h.anio + (h.no_representativo ? '*' : '') }));
+  });
+  var my = y(metaPct);
+  svg.appendChild(svgEl('line', { x1: padL, y1: my, x2: W - padR, y2: my, stroke: '#b91c1c', 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+  svg.appendChild(svgEl('text', { x: W - padR, y: my - 5, 'text-anchor': 'end', 'font-size': 10.5, 'font-weight': 700, fill: '#b91c1c', text: 'Meta ' + metaPct + '%' }));
+  return svg;
+}
+
+/* ---------- 3. DIA POR CURSO ---------- */
+function renderDia(cont) {
+  cont.appendChild(el('div', { class: 'nota-metodo' },
+    el('strong', { text: 'Uso formativo del DIA:' }),
+    el('span', { text: 'Cada curso se analiza de forma independiente; el DIA es formativo y no compara paralelos ni arma rankings. Ordenado siempre por nivel escolar y letra.' })));
+
+  if (!DIA.length) {
+    cont.appendChild(el('p', { class: 'vacio', text: 'No hay informes DIA cargados.' }));
+    return;
+  }
+
+  var headBar = el('div', { class: 'card-head' },
+    el('div', { class: 'seg', role: 'group', 'aria-label': 'Vista DIA' },
+      el('button', { type: 'button', 'aria-pressed': String(S.diaVista === 'tarjetas'), onclick: function () { S.diaVista = 'tarjetas'; render(); } }, 'Tarjetas por curso'),
+      el('button', { type: 'button', 'aria-pressed': String(S.diaVista === 'detalle'), onclick: function () { S.diaVista = 'detalle'; render(); } }, 'Detalle de un curso (OA y preguntas)')));
+  cont.appendChild(headBar);
+
+  if (S.diaVista === 'detalle') {
+    renderDiaDetalle(cont);
+    return;
+  }
+
+  var cursosOpts = unicos(DIA.filter(function (d) { return !S.diaCiclo || d.ciclo === S.diaCiclo; }).map(function (d) { return d.curso; })).sort(ordCurso);
+  var asigsOpts = unicos(DIA.filter(function (d) { return (!S.diaCiclo || d.ciclo === S.diaCiclo) && (!S.diaCurso || d.curso === S.diaCurso); }).map(function (d) { return d.asignatura; }));
+  var letrasOpts = unicos(DIA.filter(function (d) { return (!S.diaCurso || d.curso === S.diaCurso) && (!S.diaAsig || d.asignatura === S.diaAsig); }).map(function (d) { return d.letra; })).sort();
+
+  cont.appendChild(el('div', { class: 'filtros' },
+    selector('Ciclo', ORDEN_CICLOS, S.diaCiclo, function (v) { S.diaCiclo = v; S.diaCurso = ''; S.diaAsig = ''; S.diaLetra = ''; render(); }, 'Todos'),
+    selector('Curso', cursosOpts, S.diaCurso, function (v) { S.diaCurso = v; S.diaAsig = ''; S.diaLetra = ''; render(); }, 'Todos'),
+    selector('Asignatura', asigsOpts, S.diaAsig, function (v) { S.diaAsig = v; render(); }, 'Todas'),
+    selector('Sección', letrasOpts, S.diaLetra, function (v) { S.diaLetra = v; render(); }, 'Todas')));
+
+  var filtrados = DIA.filter(function (d) {
+    return (!S.diaCiclo || d.ciclo === S.diaCiclo) && (!S.diaCurso || d.curso === S.diaCurso) &&
+      (!S.diaAsig || d.asignatura === S.diaAsig) && (!S.diaLetra || d.letra === S.diaLetra);
+  });
+  cont.appendChild(el('p', { class: 'nota', style: 'margin-bottom:10px', text: 'Mostrando ' + filtrados.length + ' de ' + DIA.length + ' informes (orden curricular).' }));
+
+  if (!filtrados.length) {
+    cont.appendChild(el('p', { class: 'vacio', text: 'Ningún informe coincide con los filtros.' }));
+    return;
+  }
+
+  var grid = el('div', { class: 'grid-cards' });
+  filtrados.forEach(function (d) {
+    var deb = d.oa.filter(function (o) { return esNum(o.logro); }).sort(function (a, b) { return a.logro - b.logro || oaNum(a.oa) - oaNum(b.oa); }).slice(0, 3);
+    grid.appendChild(el('article', { class: 'dia-card' },
+      el('div', { class: 'dia-card-head' },
+        el('div', null, el('h3', { text: d.curso + ' ' + d.letra }),
+          el('div', { class: 'asig-sub', text: d.asignatura + (esNum(d.estudiantes) ? ' · ' + d.estudiantes + ' estudiantes' : '') })),
+        esNum(d.avanza) ? el('span', { class: 'chip ok', text: 'Avanza ' + pct(d.avanza) }) : el('span', { class: 'chip', text: 'Sin movilidad' })),
+      barraApilada(d.niveles),
+      leyendaNiveles(d.niveles),
+      d.ejes && d.ejes.length ? el('ul', { class: 'barras' }, d.ejes.map(function (ej) {
+        var fill = el('i', { class: sevClase(ej.logro) });
+        fill.style.width = (esNum(ej.logro) ? ej.logro : 0) + '%';
+        return el('li', null, el('span', { class: 'nom', title: ej.eje, text: ej.eje }), el('div', { class: 'medida' }, fill), el('span', { class: 'pct', text: pct(ej.logro) }));
+      })) : null,
+      deb.length ? el('div', null,
+        el('div', { class: 'nota', style: 'font-weight:650;margin-bottom:4px' }, '3 OA más descendidos en este curso:'),
+        el('div', { class: 'dia-oa-mini' }, deb.map(function (o) { return chipLogro(o.logro, o.oa + ' · ' + num(o.logro, 0) + '%'); }))) : null,
+      el('div', { class: 'dia-card-foot' },
+        el('span', { class: 'nota', text: 'Logro medio: ' + pct(d.logro_promedio) + ' · ' + d.preguntas.length + ' ítems' }),
+        el('button', { type: 'button', class: 'btn sm primario', onclick: function () { S.diaSelId = d.id; S.diaVista = 'detalle'; S.diaPregOa = ''; S.diaPregEje = ''; S.diaPregBajo = false; S.diaPregBusca = ''; render(); } }, 'Explorar OA y preguntas'))
+    ));
+  });
+  cont.appendChild(grid);
+}
+
+function renderDiaDetalle(cont) {
+  var d = DIA.filter(function (x) { return x.id === S.diaSelId; })[0] || DIA[0];
+  S.diaSelId = d.id;
+  var opts = DIA.map(function (x) { return [x.id, x.curso + ' ' + x.letra + ' · ' + x.asignatura]; });
+  cont.appendChild(el('div', { class: 'filtros' },
+    selector('Seleccionar informe DIA', opts, d.id, function (v) { S.diaSelId = v; S.diaPregOa = ''; S.diaPregEje = ''; S.diaPregBajo = false; S.diaPregBusca = ''; render(); }),
+    selector('Ordenar OA', [['oa','Por número de OA'], ['logro','Menor logro en este curso']], S.diaOaOrden, function (v) { S.diaOaOrden = v; render(); }),
+    el('div', { style: 'display:flex;align-items:flex-end' }, el('button', { type: 'button', class: 'btn', onclick: function () { S.diaVista = 'tarjetas'; render(); } }, '← Volver a tarjetas'))));
+
+  cont.appendChild(el('section', { class: 'card' },
+    el('div', { class: 'card-head' },
+      el('div', null, el('h2', { text: d.curso + ' ' + d.letra + ' · ' + d.asignatura }),
+        el('p', { class: 'nota', text: (esNum(d.estudiantes) ? d.estudiantes + ' estudiantes · ' : '') + d.preguntas.length + ' preguntas · Logro medio ' + pct(d.logro_promedio) })),
+      esNum(d.avanza) ? el('span', { class: 'chip ok', text: 'Avanza desde diagnóstico: ' + pct(d.avanza) }) : null),
+    barraApilada(d.niveles),
+    leyendaNiveles(d.niveles),
+    d.ejes && d.ejes.length ? el('div', { style: 'margin-top:12px' },
+      el('h3', { style: 'font-size:13.5px;margin-bottom:4px', text: 'Logro por eje' }),
+      el('ul', { class: 'barras' }, d.ejes.map(function (ej) {
+        var fill = el('i', { class: sevClase(ej.logro) });
+        fill.style.width = (esNum(ej.logro) ? ej.logro : 0) + '%';
+        return el('li', null, el('span', { class: 'nom', text: ej.eje }), el('div', { class: 'medida' }, fill), el('span', { class: 'pct', text: pct(ej.logro) }));
+      }))) : null));
+
+  // Todos los OA del informe
+  var oas = d.oa.slice().sort(function (a, b) {
+    if (S.diaOaOrden === 'logro') return (esNum(a.logro) ? a.logro : 999) - (esNum(b.logro) ? b.logro : 999) || oaNum(a.oa) - oaNum(b.oa);
+    return oaNum(a.oa) - oaNum(b.oa);
+  });
+  var tbody = el('tbody');
+  oas.forEach(function (o) {
+    var ref = PRI_MAP[d.curso + '|' + d.asignatura + '|' + o.oa] || {};
+    var oDesc = o.desc || ref.desc || '';
+    var oEje = o.eje || ref.eje || '';
+    var oUnidades = o.unidades || ref.unidades || [];
+    var oEstandares = o.estandares || ref.estandares || [];
+    var oMateriales = o.materiales || ref.materiales || [];
+    var openStd = false, openMat = false;
+    var rowDrawer = el('tr', { class: 'drawer-row', hidden: true });
+    var drawerTd = el('td', { colspan: 6 });
+    rowDrawer.appendChild(drawerTd);
+
+    var updateDrawer = function () {
+      vaciar(drawerTd);
+      if (!openStd && !openMat) { rowDrawer.hidden = true; return; }
+      rowDrawer.hidden = false;
+      if (openStd) {
+        drawerTd.appendChild(el('strong', { text: 'Estándares SIMCE vinculados a ' + o.oa }));
+        if (oEstandares.length) {
+          oEstandares.forEach(function (st) {
+            drawerTd.appendChild(el('div', { class: 'std-detail' },
+              el('div', null, el('span', { class: 'chip ok', text: st.codigo }), ' ', el('span', { class: 'chip', text: st.vinculo }), ' ', el('strong', { text: st.tema })),
+              st.elemental ? el('p', null, el('strong', { text: 'Elemental: ' }), st.elemental) : null,
+              st.adecuado ? el('p', null, el('strong', { text: 'Adecuado: ' }), st.adecuado) : null));
+          });
+        } else {
+          drawerTd.appendChild(el('p', { class: 'nota', text: 'Sin estándar SIMCE directo en el catálogo.' }));
+        }
+      }
+      if (openMat) {
+        drawerTd.appendChild(el('div', { style: openStd ? 'margin-top:10px' : '' },
+          el('strong', { text: 'Materiales en Drive (' + o.materiales_n + ') · Bloques locales (' + o.bloques_n + ')' }),
+          oMateriales.length ? el('ul', { class: 'mat-list' }, oMateriales.map(function (m) {
+            return el('li', null, m.url ? el('a', { href: m.url, target: '_blank', rel: 'noopener noreferrer', text: m.nombre }) : el('strong', { text: m.nombre }),
+              el('div', { class: 'nota', text: [m.tipo, m.unidad].filter(Boolean).join(' · ') }));
+          })) : el('p', { class: 'nota', text: 'No hay materiales etiquetados con este OA en Drive.' })));
+      }
+    };
+
+    var fill = el('i', { class: sevClase(o.logro) });
+    fill.style.width = (esNum(o.logro) ? o.logro : 0) + '%';
+    var tr = el('tr', null,
+      el('td', null, el('strong', { text: o.oa }), el('div', { class: 'nota', text: oUnidades.join(', ') })),
+      el('td', null, el('div', { text: oDesc || '—' }), oEje ? el('div', { class: 'nota', text: 'Eje: ' + oEje }) : null),
+      el('td', { class: 'n', text: o.preguntas }),
+      el('td', { style: 'min-width:140px' }, el('div', { style: 'display:flex;align-items:center;gap:8px' }, el('div', { class: 'medida', style: 'flex:1' }, fill), el('strong', { class: 'tabular', text: pct(o.logro) }))),
+      el('td', null, oEstandares.length
+        ? el('button', { type: 'button', class: 'btn sm', onclick: function () { openStd = !openStd; updateDrawer(); } }, oEstandares.length + ' estándar' + (oEstandares.length > 1 ? 'es' : ''))
+        : el('span', { class: 'nota', text: '—' })),
+      el('td', null, (o.materiales_n || o.bloques_n)
+        ? el('button', { type: 'button', class: 'btn sm', onclick: function () { openMat = !openMat; updateDrawer(); } }, o.materiales_n + ' arch. · ' + o.bloques_n + ' blq.')
+        : el('span', { class: 'chip bad', text: 'Sin material' })));
+    tbody.appendChild(tr);
+    tbody.appendChild(rowDrawer);
+  });
+
+  cont.appendChild(el('section', { class: 'card' },
+    el('div', { class: 'card-head' }, el('h2', { text: 'Objetivos de Aprendizaje evaluados (' + oas.length + ')' })),
+    el('div', { class: 'table-wrap' }, el('table', null,
+      el('thead', null, el('tr', null, el('th', { text: 'OA' }), el('th', { text: 'Descripción MINEDUC' }), el('th', { class: 'n', text: 'Preg.' }), el('th', { text: 'Logro %' }), el('th', { text: 'Estándar SIMCE' }), el('th', { text: 'Recursos' }))),
+      tbody))));
+
+  // Preguntas del informe
+  var tieneClave = d.preguntas.some(function (p) { return Boolean(p.clave); });
+  var pOaOpts = unicos([].concat.apply([], d.preguntas.map(function (p) { return p.oa || []; }))).sort(function (a, b) { return oaNum(a) - oaNum(b); });
+  var pEjeOpts = unicos(d.preguntas.map(function (p) { return p.eje; }));
+  var pBody = el('tbody');
+  var pCount = el('p', { class: 'nota', style: 'margin-bottom:8px' });
+  var paintPregs = function () {
+    vaciar(pBody);
+    var q = sinTildes(S.diaPregBusca);
+    var rows = d.preguntas.filter(function (p) {
+      return (!S.diaPregOa || (p.oa || []).indexOf(S.diaPregOa) >= 0) &&
+        (!S.diaPregEje || p.eje === S.diaPregEje) &&
+        (!S.diaPregBajo || (esNum(p.logro) && p.logro < 50)) &&
+        (!q || sinTildes(p.indicador + ' ' + p.eje + ' ' + (p.oa || []).join(' ')).indexOf(q) >= 0);
+    });
+    pCount.textContent = 'Mostrando ' + rows.length + ' de ' + d.preguntas.length + ' preguntas';
+    rows.forEach(function (p) {
+      var cols = [
+        el('td', { class: 'n', text: p.n }),
+        el('td', null, (p.oa || []).join(', ') || '—'),
+        el('td', { text: p.eje || '—' }),
+        el('td', { text: p.indicador || '—' }),
+        el('td', { class: 'n' }, chipLogro(p.logro), esNum(p.parcial) && p.parcial > 0 ? el('div', { class: 'nota', text: 'Parcial: ' + pct(p.parcial) }) : null)
+      ];
+      if (tieneClave) cols.push(el('td', { class: 'n', text: p.clave || '—' }));
+      pBody.appendChild(el('tr', null, cols));
+    });
+  };
+  var sBusca = el('input', { type: 'search', value: S.diaPregBusca, placeholder: 'Buscar indicador…', oninput: function () { S.diaPregBusca = sBusca.value; paintPregs(); } });
+  var chkBajo = el('input', { type: 'checkbox', checked: S.diaPregBajo, onchange: function () { S.diaPregBajo = chkBajo.checked; paintPregs(); } });
+  paintPregs();
+
+  var headCols = [el('th', { class: 'n', text: 'N°' }), el('th', { text: 'OA' }), el('th', { text: 'Eje' }), el('th', { text: 'Indicador oficial DIA' }), el('th', { class: 'n', text: 'Logro %' })];
+  if (tieneClave) headCols.push(el('th', { class: 'n', text: 'Clave' }));
+
+  cont.appendChild(el('section', { class: 'card' },
+    el('div', { class: 'card-head' }, el('h2', { text: tieneClave ? 'Pregunta por pregunta' : 'Indicadores por pregunta' })),
+    el('div', { class: 'filtros' },
+      selector('OA', pOaOpts, S.diaPregOa, function (v) { S.diaPregOa = v; paintPregs(); }, 'Todos'),
+      selector('Eje', pEjeOpts, S.diaPregEje, function (v) { S.diaPregEje = v; paintPregs(); }, 'Todos'),
+      el('label', { class: 'campo' }, 'Buscar indicador', sBusca),
+      el('label', { style: 'display:flex;align-items:center;gap:8px;min-height:36px;font-size:13px;font-weight:600;cursor:pointer' }, chkBajo, 'Solo < 50% logro')),
+    pCount,
+    el('div', { class: 'table-wrap' }, el('table', null,
+      el('thead', null, el('tr', null, headCols)),
+      pBody))));
+}
+
+/* ---------- 4. MATRIZ OA Y PRIORIDADES ---------- */
+function filtrarPrioridades() {
+  var umb = S.priUmbral === 'all' ? 101 : parseFloat(S.priUmbral);
+  var q = sinTildes(S.priBusca);
+  return PRI.filter(function (p) {
+    if (S.priCiclo && p.ciclo !== S.priCiclo) return false;
+    if (S.priCurso && p.curso !== S.priCurso) return false;
+    if (S.priAsig && p.asignatura !== S.priAsig) return false;
+    if (umb < 101 && !(esNum(p.logro) && p.logro < umb)) return false;
+    if (S.priRecurso === 'sin' && !p.sin_recurso) return false;
+    if (S.priRecurso === 'con' && p.sin_recurso) return false;
+    if (S.priEstandar === 'si' && !p.tiene_estandar) return false;
+    if (q) {
+      var stdTxt = (p.estandares || []).map(function (e) { return e.codigo + ' ' + e.tema; }).join(' ');
+      if (sinTildes(p.oa + ' ' + p.curso + ' ' + p.asignatura + ' ' + p.eje + ' ' + p.desc + ' ' + stdTxt).indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+
+function renderPrioridades(cont) {
+  var cursosOpts = unicos(PRI.filter(function (p) { return !S.priCiclo || p.ciclo === S.priCiclo; }).map(function (p) { return p.curso; })).sort(ordCurso);
+  var asigsOpts = unicos(PRI.filter(function (p) { return (!S.priCiclo || p.ciclo === S.priCiclo) && (!S.priCurso || p.curso === S.priCurso); }).map(function (p) { return p.asignatura; }));
+  var sBusca = el('input', { type: 'search', value: S.priBusca, placeholder: 'OA, tema, eje, código estándar…' });
+
+  var wrapResumen = el('div');
+  var wrapScatter = el('div', { class: 'chart-wrap' });
+  var wrapTabla = el('div');
+
+  var keyOf = function (p) { return p.curso + '|' + p.asignatura + '|' + p.oa; };
+
+  var actualizar = function () {
+    var base = filtrarPrioridades();
+    var sinRec = base.filter(function (p) { return p.sin_recurso; }).length;
+    var conStd = base.filter(function (p) { return p.tiene_estandar; }).length;
+    vaciar(wrapResumen);
+    wrapResumen.appendChild(el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px' },
+      el('p', { class: 'nota', text: base.length + ' OA coinciden · ' + sinRec + ' sin material ni bloques · ' + conStd + ' vinculados a Estándar SIMCE.' }),
+      S.priSelKey ? el('button', { type: 'button', class: 'btn sm', onclick: function () { S.priSelKey = ''; actualizar(); } }, 'Quitar selección del gráfico') : null));
+
+    vaciar(wrapScatter);
+    wrapScatter.appendChild(graficoCuadrantes(base, keyOf, function (k) {
+      S.priSelKey = (S.priSelKey === k) ? '' : k;
+      actualizar();
+    }));
+
+    var mostrar = (S.priSelKey ? base.filter(function (p) { return keyOf(p) === S.priSelKey; }) : base)
+      .slice().sort(function (a, b) {
+        if (a.sin_recurso !== b.sin_recurso) return a.sin_recurso ? -1 : 1;
+        return (esNum(a.logro) ? a.logro : 999) - (esNum(b.logro) ? b.logro : 999);
+      });
+
+    vaciar(wrapTabla);
+    if (!mostrar.length) {
+      wrapTabla.appendChild(el('p', { class: 'vacio', text: 'Ningún OA coincide con los filtros actuales.' }));
+      return;
+    }
+    var tb = el('tbody');
+    mostrar.slice(0, 200).forEach(function (p) {
+      var open = false;
+      var dr = el('tr', { class: 'drawer-row', hidden: true });
+      var dtd = el('td', { colspan: 6 });
+      dr.appendChild(dtd);
+      var paintDrawer = function () {
+        vaciar(dtd);
+        if (!open) { dr.hidden = true; return; }
+        dr.hidden = false;
+        if (p.estandares && p.estandares.length) {
+          dtd.appendChild(el('strong', { text: 'Estándares SIMCE:' }));
+          p.estandares.forEach(function (st) {
+            dtd.appendChild(el('div', { class: 'std-detail' },
+              el('span', { class: 'chip ok', text: st.codigo }), ' ', el('span', { class: 'chip', text: st.vinculo }), ' ', el('strong', { text: st.tema }),
+              st.adecuado ? el('div', { class: 'nota', style: 'margin-top:3px', text: 'Meta Adecuado: ' + st.adecuado }) : null));
+          });
+        }
+        dtd.appendChild(el('div', { style: 'margin-top:8px' },
+          el('strong', { text: 'Materiales en Drive (' + p.materiales_n + ') · Bloques locales (' + p.bloques_n + ')' }),
+          p.materiales && p.materiales.length ? el('ul', { class: 'mat-list' }, p.materiales.map(function (m) {
+            return el('li', null, m.url ? el('a', { href: m.url, target: '_blank', rel: 'noopener noreferrer', text: m.nombre }) : el('strong', { text: m.nombre }),
+              el('div', { class: 'nota', text: [m.tipo, m.unidad].filter(Boolean).join(' · ') }));
+          })) : el('p', { class: 'nota', text: 'Todavía no hay archivos etiquetados con este OA en Drive.' })));
+      };
+      var secChips = el('div', { style: 'display:flex;flex-wrap:wrap;gap:4px;margin-top:3px' }, (p.secciones || []).map(function (sc) {
+        return el('span', { class: 'chip tabular', text: sc.letra + ': ' + (esNum(sc.logro) ? num(sc.logro, 0) + '%' : '—') });
+      }));
+      var tr = el('tr', { class: S.priSelKey === keyOf(p) ? 'hl' : '' },
+        el('td', null, el('strong', { text: p.oa }), el('div', { class: 'nota', text: p.curso }), el('div', { class: 'nota', text: ASIG_CORTA[p.asignatura] || p.asignatura })),
+        el('td', null, el('div', { text: p.desc || '—' }), p.eje ? el('div', { class: 'nota', text: 'Eje: ' + p.eje }) : null),
+        el('td', null, chipLogro(p.logro), secChips),
+        el('td', { class: 'n', text: p.preguntas_max }),
+        el('td', null, p.estandares && p.estandares.length ? p.estandares.slice(0, 2).map(function (st) {
+          return el('div', { style: 'margin-bottom:3px' }, el('span', { class: 'chip ok', text: st.codigo }));
+        }) : el('span', { class: 'nota', text: '—' })),
+        el('td', null, p.sin_recurso
+          ? el('span', { class: 'chip bad', text: 'Sin material' })
+          : el('button', { type: 'button', class: 'btn sm', onclick: function () { open = !open; paintDrawer(); } }, p.materiales_n + ' arch. · ' + p.bloques_n + ' blq.')));
+      tb.appendChild(tr);
+      tb.appendChild(dr);
+    });
+    if (mostrar.length > 200) {
+      tb.appendChild(el('tr', null, el('td', { colspan: 6, class: 'nota', text: 'Mostrando los primeros 200 OA. Usa los filtros o exporta CSV para ver los ' + mostrar.length + '.' })));
+    }
+    wrapTabla.appendChild(el('div', { class: 'table-wrap' }, el('table', null,
+      el('thead', null, el('tr', null, el('th', { text: 'OA / Curso' }), el('th', { text: 'Descripción MINEDUC' }), el('th', { text: 'Logro DIA' }), el('th', { class: 'n', text: 'Preg.' }), el('th', { text: 'Estándar' }), el('th', { text: 'Recursos' }))),
+      tb)));
+  };
+
+  sBusca.addEventListener('input', function () { S.priBusca = sBusca.value; S.priSelKey = ''; actualizar(); });
+
+  cont.appendChild(el('section', { class: 'card' },
+    el('div', { class: 'card-head' },
+      el('div', null, el('h2', { text: 'Prioridades de Reforzamiento por OA' }),
+        el('p', { class: 'nota', text: 'Logro ponderado por estudiantes de cada curso, cruzado con Estándares SIMCE, materiales en Drive y bloques locales.' }))),
+    el('div', { class: 'filtros' },
+      selector('Ciclo', ORDEN_CICLOS, S.priCiclo, function (v) { S.priCiclo = v; S.priCurso = ''; S.priAsig = ''; S.priSelKey = ''; render(); }, 'Todos'),
+      selector('Curso', cursosOpts, S.priCurso, function (v) { S.priCurso = v; S.priAsig = ''; S.priSelKey = ''; render(); }, 'Todos'),
+      selector('Asignatura', asigsOpts, S.priAsig, function (v) { S.priAsig = v; S.priSelKey = ''; render(); }, 'Todas'),
+      selector('Umbral de logro', [['40','< 40% (urgente)'], ['50','< 50% (crítico)'], ['60','< 60%'], ['all','Todos los OA']], S.priUmbral, function (v) { S.priUmbral = v; S.priSelKey = ''; actualizar(); }),
+      selector('Recursos en banco', [['','Todos'], ['sin','Sin material ni bloques'], ['con','Con material disponible']], S.priRecurso, function (v) { S.priRecurso = v; S.priSelKey = ''; actualizar(); }),
+      selector('Vínculo SIMCE', [['','Todos'], ['si','Solo con Estándar SIMCE']], S.priEstandar, function (v) { S.priEstandar = v; S.priSelKey = ''; actualizar(); }),
+      el('label', { class: 'campo' }, 'Buscar', sBusca)),
+    wrapResumen,
+    wrapScatter,
+    el('ul', { class: 'leyenda', style: 'margin-bottom:14px' },
+      el('li', null, el('i', { class: 'sw', style: 'background:#c83232;border-radius:99px' }), 'Sin material (<50%)'),
+      el('li', null, el('i', { class: 'sw', style: 'background:#d98a00;border-radius:99px' }), 'Con material (<50%)'),
+      el('li', null, el('i', { class: 'sw', style: 'background:#1f3fd6;border-radius:99px' }), 'Logro ≥ 50%'),
+      el('li', null, el('span', { class: 'nota', text: 'Haz clic en un punto para filtrar ese OA en la tabla.' }))),
+    wrapTabla));
+
+  actualizar();
+}
+
+function graficoCuadrantes(items, keyOf, onPick) {
+  var conLogro = items.filter(function (p) { return esNum(p.logro); });
+  if (!conLogro.length) return el('p', { class: 'vacio', text: 'Sin puntos para graficar con los filtros actuales.' });
+  var W = 960, H = 310, padL = 56, padR = 26, padT = 26, padB = 42;
+  var pw = W - padL - padR, ph = H - padT - padB;
+  var maxY = 20;
+  var x = function (l) { return padL + (Math.max(0, Math.min(100, l)) / 100) * pw; };
+  var y = function (r) { return padT + (1 - Math.max(0, Math.min(maxY, r)) / maxY) * ph; };
+  var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Gráfico de dispersión entre logro DIA y recursos disponibles en el banco' });
+
+  // Fondos de cuadrantes (corte X=50%, Y=3 recursos)
+  var mx = x(50), my = y(3);
+  svg.appendChild(svgEl('rect', { x: padL, y: my, width: mx - padL, height: y(0) - my, fill: '#fff1f1' }));
+  svg.appendChild(svgEl('rect', { x: padL, y: padT, width: mx - padL, height: my - padT, fill: '#fff8eb' }));
+  svg.appendChild(svgEl('rect', { x: mx, y: my, width: W - padR - mx, height: y(0) - my, fill: '#f3f6ff' }));
+  svg.appendChild(svgEl('rect', { x: mx, y: padT, width: W - padR - mx, height: my - padT, fill: '#eef9f4' }));
+
+  svg.appendChild(svgEl('line', { x1: mx, y1: padT, x2: mx, y2: y(0), stroke: '#94a3b8', 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }));
+  svg.appendChild(svgEl('line', { x1: padL, y1: my, x2: W - padR, y2: my, stroke: '#94a3b8', 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }));
+
+  svg.appendChild(svgEl('text', { x: padL + 8, y: y(0) - 8, 'font-size': 10.5, 'font-weight': 700, fill: '#a81c1c', text: 'Urgente: bajo logro y poco/sin material' }));
+  svg.appendChild(svgEl('text', { x: padL + 8, y: padT + 14, 'font-size': 10.5, 'font-weight': 700, fill: '#8a5300', text: 'Reforzar hoy: bajo logro con material' }));
+  svg.appendChild(svgEl('text', { x: W - padR - 8, y: y(0) - 8, 'text-anchor': 'end', 'font-size': 10.5, 'font-weight': 700, fill: '#34426f', text: 'Consolidar banco' }));
+  svg.appendChild(svgEl('text', { x: W - padR - 8, y: padT + 14, 'text-anchor': 'end', 'font-size': 10.5, 'font-weight': 700, fill: '#0d6542', text: 'Fortaleza' }));
+
+  [0, 25, 50, 75, 100].forEach(function (tk) {
+    svg.appendChild(svgEl('text', { x: x(tk), y: y(0) + 17, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#52608f', text: tk + '%' }));
+  });
+  [0, 3, 10, 20].forEach(function (tk) {
+    svg.appendChild(svgEl('text', { x: padL - 8, y: y(tk) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#52608f', text: tk === 20 ? '20+' : tk }));
+  });
+  svg.appendChild(svgEl('text', { x: padL + pw / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 650, fill: '#34426f', text: 'Logro DIA ponderado (%)' }));
+  svg.appendChild(svgEl('text', { x: 15, y: padT + ph / 2, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 650, fill: '#34426f', transform: 'rotate(-90 15 ' + (padT + ph / 2) + ')', text: 'Recursos (Drive + Bloques)' }));
+
+  // Render puntos (con pequeño desplazamiento determinista para evitar apilamiento exacto)
+  conLogro.forEach(function (p, i) {
+    var rec = (p.materiales_n || 0) + (p.bloques_n || 0);
+    var k = keyOf(p);
+    var sel = S.priSelKey === k;
+    var jx = ((i * 17) % 9 - 4) * 0.6;
+    var jy = ((i * 23) % 7 - 3) * 0.5;
+    var cx = x(p.logro) + jx;
+    var cy = y(Math.min(maxY, rec)) + jy;
+    var col = p.logro < 50 ? (p.sin_recurso ? '#c83232' : '#d98a00') : '#1f3fd6';
+    var dot = svgEl('circle', {
+      cx: cx, cy: cy, r: sel ? 8 : (p.tiene_estandar ? 5.5 : 4.5),
+      fill: col, 'fill-opacity': sel ? 1 : 0.78,
+      stroke: sel ? '#0e1a4a' : '#fff', 'stroke-width': sel ? 2.5 : 1.1,
+      style: 'cursor:pointer', tabindex: '0', role: 'button',
+      'aria-label': p.curso + ' ' + p.asignatura + ' ' + p.oa + ': logro ' + pct(p.logro) + ', ' + rec + ' recursos'
+    });
+    bindTip(dot, p.curso + ' · ' + p.oa + ' (' + (ASIG_CORTA[p.asignatura] || p.asignatura) + ')', [
+      'Logro DIA: ' + pct(p.logro),
+      'Recursos: ' + p.materiales_n + ' arch. Drive + ' + p.bloques_n + ' blq.',
+      p.tiene_estandar ? 'Con Estándar SIMCE' : 'Sin Estándar SIMCE directo'
+    ]);
+    dot.addEventListener('click', function () { onPick(k); });
+    dot.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onPick(k); } });
+    svg.appendChild(dot);
+  });
+  return svg;
+}
+
+/* ---------- 5. MAPA POR NIVEL Y ASIGNATURA ---------- */
+function renderMapa(cont) {
+  cont.appendChild(el('div', { class: 'nota-metodo' },
+    el('strong', { text: 'Vista general del colegio:' }),
+    el('span', { text: 'Haz clic en cualquier celda para abrir los cursos correspondientes en la pestaña DIA por Curso. Las barras combinan las secciones del mismo nivel ponderadas por estudiantes.' })));
+
+  var porCA = {};
+  MATRIZ.forEach(function (m) { porCA[m.curso + '|' + m.asignatura] = m; });
+
+  var tbl = el('table', { class: 'matriz-tbl' });
+  tbl.appendChild(el('thead', null, el('tr', null,
+    el('th', { text: 'Curso' }),
+    ASIGS_MATRIZ.map(function (a) { return el('th', { text: ASIG_CORTA[a] || a }); }))));
+
+  var tb = el('tbody');
+  ORDEN_CURSOS.forEach(function (curso) {
+    var tr = el('tr', null, el('td', null, curso));
+    ASIGS_MATRIZ.forEach(function (asig) {
+      var m = porCA[curso + '|' + asig];
+      if (!m) {
+        tr.appendChild(el('td', { class: 'cell-empty', text: '—' }));
+        return;
+      }
+      var btn = el('button', { type: 'button', class: 'cell-btn', onclick: function () {
+        S.diaCiclo = ''; S.diaCurso = m.curso; S.diaAsig = m.asignatura; S.diaLetra = ''; S.diaVista = 'tarjetas'; ir('dia');
+      } },
+        m.niveles_ponderados ? barraApilada(m.niveles_ponderados, true) : el('span', { class: 'nota', text: 'Sin niveles' }),
+        el('div', { class: 'cell-meta' },
+          el('strong', { class: 'tabular', text: 'Logro ' + pct(m.logro_promedio) }),
+          esNum(m.avanza_ponderado) ? el('span', { class: 'tabular', text: '↑ ' + pct(m.avanza_ponderado) }) : null),
+        el('div', { style: 'display:flex;flex-wrap:wrap;gap:4px' },
+          m.oa_criticos_50 ? el('span', { class: 'chip bad', text: m.oa_criticos_50 + ' OA <50%' }) : el('span', { class: 'chip ok', text: '0 OA <50%' }),
+          m.simce ? el('span', { class: 'chip ' + (m.simce.vs_nacional === 'más bajo' ? 'warn' : 'ok'), text: 'SIMCE ' + num(m.simce.puntaje, 0) }) : null));
+      tr.appendChild(el('td', null, btn));
+    });
+    tb.appendChild(tr);
+  });
+  tbl.appendChild(tb);
+
+  cont.appendChild(el('section', { class: 'card' },
+    el('div', { class: 'card-head' },
+      el('div', null, el('h2', { text: 'Mapa por Nivel y Asignatura' }),
+        el('p', { class: 'nota', text: 'DIA Cierre ' + (META.dia_anio || '') + ' (1° Básico a 2° Medio) + insignia SIMCE ' + (META.simce_anio || '') + ' en cursos evaluados.' }))),
+    el('div', { class: 'table-wrap' }, tbl),
+    el('ul', { class: 'leyenda' },
+      el('li', null, el('i', { class: 'sw l1' }), 'Nivel I'),
+      el('li', null, el('i', { class: 'sw l2' }), 'Nivel II'),
+      el('li', null, el('i', { class: 'sw l3' }), 'Nivel III'),
+      el('li', null, el('span', { class: 'nota', text: '↑ % que avanza de nivel desde el diagnóstico' })))));
+}
+
+if (D && D._cargar) {
+  var volverBtn = document.getElementById('btn-volver');
+  if (volverBtn) volverBtn.hidden = false;
+  document.getElementById('app').appendChild(el('div', { class: 'vacio', role: 'status', text: 'Cargando resultados DIA y SIMCE…' }));
+  fetch(D._cargar)
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (raw) {
+      aplicarDatos(raw);
+      actualizarSubMeta();
+      render();
+    })
+    .catch(function (err) {
+      var app = vaciar(document.getElementById('app'));
+      app.appendChild(el('div', { class: 'vacio', role: 'alert', text: 'No se pudieron cargar los resultados (' + String(err) + ').' }));
+    });
+} else {
+  aplicarDatos(D);
+  actualizarSubMeta();
+  render();
+}
+})();
+</script>
+</body>
+</html>

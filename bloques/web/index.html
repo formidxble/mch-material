@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banco de actividades</title>
+<style>
+:root{--f:#f5f6f4;--p:#fff;--t:#1d2521;--s:#5c6862;--l:#d9dedb;--a:#0b6b4f;--as:#e3f1eb;--w:#8a4b00;--ws:#fdf0dc}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--f);color:var(--t);height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr) 330px}
+aside{background:var(--p);padding:18px;overflow:auto;border-right:1px solid var(--l)}aside.g{border:0;border-left:1px solid var(--l);display:flex;flex-direction:column}
+h1{font-size:18px;margin:0 0 14px}h2{font-size:16px;margin:0 0 10px}label{display:block;margin:0 0 12px;font-size:13px;color:var(--s)}
+select,input[type=text],input[type=search],input[type=number]{width:100%;margin-top:4px;padding:7px 8px;border:1px solid #b9c1bd;border-radius:6px;font:inherit;font-size:14px;color:var(--t);background:#fff}
+label.k{display:flex;gap:8px;align-items:center;color:var(--t)}main{overflow:auto;padding:18px 22px}
+.n{color:var(--s);margin:0 0 14px}button{font:inherit;font-size:14px;padding:6px 11px;border:1px solid #b9c1bd;border-radius:6px;background:#fff;color:var(--t);cursor:pointer}
+button:hover{border-color:var(--a)}button.p{background:var(--a);border-color:var(--a);color:#fff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+article{background:var(--p);border:1px solid var(--l);border-radius:8px;padding:14px 16px;margin:0 0 14px}article.en{border-color:var(--a)}
+.m{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--s);margin-bottom:8px}.m a{color:var(--a)}
+.oa{background:var(--as);color:#07503b;padding:2px 8px;border-radius:5px;font-weight:600}.oa.d,.al{background:var(--ws);color:var(--w);padding:2px 8px;border-radius:5px}
+.v{overflow-x:auto;min-height:40px;max-height:560px;overflow-y:auto}.v p{margin:3px 0}.v p.c{text-align:center}.v img{max-width:100%;vertical-align:middle}.rec{display:inline-block;overflow:hidden;vertical-align:middle}.rec img{max-width:none}
+.v table{border-collapse:collapse;margin:4px 0}.v td{border:1px solid var(--l);padding:4px 8px;vertical-align:top}.nov{color:var(--w);font-size:13px}.cuadro{display:inline-block;border:1px solid var(--l);padding:2px 6px;margin:2px}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}.fr span:first-child{border-bottom:1px solid}
+.es{border-left:3px solid var(--l);padding-left:10px;margin-bottom:8px}.b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.b select{width:auto;margin:0;max-width:220px}.u{position:relative}.corta .u{border-top:1px dashed var(--l);cursor:pointer;padding:3px}.corta .u:hover{background:var(--as)}
+ol{margin:0 0 14px;padding:0;list-style:none;flex:1;overflow:auto}li{border:1px solid var(--l);border-radius:6px;padding:8px;margin-bottom:8px;font-size:13px}li div{display:flex;gap:6px;margin-top:6px}li button{padding:2px 8px;font-size:13px}
+.r{margin-top:10px;font-size:14px}.r a{color:var(--a);display:block;margin-top:4px}.ins{font-weight:600;margin-bottom:4px}
+@media(max-width:980px){body{grid-template-columns:1fr;height:auto}aside,aside.g{border:0;border-bottom:1px solid var(--l)}}
+</style></head><body>
+<aside><h1>Banco de actividades</h1>
+<label>Curso<select id="curso"></select></label><label>Asignatura<select id="asig"></select></label>
+<label>Objetivo (OA)<select id="oa"></select></label><label>Formato<select id="fmt"></select></label>
+<label>Habilidad<select id="hab"></select></label>
+<label>Dificultad<select id="niv"><option value="">Todas</option><option value="1">Básica</option><option value="2">Media</option><option value="3">Desafiante</option></select></label>
+<label>Revisión<select id="est"><option value="">Aprobados y por revisar</option><option value="aprobado">Solo aprobados</option><option value="propuesto">Solo por revisar</option><option value="descartado">Descartados</option></select></label>
+<label>Buscar<input type="search" id="q" placeholder="fracción, gráfico…"></label>
+<label class="k"><input type="checkbox" id="cl"> Solo con clave</label>
+<label class="k"><input type="checkbox" id="pr"> Mostrar también los que tienen problemas</label></aside>
+<main><p class="n" id="n" role="status">Cargando…</p><div id="lista"></div><button id="mas" hidden>Mostrar más</button></main>
+<aside class="g"><h2>Tu guía</h2><label>Título<input type="text" id="tit" value="Guía de ejercicios"></label>
+<label>Tamaño de letra<input type="number" id="tam" value="11" min="9" max="20"></label>
+<ol id="sel"></ol><button class="p" id="crear" disabled>Crear guía y pauta</button><div class="r" id="res" role="status"></div></aside>
+<script>
+const $=i=>document.getElementById(i),E=(t,p={},...h)=>{const e=Object.assign(document.createElement(t),p);e.append(...h);return e}
+const F={seleccion_multiple:'Selección múltiple',verdadero_falso:'Verdadero o falso',pareados:'Términos pareados',dibujo:'Dibujar',completar:'Completar',problema:'Problema',respuesta_abierta:'Respuesta abierta',ejercicio:'Ejercicio'}
+const AL={dibujos_word:'Tiene dibujos de Word: revísalo en la guía',formula_incrustada:'Fórmula antigua: revísala en el Word',imagen_entre_preguntas:'La imagen podría ser de otra pregunta',sin_texto:'Casi sin texto',falta_imagen:'Parece faltar una imagen',alternativas_incompletas:'Alternativas incompletas',muy_largo:'Muy largo: conviene dividirlo',respondida:'Trae la respuesta escrita',varias_preguntas:'Junta más de una pregunta',alcance_estimulo:'Confirma qué preguntas usan este texto',escaneado:'Hoja escaneada: revisa el texto leído',columnas_dudosas:'Columnas dudosas: revisa el recorte',sin_recorte:'Sin recorte: no sirve para una guía'}
+const MAL=new Set(['sin_texto','falta_imagen','alternativas_incompletas','muy_largo','respondida','varias_preguntas','columnas_dudosas','sin_recorte'])
+const OR={validado:'confirmado',ia:'propuesto por IA',declarado:'declarado en la guía',catalogo:'según el catálogo',sugerido:'por confirmar',tabla:'según tabla'}
+let B=[],P={},OAS=[],ver=20,sel=JSON.parse(localStorage.getItem('guia')||'[]')
+const api=async(u,d)=>{const r=await fetch(u,d?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}:{}),j=await r.json();if(!r.ok)throw Error(j.error||'Error');return j}
+const oaDe=b=>b.referentes.find(r=>r.marco=='OA'),orden=(a,b)=>a.localeCompare(b,'es',{numeric:true})
+function opc(s,vs,todo){const v=s.value;s.replaceChildren(...(todo?[new Option(todo,'')]:[]),...vs.map(x=>Array.isArray(x)?new Option(x[1],x[0]):new Option(x,x)));if([...s.options].some(o=>o.value==v))s.value=v}
+async function cargar(){B=await api('/api/bloques');P=Object.fromEntries(B.map(b=>[b.id,b]));sel=sel.filter(i=>P[i]);opc($('curso'),[...new Set(B.map(b=>b.curso))].sort(orden));await asigs()}
+async function asigs(){opc($('asig'),[...new Set(B.filter(b=>b.curso==$('curso').value).map(b=>b.asignatura))].sort());await oas()}
+async function oas(){if(!B.length){$('n').textContent='El banco está vacío. Separa primero un curso y una asignatura (mira el README).';return}
+ OAS=(await api(`/api/oas?curso=${encodeURIComponent($('curso').value)}&asignatura=${encodeURIComponent($('asig').value)}`)).sort((a,b)=>orden(a.codigo,b.codigo));pintar()}
+const base=()=>B.filter(b=>b.curso==$('curso').value&&b.asignatura==$('asig').value&&(b.clase=='item'||b.clase=='actividad')&&!b.igual_a)
+function filtra(){const q=$('q').value.toLowerCase(),e=$('est').value;return base().filter(b=>(e?b.estado==e:b.estado!='descartado')&&(!$('oa').value||oaDe(b)?.codigo==$('oa').value)&&(!$('fmt').value||b.formato==$('fmt').value)&&(!$('hab').value||(b.habilidad||'').toLowerCase()==$('hab').value)&&(!$('niv').value||b.nivel==$('niv').value)&&(!$('cl').checked||b.clave)&&($('pr').checked||!b.alertas.some(a=>MAL.has(a)))&&(!q||(b.texto+b.instruccion+b.nombre+b.id).toLowerCase().includes(q)))}
+function pintar(){const bs=base(),n={};bs.forEach(b=>{const o=oaDe(b)?.codigo;n[o]=(n[o]||0)+1})
+ opc($('oa'),OAS.map(o=>[o.codigo,`${o.codigo} (${n[o.codigo]||0}) ${o.desc.slice(0,60)}`]),'Todos')
+ opc($('fmt'),[...new Set(bs.map(b=>b.formato))].filter(Boolean).map(f=>[f,F[f]||f]),'Todos');opc($('hab'),[...new Set(bs.map(b=>(b.habilidad||'').toLowerCase()).filter(Boolean))].sort(),'Todas')
+ const l=filtra();$('n').textContent=`${l.length} actividades`;$('lista').replaceChildren(...l.slice(0,ver).map(ficha));$('mas').hidden=l.length<=ver;bandeja()}
+const ojo=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;ojo.unobserve(e.target);try{e.target.innerHTML=(await api('/api/ver?id='+encodeURIComponent(e.target.dataset.id))).html||'(vacío)'}catch(x){e.target.textContent='No se pudo mostrar: '+x.message}}),{root:document.querySelector('main'),rootMargin:'300px'})
+function vista(id){const v=E('div',{className:'v'});v.dataset.id=id;ojo.observe(v);return v}
+async function decidir(b,c){try{await api('/api/decidir',{ids:[b.id],cambios:c});Object.assign(b,c);const v=document.getElementById('f-'+b.id);if(v){const y=v.querySelector('.v');const nv=ficha(b);nv.querySelector('.v:not(.es .v)').replaceWith(v.querySelector('.v:not(.es .v)')||y);v.replaceWith(nv)}}catch(x){alert('No se guardó: '+x.message)}}
+async function cortar(doc,pos,accion){$('n').textContent='Separando de nuevo…';try{await api('/api/cortar',{doc,pos,accion});await cargar()}catch(x){alert('No se pudo: '+x.message);pintar()}}
+function ficha(b){const o=oaDe(b),a=E('article',{id:'f-'+b.id,className:sel.includes(b.id)?'en':''})
+ const m=E('div',{className:'m'});if(o)m.append(E('span',{className:'oa'+(o.origen=='sugerido'?' d':''),title:OAS.find(x=>x.codigo==o.codigo)?.desc||'',textContent:`${o.codigo} · ${OR[o.origen]||o.origen}`}));else m.append(E('span',{className:'oa d',textContent:'Sin OA'}))
+ m.append(F[b.formato]||b.formato);if(b.habilidad)m.append(b.habilidad);if(b.nivel)m.append(['','Básica','Media','Desafiante'][b.nivel]);if(b.clave)m.append(`Clave ${b.clave}${b.clave_origen=='ia'?' (IA)':''}`);if(b.estado=='aprobado')m.append('✓ Aprobada')
+ m.append(E('a',{href:b.drive,target:'_blank',rel:'noopener',textContent:'Ver original'}));a.append(m)
+ const al=b.alertas.map(x=>AL[x]).filter(Boolean);if(b.auditoria.length)al.push('La guía de origen tiene un error grave: '+b.auditoria[0]);if(al.length)a.append(E('p',{className:'al',textContent:al.join(' · ')}))
+ b.estimulos.forEach(e=>a.append(E('div',{className:'es'},vista(e))));if(b.instruccion)a.append(E('div',{className:'ins',textContent:b.instruccion}));const v=vista(b.id);a.append(v)
+ const z=E('div',{className:'b'}),en=sel.includes(b.id)
+ z.append(E('button',{className:en?'':'p',textContent:en?'Quitar de la guía':'Agregar a la guía',onclick(){sel=en?sel.filter(i=>i!=b.id):[...sel,b.id];const f=ficha(b);f.querySelector('.v:not(.es .v)').replaceWith(v);a.replaceWith(f);bandeja()}}))
+ z.append(E('button',{textContent:b.estado=='aprobado'?'Quitar aprobación':'Aprobar',onclick(){decidir(b,{estado:b.estado=='aprobado'?'propuesto':'aprobado',...(b.estado!='aprobado'&&o&&o.origen!='sugerido'?{referentes:b.referentes.map(r=>r.marco=='OA'?{marco:'OA',codigo:r.codigo,origen:'validado'}:r)}:{})})}}))
+ z.append(E('button',{textContent:b.estado=='descartado'?'Recuperar':'Descartar',onclick(){decidir(b,{estado:b.estado=='descartado'?'propuesto':'descartado'})}}))
+ const s=E('select',{ariaLabel:'Objetivo',onchange(){decidir(b,{referentes:[...b.referentes.filter(r=>r.marco!='OA'),...(s.value?[{marco:'OA',codigo:s.value,origen:'validado'}]:[])]})}});opc(s,OAS.map(x=>[x.codigo,x.codigo+' '+x.desc.slice(0,70)]),'Elegir OA');s.value=o?.codigo||'';z.append(s)
+ if(b.formato=='seleccion_multiple'){const c=E('select',{ariaLabel:'Clave',onchange(){decidir(b,{clave:c.value,clave_origen:c.value?'persona':''})}});opc(c,['A','B','C','D','E'].map(x=>[x,'Clave '+x]),'Sin clave');c.value=b.clave||'';z.append(c)}
+ z.append(E('button',{textContent:'Unir con la anterior',onclick(){if(confirm('¿Unir esta actividad con la anterior del mismo documento?'))cortar(b.doc,b.id.slice(b.doc.length+1),'unir')}}))
+ const d=E('button',{textContent:'Dividir',onclick(){const on=v.classList.toggle('corta');d.textContent=on?'Cancelar división':'Dividir';v.onclick=on?e=>{const u=e.target.closest('.u');if(u&&u!=v.querySelector('.u')&&confirm('¿Empezar aquí una actividad nueva?'))cortar(b.doc,u.dataset.pos,'cortar')}:null}});z.append(d);a.append(z);return a}
+function bandeja(){localStorage.setItem('guia',JSON.stringify(sel));const mv=(i,d)=>{const j=i+d;if(j<0||j>=sel.length)return;[sel[i],sel[j]]=[sel[j],sel[i]];bandeja()}
+ $('sel').replaceChildren(...sel.map((id,i)=>{const b=P[id];return E('li',{},`${i+1}. ${(b.texto||'(imagen)').replace(/^\W*\d+\W+/,'').slice(0,90)}`,E('div',{},E('button',{textContent:'Subir',onclick:()=>mv(i,-1)}),E('button',{textContent:'Bajar',onclick:()=>mv(i,1)}),E('button',{textContent:'Quitar',onclick(){sel.splice(i,1);pintar()}})))}))
+ $('crear').disabled=!sel.length;$('crear').textContent=sel.length?`Crear guía y pauta (${sel.length})`:'Crear guía y pauta'}
+$('crear').onclick=async()=>{$('crear').disabled=true;$('res').textContent='Creando…';try{const r=await api('/api/guia',{ids:sel,titulo:$('tit').value,opciones:{tamano:+$('tam').value||11}});$('res').replaceChildren(`Lista: ${r.preguntas} actividades${r.sin_clave?`, ${r.sin_clave} sin clave`:''}.`,E('a',{href:'/guias/'+encodeURIComponent(r.guia),textContent:'Descargar guía'}),E('a',{href:'/guias/'+encodeURIComponent(r.pauta),textContent:'Descargar pauta'}))}catch(x){$('res').textContent='No se pudo crear: '+x.message}$('crear').disabled=false}
+$('curso').onchange=()=>{ver=20;asigs()};$('asig').onchange=()=>{ver=20;oas()};['oa','fmt','hab','niv','est','cl','pr'].forEach(i=>$(i).onchange=()=>{ver=20;pintar()});$('q').oninput=()=>{ver=20;pintar()};$('mas').onclick=()=>{ver+=20;pintar()}
+cargar().catch(x=>$('n').textContent='No se pudo cargar: '+x.message)
+</script></body></html>

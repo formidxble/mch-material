@@ -9,6 +9,7 @@ import {
   type SubjectGroup,
   type TrajectoriesDataset,
 } from "./types";
+import { ejeDe, pct, SimceResult, useSimce } from "./SimceResult";
 import "./camino.css";
 
 /** Nombres cortos para los botones; el título completo se muestra en el detalle. */
@@ -67,6 +68,7 @@ export default function StandardPath({
   const [indicatorCode, setIndicatorCode] = useState("");
   const [paper, setPaper] = useState<PaperScope | null>(null);
   const detailRef = useRef<HTMLDivElement>(null);
+  const simce = useSimce();
 
   // Ctrl/Cmd+P desde la vista normal también imprime la versión en papel.
   useEffect(() => {
@@ -119,6 +121,17 @@ export default function StandardPath({
     }
   };
 
+  // Lo que manda es el resultado SIMCE; el material sólo dice con qué contamos para mejorarlo.
+  const resultOf = (curso: string) => simce.find((x) => x.curso === curso && x.asignatura === subject);
+  const result = resultOf(milestone.cursoEvaluado);
+  const next = milestones.filter((m) => m.gradeOrder > milestone.gradeOrder).map((m) => m.cursoEvaluado).find(resultOf);
+  const scoreOf = (t: ProgressionThread) => {
+    const eje = result && ejeDe(t, result);
+    return eje ? result!.ejes.find((e) => e.eje === eje) : undefined;
+  };
+  const lowest = result ? Math.min(...result.ejes.map((e) => e.valor)) : 0;
+  const weak = result && result.ejes.some((e) => e.valor > lowest) ? result.ejes.filter((e) => e.valor === lowest) : [];
+
   const title = `${subject}, camino a ${milestone.cursoEvaluado}`;
   const summary = `${coveredCount} de ${allOas.length} OA tienen material para preparar clases`;
 
@@ -144,6 +157,15 @@ export default function StandardPath({
         </div>
 
         <h1>{title}</h1>
+        {result && (
+          <p className="camino-paper-sub">
+            <b>
+              SIMCE {result.anio}: {result.puntaje} puntos
+              {result.niveles && `, ${pct(result.niveles.adecuado)} en nivel Adecuado, ${pct(result.niveles.insuficiente)} en Insuficiente`}.
+            </b>{" "}
+            {weak.length > 0 && `Eje con menor resultado: ${weak.map((e) => e.eje).join(", ")}.`}
+          </p>
+        )}
         <p className="camino-paper-sub">{summary}</p>
 
         <table className="camino-paper-table">
@@ -218,6 +240,7 @@ export default function StandardPath({
                 onClick={() => onSelectMilestone(m.docId)}
               >
                 {m.cursoEvaluado}
+                {resultOf(m.cursoEvaluado)?.niveles && <small>{pct(resultOf(m.cursoEvaluado)!.niveles!.adecuado)}</small>}
               </button>
             ))}
           </div>
@@ -226,13 +249,37 @@ export default function StandardPath({
           </button>
         </div>
 
-        <h1>{title}</h1>
-        <p className="camino-summary">{summary}</p>
+        <h1>{result ? `${subject} ${milestone.cursoEvaluado}, SIMCE ${result.anio}` : title}</h1>
+        {result ? (
+          <SimceResult r={result} />
+        ) : simce.length > 0 ? (
+          <p className="camino-summary">
+            No hay resultados SIMCE de {milestone.cursoEvaluado} cargados.
+            {next && ` El avance de este tramo se mide en ${next}.`}
+          </p>
+        ) : null}
+
+        <h2 className="camino-focus">
+          {weak.length
+            ? `Por dónde empezar: ${weak.map((e) => e.eje).join(", ")}`
+            : result
+              ? "Los ejes tienen un resultado parejo"
+              : "Habilidades del estándar"}
+        </h2>
+        <p className="camino-summary">
+          {weak.length > 0 && `Son los ejes con menor resultado (${lowest} de 10). `}
+          Material de apoyo: {summary}.
+        </p>
 
         <div className="camino-skills" role="group" aria-label="Habilidad">
           {threads.map((t) => (
             <button key={t.id} type="button" aria-pressed={t.id === thread.id} onClick={() => selectThread(t.id)}>
               {shortName(t)}
+              {weak.length > 0 && scoreOf(t) && (
+                <small className={weak.includes(scoreOf(t)!) ? "is-weak" : ""}>
+                  SIMCE: {scoreOf(t)!.valor} de 10
+                </small>
+              )}
               <span className="camino-bars">
                 {courses.map((c) => {
                   const list = oasOf(c, t);
@@ -246,7 +293,7 @@ export default function StandardPath({
           ))}
         </div>
         <div className="camino-key">
-          <span>Cada barra es un curso, de {courses[0]} a {courses[courses.length - 1]}</span>
+          <span>Cada barra es el material de un curso, de {courses[0]} a {courses[courses.length - 1]}</span>
           <span><i className="is-full" /> Completo</span>
           <span><i className="is-part" /> Parcial</span>
           <span><i className="is-gap" /> Sin material</span>

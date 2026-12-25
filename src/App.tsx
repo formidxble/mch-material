@@ -12,6 +12,8 @@ import {
   Search,
   ShieldAlert,
   Table2,
+  TrendingUp,
+  Upload,
   Wrench,
 } from "lucide-react";
 import {
@@ -35,16 +37,20 @@ import StandardsView from "./components/StandardsView";
 import TrayectoriasView from "./components/trayectorias/TrayectoriasView";
 import { type TrajectoriesDataset } from "./components/trayectorias/types";
 import TeacherAuditView from "./components/TeacherAuditView";
+import ImportView, { type ImportSummary } from "./components/ImportView";
+import EvaluacionView, { type EvaluacionDataset } from "./components/EvaluacionView";
 import PreviewModal from "./components/PreviewModal";
 import RelocateModal from "./components/RelocateModal";
 
 type ActiveTab =
   | "planner"
+  | "evaluacion"
   | "standards"
   | "trajectories"
   | "search"
   | "basket"
   | "relocations"
+  | "importacion"
   | "coverage"
   | "audit";
 type NavSection = "banco" | "planificacion" | "curriculo" | "gestion";
@@ -52,7 +58,7 @@ type NavSection = "banco" | "planificacion" | "curriculo" | "gestion";
 function sectionForTab(tab: ActiveTab): NavSection {
   if (tab === "planner" || tab === "search") return "banco";
   if (tab === "basket") return "planificacion";
-  if (tab === "standards" || tab === "trajectories" || tab === "coverage") return "curriculo";
+  if (tab === "evaluacion" || tab === "standards" || tab === "trajectories" || tab === "coverage") return "curriculo";
   return "gestion";
 }
 
@@ -82,8 +88,20 @@ export default function App() {
   const [trajectories, setTrajectories] = useState<TrajectoriesDataset | null>(null);
   const [trajectoriesError, setTrajectoriesError] = useState("");
   const [teacherAudit, setTeacherAudit] = useState<TeacherAuditDataset | null>(null);
+  const [importacion, setImportacion] = useState<ImportSummary | null>(null);
+  const [evaluacion, setEvaluacion] = useState<EvaluacionDataset | null>(null);
   const [loadError, setLoadError] = useState("");
-  const [tab, setTab] = useState<ActiveTab>("planner");
+  const [tab, setTab] = useState<ActiveTab>(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "resultados" || window.location.hash === "#resultados") {
+        return "evaluacion";
+      }
+    } catch {
+      // ignore URL errors
+    }
+    return "planner";
+  });
 
   const [selectedCiclo, setSelectedCiclo] = useState("");
   const [selectedCurso, setSelectedCurso] = useState("1° Medio");
@@ -193,6 +211,24 @@ export default function App() {
       })
       .then((data: TrajectoriesDataset) => setTrajectories(data))
       .catch((err) => setTrajectoriesError(String(err)));
+
+    fetch("./data/importacion.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: ImportSummary | null) => {
+        if (data) setImportacion(data);
+      })
+      .catch(() => {
+        // optional enrichment
+      });
+
+    fetch("./data/evaluacion-dia-simce.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: EvaluacionDataset | null) => {
+        if (data) setEvaluacion(data);
+      })
+      .catch(() => {
+        // optional enrichment
+      });
 
     fetch("./data/auditoria-docentes.json")
       .then((res) => (res.ok ? res.json() : null))
@@ -449,7 +485,7 @@ export default function App() {
               onClick={() => {
                 if (activeSection !== "curriculo") {
                   setStdJumpTarget(null);
-                  setTab(standards ? "standards" : "coverage");
+                  setTab(evaluacion ? "evaluacion" : standards ? "standards" : "coverage");
                 }
               }}
             >
@@ -514,6 +550,18 @@ export default function App() {
                   <ExternalLink size={12} style={{ opacity: 0.6 }} />
                 </a>
                 <a
+                  href="./evaluaciones/"
+                  className="dropdown-item"
+                  role="menuitem"
+                  onClick={() => setLinksMenuOpen(false)}
+                >
+                  <span className="dropdown-item-left">
+                    <TrendingUp size={14} style={{ color: "var(--navy-700)" }} />
+                    Panel DIA y SIMCE (pantalla completa)
+                  </span>
+                  <ExternalLink size={12} style={{ opacity: 0.6 }} />
+                </a>
+                <a
                   href="./trayectorias/"
                   className="dropdown-item"
                   role="menuitem"
@@ -560,6 +608,17 @@ export default function App() {
         {activeSection === "curriculo" && (
           <div className="subnav-bar no-print">
             <div className="segmented" role="tablist" aria-label="Vistas de Currículo y SIMCE">
+              {evaluacion && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "evaluacion"}
+                  className={`segmented-btn ${tab === "evaluacion" ? "active" : ""}`}
+                  onClick={() => setTab("evaluacion")}
+                >
+                  <TrendingUp size={14} /> Resultados DIA y SIMCE
+                </button>
+              )}
               {standards && (
                 <button
                   type="button"
@@ -613,6 +672,17 @@ export default function App() {
                   </span>
                 </button>
               )}
+              {importacion && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "importacion"}
+                  className={`segmented-btn ${tab === "importacion" ? "active" : ""}`}
+                  onClick={() => setTab("importacion")}
+                >
+                  <Upload size={14} /> Importación
+                </button>
+              )}
               <button
                 type="button"
                 role="tab"
@@ -648,6 +718,14 @@ export default function App() {
             onTogglePlan={handleTogglePlan}
             onRelocate={setRelocateTarget}
             onCopyText={handleCopyText}
+            onOpenStandards={handleOpenUnitInStandards}
+          />
+        )}
+
+        {tab === "evaluacion" && evaluacion && (
+          <EvaluacionView
+            data={evaluacion}
+            onOpenUnitInPlanner={handleOpenUnitInPlanner}
             onOpenStandards={handleOpenUnitInStandards}
           />
         )}
@@ -725,6 +803,8 @@ export default function App() {
             onCopyText={handleCopyText}
           />
         )}
+
+        {tab === "importacion" && importacion && <ImportView data={importacion} />}
 
         {tab === "coverage" && (
           <CoveragePrepView

@@ -14,3 +14,6 @@ salida_revisor/
 
 # Auditoría docente: solo en Drive (carpeta mch-material), nunca en el repo público
 auditoria-docentes*.json
+
+# Paneles generados con datos privados DIA/SIMCE
+evaluaciones/panel-*.html

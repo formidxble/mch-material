@@ -1,0 +1,57 @@
+{
+ "generado": "2026-12-25T08:51:56-03:00",
+ "panel_url": "",
+ "pasos": [
+  {
+   "id": "registrado",
+   "nombre": "Recibido",
+   "quien": "computador",
+   "archivos": 0
+  },
+  {
+   "id": "leido",
+   "nombre": "Texto extraído",
+   "quien": "computador",
+   "archivos": 0
+  },
+  {
+   "id": "clasificado",
+   "nombre": "Curso y asignatura",
+   "quien": "computador",
+   "archivos": 0
+  },
+  {
+   "id": "separado",
+   "nombre": "Separado en actividades",
+   "quien": "computador",
+   "archivos": 0
+  },
+  {
+   "id": "ia_clasifica",
+   "nombre": "OA y habilidad",
+   "quien": "ia",
+   "archivos": 0
+  },
+  {
+   "id": "ia_revisa",
+   "nombre": "Revisión de contenido",
+   "quien": "ia",
+   "archivos": 0
+  },
+  {
+   "id": "persona",
+   "nombre": "Aprobación docente",
+   "quien": "persona",
+   "archivos": 0
+  },
+  {
+   "id": "listo",
+   "nombre": "En el banco",
+   "quien": "computador",
+   "archivos": 0
+  }
+ ],
+ "detenidos": [],
+ "por_aprobar": 0,
+ "grupos": []
+}

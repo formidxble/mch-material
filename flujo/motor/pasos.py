@@ -1,0 +1,363 @@
+"""Los pasos que hace el computador, sin IA y sin gastar nada del plan."""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+from nucleo import banco, procesar
+from nucleo.clasificar import SugeridorOA
+from revisor import chequeos, extraer, metadatos, preparador
+
+from . import base
+from .base import Base, CASA, EXT
+
+CON_ACTIVIDADES = {"Evaluación", "Guía", "Diagnóstico", "Taller/Actividad", "Lectura", "Gestión/Transversal"}
+_CAT: dict[str, dict] = {}
+
+
+def catalogo_md5() -> dict[str, dict]:
+    if not _CAT:
+        _CAT.update({m["md5_checksum"]: m for m in banco.materiales() if m["md5_checksum"]})
+    return _CAT
+
+
+# ------------------------------------------------------------------ 1. registrar
+
+def registrar(b: Base, carpetas: list[Path] | None = None, copiar: bool = False, limite: int = 0) -> Counter:
+    """Toma lo que hay en «1 Por revisar» (o en otra carpeta) y lo pasa a «2 En proceso».
+    Con `copiar`, el original queda donde estaba."""
+    r = Counter()
+    entrada = base.carpeta("entrada")
+    for raiz in carpetas or [entrada]:
+        for p in sorted(Path(raiz).rglob("*")):
+            if limite and r["nuevos"] >= limite:
+                return r
+            if not p.is_file() or p.name.startswith((".", "~$")):
+                continue
+            if p.suffix.lower() not in EXT:
+                r["otro formato"] += 1
+                continue
+            if not base.quieto(p):
+                r["copiándose todavía"] += 1
+                continue
+            h = base.md5(p)
+            rel = str(p.relative_to(raiz))
+            previo = b.archivos("md5=?", h)
+            if previo and copiar:
+                r["ya registrados"] += 1
+                continue
+            i = "N-" + h[:8]
+            if previo:
+                k = 2
+                while b.archivo(f"{i}-{k}"):
+                    k += 1
+                i = f"{i}-{k}"
+            ya = catalogo_md5().get(h)
+            dup = ya and f"Ya está en el banco: {ya['nombre_archivo']} ({ya['curso']}, {ya['asignatura']})" or \
+                previo and f"Repetido de {previo[0]['nombre']}" or ""
+            if copiar:
+                if dup:                                       # no se copia algo que ya se tiene
+                    r["ya en el banco"] += 1
+                    continue
+                dst = base.carpeta("proceso") / base.nombre_seguro(p.name)
+                k = 2
+                while dst.exists():
+                    dst = dst.with_name(f"{p.stem} ({k}){p.suffix}")
+                    k += 1
+                shutil.copyfile(p, dst)
+                ruta = dst
+            else:
+                ruta = p
+            b.crear(id=i, md5=h, nombre=p.name, ruta=str(ruta), origen=rel, paso="registrado", extra={})
+            a = b.archivo(i)
+            if dup:
+                b.mover(a, base.carpeta("duplicado"))
+                b.cambiar(i, dup, estado="duplicado", detalle=dup)
+                r["duplicados"] += 1
+            else:
+                if not copiar:
+                    b.mover(a, base.carpeta("proceso"))
+                b.cambiar(i, "Recibido")
+                r["nuevos"] += 1
+    return r
+
+
+# ------------------------------------------------------------------ 2 a 4
+
+_PAL = r"[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+|[A-ZÁÉÍÓÚÑÜ]{3,}"
+RE_PERSONA = re.compile(rf"^\W*\d{{0,2}}\W*(?:{_PAL}),?(?:\s+(?:de|del|la|DE|DEL|LA|{_PAL}),?){{2,5}}\W*$")
+
+RE_SALUD = re.compile(r"(?i)trastorno del? (?:espectro|lenguaje|d[eé]ficit)|asperger|d[eé]ficit atencional|diagn[oó]stico m[eé]dico|informe (?:psico|neurol)|necesidades educativas especiales")
+RE_SIGLA = re.compile(r"\b(?:TEA|TDAH?|NEE[PT]?|PIE|FIL)\b")          # en mayúsculas: «pie» y «tea» son palabras comunes
+
+
+def datos_personales(texto: str) -> str:
+    """Motivo por el que un archivo no puede pasar a la IA, o vacío. Ante la duda se aparta: lo libera una persona."""
+    if any(x.severidad == "critico" for x in chequeos.chequear_pii(texto)):
+        return "Contiene RUT"
+    if RE_SALUD.search(texto) or len(RE_SIGLA.findall(texto)) >= 2:
+        return "Menciona diagnósticos o necesidades educativas"
+    # Una nómina son muchas filas seguidas que sólo tienen un nombre completo.
+    seguidas = mejor = 0
+    for li in texto.splitlines():
+        c = re.split(r"\s*[|\t]\s*", li.strip(" |"))
+        c = [x for x in c if x and not re.fullmatch(r"[\d.,%\s\-–xX✓]+", x)]
+        if not c:
+            continue
+        seguidas = seguidas + 1 if RE_PERSONA.match(c[0]) and len(c[0].split()) >= 3 else 0
+        mejor = max(mejor, seguidas)
+    return "Parece tener una lista de estudiantes" if mejor >= 8 else ""
+
+
+def leer(b: Base, a: dict) -> None:
+    d = extraer.extraer(a["ruta"])
+    texto = d.texto
+    if d.estado == "escaneado":
+        texto = _ocr_pdf(Path(a["ruta"])) or texto
+        d.estado = "ok" if len(texto) > 200 else "escaneado"
+    if d.estado in ("error", "sin_soporte"):
+        b.mover(a, base.carpeta("error"))
+        b.cambiar(a["id"], f"No se pudo abrir: {d.detalle}", estado="error", detalle=d.detalle or "No se pudo abrir")
+        return
+    (CASA / "textos").mkdir(parents=True, exist_ok=True)
+    (CASA / "textos" / f"{a['id']}.txt").write_text(texto, "utf-8")
+    pii = "" if a["extra"].get("liberado") else datos_personales(texto)
+    if pii:
+        b.mover(a, base.carpeta("privado"))
+        b.cambiar(a["id"], f"{pii}: no pasa a la IA ni al banco", estado="privado", detalle=f"{pii}. Quítalo y vuelve a subirlo.")
+        return
+    ex = {**a["extra"], "paginas": d.paginas, "lectura": d.estado}
+    b.cambiar(a["id"], f"Texto extraído: {len(texto.split())} palabras" + (", leído de imagen" if d.estado == "ok" and d.lineas == [] else ""),
+              paso="leido", extra=ex)
+
+
+def _ocr_pdf(p: Path, max_pag: int = 40) -> str:
+    try:
+        import tempfile
+        import pypdfium2
+        from nucleo.pdf import ocr_imagen
+    except ImportError:
+        return ""
+    doc, out = pypdfium2.PdfDocument(str(p)), []
+    with tempfile.TemporaryDirectory() as t:
+        for i in range(min(len(doc), max_pag)):
+            f = Path(t) / f"{i}.png"
+            doc[i].render(scale=2).to_pil().save(f)
+            out += [x["texto"] for x in ocr_imagen(f)]
+    return "\n".join(out)
+
+
+ASIG = [(r"matem[aá]tic", "Matemática"), (r"lenguaje|comprensi[oó]n (?:de )?lect|simce (?:de )?lectura|\blectura (?:y|e) ", "Lenguaje y Comunicación"),
+        (r"historia,? (?:geo|y )|ciencias sociales|\bc\. ?sociales|comprensi[oó]n del medio", "Historia, Geografía y Ciencias Sociales"),
+        (r"ciencias naturales|naturaleza|/ciencias/", "Ciencias Naturales"), (r"\bingl[eé]s\b|english", "Inglés")]
+
+
+def asignatura_de(origen: str, texto: str, m: dict) -> str:
+    """Completa lo que el revisor no reconoce. «historia» dentro de un cuento no significa Historia."""
+    cab = texto[:400]
+    dudosa = m["fuente_asig"] == "encabezado" and m["asignatura"].startswith("Historia") and not re.search(ASIG[2][0], cab, re.I)
+    if m["asignatura"] and not dudosa:
+        return m["asignatura"]
+    for donde in (origen, cab):
+        v = [a for p, a in ASIG if re.search(p, donde, re.I)]
+        if len(v) == 1:
+            return v[0]
+    return ""
+
+
+def tipo_de(nombre: str, tipo: str) -> str:
+    n = nombre.lower()
+    if re.search(r"pauta|solucionario|ensayo|simce|paes|\bpsu\b", n) and not re.search(r"r[uú]brica|cotejo|apreciaci|ppt", n):
+        return "Evaluación"                                   # una pauta se une después a su prueba
+    return tipo
+
+
+def clasificar(b: Base, a: dict) -> None:
+    texto = base.texto_de(a["id"])
+    # La ruta de origen («SIMCE 4° BÁSICO/Matemática/…») suele decir más que el nombre.
+    m = metadatos.inferir(a["origen"], texto)
+    oas = chequeos.extraer_oas(texto)
+    curso = a["curso"] or m["curso"]
+    asig = a["asignatura"] or asignatura_de(a["origen"], texto, m)
+    if asig in ("Lenguaje y Comunicación", "Lengua y Literatura") and curso:
+        asig = "Lengua y Literatura" if curso[0] in "78" and "Básico" in curso or "Medio" in curso else "Lenguaje y Comunicación"
+    uni = a["unidad"] or (m["unidad"] if m["unidad"] != "Transversal" else "") or preparador.inferir_unidad_por_oa(curso, asig, oas)
+    ex = {**a["extra"], "anio": m["anio"], "oas": sorted({f"OA {o['num']}" for o in oas}), "docente": bool(m["docente"])}
+    dat = dict(curso=curso, asignatura=asig, unidad=uni, tipo=a["tipo"] or tipo_de(a["nombre"], m["tipo"]), extra=ex)
+    if curso and asig:
+        b.cambiar(a["id"], f"{curso}, {asig}" + (f", {uni}" if uni else ""), paso="clasificado", **dat)
+    elif ex.get("ubicar_ia"):                               # la IA ya lo intentó
+        falta_persona(b, a, "Falta saber " + " y ".join(x for x, v in (("el curso", curso), ("la asignatura", asig)) if not v), **dat)
+    else:
+        ex["pide_ubicar"] = True
+        b.cambiar(a["id"], "No se reconoce el curso o la asignatura: se consulta a la IA", **dat)
+
+
+def falta_persona(b: Base, a: dict, motivo: str, **k) -> None:
+    b.mover(a, base.carpeta("persona"))
+    b.cambiar(a["id"], motivo, estado="espera_persona", detalle=motivo, **k)
+
+
+def como_material(a: dict) -> dict:
+    """La misma forma que una fila del catálogo, para usar el separador de bloques."""
+    return {"material_id": a["id"], "nombre_archivo": a["nombre"], "curso": a["curso"], "asignatura": a["asignatura"], "unidad": a["unidad"],
+            "anio": a["extra"].get("anio") or "", "tipo_recurso": a["tipo"], "fuente_origen": "", "oas_codigos": "",
+            "url_drive": f"https://drive.google.com/file/d/{a['drive_id']}/view" if a["drive_id"] else "", "_ruta": a.get("_ruta") or a["ruta"]}
+
+
+def convertir(a: dict) -> Path | None:
+    """Word antiguo a .docx con la herramienta del propio Mac. Pierde las imágenes, así que sólo se usa si no tiene."""
+    p = Path(a["ruta"])
+    datos = p.read_bytes()
+    if datos[:2] == b"PK":                                    # un .docx mal nombrado
+        c = CASA / "convertidos" / f"{a['id']}.docx"
+        c.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(p, c)
+        return c
+    if re.search(rb"\x89PNG\r\n|\xff\xd8\xff[\xe0\xe1\xdb]|\x20EMF|\xd7\xcd\xc6\x9a", datos):
+        return None
+    c = CASA / "convertidos" / f"{a['id']}.docx"
+    c.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["textutil", "-convert", "docx", "-output", str(c), str(p)], capture_output=True, timeout=60)
+    return c if r.returncode == 0 and c.exists() else None
+
+
+def separar(b: Base, docs: list[dict]) -> None:
+    pend = []
+    for a in docs:
+        if Path(a["ruta"]).suffix.lower() in (".docx", ".pdf") and a["tipo"] in CON_ACTIVIDADES:
+            pend.append(a)
+        elif Path(a["ruta"]).suffix.lower() == ".doc" and a["tipo"] in CON_ACTIVIDADES:
+            c = convertir(a)
+            if c:
+                a["_ruta"] = str(c)
+                pend.append(a)
+            else:
+                falta_persona(b, a, "Es un Word antiguo (.doc) con imágenes. Ábrelo y guárdalo como .docx para no perderlas.")
+        else:
+            archivar(b, a, "Material sin actividades para separar")
+    if not pend:
+        return
+    r = procesar.separar_lista([como_material(a) for a in pend])
+    malos = dict(r["malos"])
+    for a in pend:
+        i = a["id"]
+        if i in malos or not (banco.RAIZ / "documentos" / f"{i}.json").exists():
+            det = malos.get(i, "No se pudo separar")
+            b.mover(a, base.carpeta("error"))
+            b.cambiar(i, f"No se pudo separar: {det}", estado="error", detalle=det)
+            continue
+        n = len(actividades(i))
+        if n:
+            b.cambiar(i, f"Separado en {n} actividades", paso="separado")
+            b.cambiar(i, paso="ia_clasifica")
+        else:
+            pauta = banco.documento(i)["rol"] == "pauta"
+            archivar(b, b.archivo(i), "Pauta de corrección" if pauta else "No se encontraron actividades: queda como material de consulta")
+
+
+def actividades(doc: str) -> list[dict]:
+    """Lo que vale la pena revisar: sin repetidos, sin pautas y sin descartados."""
+    dec = banco.decisiones()["bloques"]
+    d = banco.documento(doc)
+    out = []
+    for x in d["bloques"]:
+        y = {**{k: d[k] for k in ("curso", "asignatura", "nombre", "rol")}, "doc": doc, **x}
+        c = dec.get(x["id"], {})
+        y.update({k: v for k, v in c.items() if not k.startswith("_")})
+        y["_por"] = c.get("_por", {})
+        if y["clase"] in ("item", "actividad") and not y.get("igual_a") and d["rol"] != "pauta" and y["estado"] != "descartado":
+            out.append(y)
+    return out
+
+
+def oa_de(x: dict) -> dict:
+    return next((r for r in x["referentes"] if r["marco"] == "OA"), {"codigo": "", "origen": ""})
+
+
+def por_aprobar(x: dict) -> bool:
+    """Qué debe mirar una persona: claves puestas por la IA, OA dudosos y observaciones. El resto queda como propuesto."""
+    if x["estado"] != "propuesto":
+        return False
+    o = oa_de(x)["origen"]
+    return bool(x.get("observacion") or x.get("duda") or o in ("", "sugerido", "catalogo") or x.get("clave_origen") == "ia"
+                or (x["formato"] == "seleccion_multiple" and not x["clave"]))
+
+
+# ------------------------------------------------------------------ 8. archivar
+
+def destino(a: dict) -> Path:
+    d = base.drive() / "archivos" / a["curso"] / a["asignatura"]
+    return d / a["unidad"] if a["unidad"] else d
+
+
+def archivar(b: Base, a: dict, nota: str, paso: str = "listo") -> None:
+    if not a["unidad"] and (CASA / "x").parent.exists() and (banco.RAIZ / "documentos" / f"{a['id']}.json").exists():
+        sug = SugeridorOA(a["curso"], a["asignatura"])
+        c = Counter(u for x in actividades(a["id"]) for u in sug.oa.get(oa_de(x)["codigo"], {}).get("unidades", [])[:1])
+        if c and c.most_common(1)[0][1] >= 0.6 * sum(c.values()):
+            a["unidad"] = c.most_common(1)[0][0]
+    n = b.mover(a, destino(a))
+    b.cambiar(a["id"], f"{nota}. Guardado en {n.parent.relative_to(base.drive())}", paso=paso, unidad=a["unidad"], detalle="")
+
+
+def avanzar(b: Base, dejar_en_paz: set[str] = frozenset()) -> Counter:
+    """Lleva cada archivo tan lejos como se pueda sin IA."""
+    r = Counter()
+    for paso, f in (("registrado", leer), ("leido", clasificar)):
+        for a in b.archivos("paso=? AND estado='ok'", paso):
+            if paso == "leido" and a["extra"].get("pide_ubicar") and not a["extra"].get("ubicar_ia"):
+                continue
+            try:
+                f(b, a)
+                r[paso] += 1
+            except Exception as e:                        # un archivo malo no detiene al resto
+                b.cambiar(a["id"], f"Error inesperado: {type(e).__name__}: {e}"[:200], estado="error", detalle=f"{type(e).__name__}: {e}"[:200])
+                r["errores"] += 1
+    grupos: dict[tuple, list] = {}
+    for a in b.archivos("paso='clasificado' AND estado='ok'"):
+        grupos.setdefault((a["curso"], a["asignatura"]), []).append(a)
+    for g in grupos.values():
+        separar(b, g)
+        r["clasificado"] += len(g)
+    revisar_avance(b)
+    return r
+
+
+def revisar_avance(b: Base) -> None:
+    """Un archivo sale de la IA cuando todas sus actividades pasaron, y de la persona cuando no queda nada por aprobar."""
+    hechos = {(x["actividad"], x["tarea"]) for x in b.c.execute("SELECT * FROM hechos WHERE listo=1")}
+    for a in b.archivos("estado='ok' AND paso IN ('ia_clasifica','ia_revisa','persona')"):
+        act = actividades(a["id"])
+        paso = a["paso"]
+        if paso == "ia_clasifica" and all((x["id"], "clasificar") in hechos or not necesita(x, "clasificar") for x in act):
+            b.cambiar(a["id"], "OA y habilidad propuestos", quien="ia", paso="ia_revisa")
+            paso = "ia_revisa"
+        if paso == "ia_revisa" and all((x["id"], "revisar") in hechos or not necesita(x, "revisar") for x in act):
+            archivar(b, b.archivo(a["id"]), "Contenido revisado", paso="persona")
+            paso = "persona"
+        if paso == "persona" and not any(por_aprobar(x) for x in act):
+            b.cambiar(a["id"], "Aprobado", quien="persona", paso="listo")
+
+
+def necesita(x: dict, tarea: str) -> bool:
+    if "sin_texto" in x["alertas"] or "respondida" in x["alertas"] or x["estado"] == "aprobado":
+        return False
+    if tarea == "clasificar":
+        return x["_por"].get("referentes") != "persona" and not (oa_de(x)["origen"] in ("ia", "validado") and x["habilidad"])
+    # Si la pauta oficial y quien clasificó llegaron a la misma clave, la pregunta funciona: no se gasta otra revisión.
+    return x["formato"] == "seleccion_multiple" and (x["clave_origen"] in ("", "ia") or bool(x.get("duda")))
+
+
+def rutas_vivas(b: Base) -> int:
+    """Si alguien movió el archivo a mano en Drive, se avisa en vez de fallar."""
+    n = 0
+    for a in b.archivos("estado IN ('ok','espera_persona')"):
+        if a["paso"] != "listo" and not os.path.exists(a["ruta"]):
+            b.cambiar(a["id"], "El archivo ya no está donde quedó", estado="error", detalle="El archivo fue movido o borrado en Drive")
+            n += 1
+    return n
