@@ -582,7 +582,7 @@ export default function StandardsView({
 
   return (
     <section aria-label="Estándares de Aprendizaje SIMCE asociados a OA">
-      <div className="section-head">
+      <div className="section-head is-joined">
         <div>
           <h1>Estándares de Aprendizaje SIMCE × Objetivos de Aprendizaje</h1>
           <p>
@@ -658,7 +658,8 @@ export default function StandardsView({
       </div>
 
       {/* Selector de Vista (3 modos en control segmentado) */}
-      <div className="panel panel-pad no-print" style={{ marginBottom: 16, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+      <div className="hero-band no-print">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
         <div className="segmented" role="tablist" aria-label="Modo de visualización de estándares">
           <button
             type="button"
@@ -689,9 +690,9 @@ export default function StandardsView({
           </button>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", fontSize: 12, color: "var(--ink-500)" }}>
-          <span className="badge badge-warn">Elemental: Nivelación (25–30%)</span>
-          <span className="badge badge-ok">Adecuado: Meta (50–55%)</span>
-          <span className="badge badge-adv">Expectativa Curricular: Desafío (15–25%)</span>
+          <span className="badge badge-lv1">Elemental: Nivelación (25–30%)</span>
+          <span className="badge badge-lv2">Adecuado: Meta (50–55%)</span>
+          <span className="badge badge-lv3">Expectativa Curricular: Desafío (15–25%)</span>
         </div>
       </div>
 
@@ -757,6 +758,8 @@ export default function StandardsView({
         </div>
       )}
 
+      </div>
+
       {/* =================================================================== */}
       {/* MODO 1: PLAN ANUAL POR ESTÁNDARES (INDEPENDIENTE DE UNIDADES)       */}
       {/* =================================================================== */}
@@ -765,7 +768,7 @@ export default function StandardsView({
           {/* Cabecera del Plan Anual */}
           <div
             className="panel panel-pad"
-            style={{ marginBottom: 16, background: "linear-gradient(135deg, #f3f7fc 0%, #ffffff 72%)" }}
+            style={{ marginBottom: 16, background: "var(--navy-50)" }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 14, flexWrap: "wrap" }}>
               <div style={{ flex: "1 1 440px" }}>
@@ -788,9 +791,9 @@ export default function StandardsView({
                   <span className="badge badge-ok tabular">
                     {annualStandardData.totalUniqueOas} OA del curso integrados ({annualStandardData.totalCoveredUniqueOas} con material en banco)
                   </span>
-                  <span className="badge badge-err">Insuficiente: {activeCourseDoc.puntajes.insuficiente}</span>
-                  <span className="badge badge-warn">Elemental: {activeCourseDoc.puntajes.elemental}</span>
-                  <span className="badge badge-ok">Adecuado: {activeCourseDoc.puntajes.adecuado}</span>
+                  <span className="badge badge-lv0">Insuficiente: {activeCourseDoc.puntajes.insuficiente}</span>
+                  <span className="badge badge-lv1">Elemental: {activeCourseDoc.puntajes.elemental}</span>
+                  <span className="badge badge-lv2">Adecuado: {activeCourseDoc.puntajes.adecuado}</span>
                 </div>
               </div>
               <div className="no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -922,11 +925,11 @@ export default function StandardsView({
                                 {indicator.tema}
                               </strong>
                               {indicator.nivelMinimo.includes("Expectativa") ? (
-                                <span className="badge badge-adv">Expectativa Curricular (Sobre Adecuado)</span>
+                                <span className="badge badge-lv3">Expectativa Curricular (Sobre Adecuado)</span>
                               ) : indicator.nivelMinimo === "Adecuado" ? (
-                                <span className="badge badge-ok">Exigido desde Nivel Adecuado</span>
+                                <span className="badge badge-lv2">Exigido desde Nivel Adecuado</span>
                               ) : (
-                                <span className="badge badge-warn">Progresión Elemental → Adecuado</span>
+                                <span className="badge badge-lv1">Progresión Elemental → Adecuado</span>
                               )}
                             </div>
                             <div style={{ fontSize: 12, color: "var(--ink-500)", marginTop: 4 }}>
@@ -1192,9 +1195,9 @@ export default function StandardsView({
                     {activeUnitLink.notaVinculo} · Cobertura oficial: <strong>{activeDoc.cobertura}</strong> · {activeDoc.decreto}
                   </div>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap", fontSize: 12 }}>
-                    <span className="badge badge-err">Insuficiente: {activeDoc.puntajes.insuficiente}</span>
-                    <span className="badge badge-warn">Elemental: {activeDoc.puntajes.elemental}</span>
-                    <span className="badge badge-ok">Adecuado: {activeDoc.puntajes.adecuado}</span>
+                    <span className="badge badge-lv0">Insuficiente: {activeDoc.puntajes.insuficiente}</span>
+                    <span className="badge badge-lv1">Elemental: {activeDoc.puntajes.elemental}</span>
+                    <span className="badge badge-lv2">Adecuado: {activeDoc.puntajes.adecuado}</span>
                     <span className="badge badge-neutral tabular">
                       {activeUnitLink.oasVinculados} OA vinculados · {activeUnitLink.indicadoresUnidad.length} indicadores únicos en {selUnit}
                     </span>
@@ -1287,7 +1290,7 @@ export default function StandardsView({
                         <strong style={{ fontSize: 13, color: "var(--navy-950)" }}>{ind.tema}</strong>
                         <span className="badge badge-neutral">{ind.eje}</span>
                         {ind.nivelMinimo.includes("Expectativa") && (
-                          <span className="badge badge-adv">Solo Expectativa Curricular (Sobre Adecuado)</span>
+                          <span className="badge badge-lv3">Solo Expectativa Curricular (Sobre Adecuado)</span>
                         )}
                       </div>
                       <div className="std-tier-grid">

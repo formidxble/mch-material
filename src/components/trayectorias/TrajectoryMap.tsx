@@ -42,9 +42,9 @@ type Selection =
 type ScopeMode = "immediate" | "full";
 
 function levelAccent(nivelMinimo: string): string {
-  if (nivelMinimo.includes("Expectativa")) return "#4338ca";
-  if (nivelMinimo === "Adecuado") return "#0e6f67";
-  return "#c2610c";
+  if (nivelMinimo.includes("Expectativa")) return "#1a2f9e";
+  if (nivelMinimo === "Adecuado") return "#1f3fd6";
+  return "#8ea2f0";
 }
 
 function relationLabelForMilestone(curso: string, milestone: SimceMilestone, oaVinculo: string): string {
@@ -217,7 +217,7 @@ export default function TrajectoryMap({
             stdToOas.set(m.code, oSet);
 
             const ind = stdByCode.get(m.code)!;
-            const thColor = threadById.get(ind.threads[0])?.color || "#1c3d6e";
+            const thColor = threadById.get(ind.threads[0])?.color || "#1f3fd6";
             edges.push({
               oaId: oa.id,
               stdCode: m.code,
@@ -488,8 +488,8 @@ export default function TrajectoryMap({
                 cursor: "pointer",
                 padding: "4px 10px",
                 borderRadius: 999,
-                background: highlightGaps ? "var(--elem-bg)" : "transparent",
-                border: `1px solid ${highlightGaps ? "var(--elem-bd)" : "var(--border)"}`,
+                background: highlightGaps ? "var(--warn-bg)" : "transparent",
+                border: `1px solid ${highlightGaps ? "var(--warn-bd)" : "var(--border)"}`,
               }}
             >
               <input
@@ -518,19 +518,19 @@ export default function TrajectoryMap({
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", fontSize: 11.5, color: "var(--ink-500)", alignItems: "center" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#0e6f67", display: "inline-block" }} />
+                <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#1f3fd6", display: "inline-block" }} />
                 OA con material
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <span style={{ width: 9, height: 9, borderRadius: "50%", border: "2px solid #c2610c", background: "#fef6e7", display: "inline-block" }} />
+                <span style={{ width: 9, height: 9, borderRadius: "50%", border: "2px solid #c98a00", background: "#ffefc9", display: "inline-block" }} />
                 OA sin material
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <span style={{ width: 16, height: 2, background: "#1c3d6e", display: "inline-block" }} />
+                <span style={{ width: 16, height: 2, background: "#1f3fd6", display: "inline-block" }} />
                 Vínculo directo
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <span style={{ width: 16, height: 0, borderTop: "2px dashed #64758d", display: "inline-block" }} />
+                <span style={{ width: 16, height: 0, borderTop: "2px dashed #7080b0", display: "inline-block" }} />
                 Progresión previa
               </span>
             </div>
@@ -554,15 +554,15 @@ export default function TrajectoryMap({
                     width={ch.w}
                     height={42}
                     rx={10}
-                    fill={ch.relation === "Directo" ? "#e7f6f3" : ch.relation === "Progresión a Directo" ? "#e6effa" : "#eef2ff"}
-                    stroke={ch.relation === "Directo" ? "#98d8ce" : ch.relation === "Progresión a Directo" ? "#c8daf4" : "#c5cdfa"}
+                    fill={ch.relation === "Directo" ? "#e3e9ff" : ch.relation === "Progresión a Directo" ? "#eef2ff" : "#eef2ff"}
+                    stroke={ch.relation === "Directo" ? "#a9b9ff" : ch.relation === "Progresión a Directo" ? "#bcc9ff" : "#d9e1ff"}
                   />
                   <text
                     x={12}
                     y={18}
                     fontSize={12.5}
                     fontWeight={800}
-                    fill="#0c1b33"
+                    fill="#0e1a4a"
                   >
                     {ch.curso}
                   </text>
@@ -572,8 +572,8 @@ export default function TrajectoryMap({
                     textAnchor="end"
                     fontSize={10.5}
                     fontWeight={700}
-                    fill="#3a4d68"
-                    fontFamily="JetBrains Mono, monospace"
+                    fill="#34426f"
+                    fontFamily="inherit"
                   >
                     {ch.count} OA
                   </text>
@@ -582,7 +582,7 @@ export default function TrajectoryMap({
                     y={34}
                     fontSize={10}
                     fontWeight={600}
-                    fill={ch.relation === "Directo" ? "#0e6f67" : ch.relation === "Progresión a Directo" ? "#1c3d6e" : "#3730a3"}
+                    fill={ch.relation === "Directo" ? "#1f3fd6" : ch.relation === "Progresión a Directo" ? "#1f3fd6" : "#52608f"}
                   >
                     {ch.relation}
                   </text>
@@ -591,7 +591,7 @@ export default function TrajectoryMap({
 
               {/* Encabezado de la Columna Meta SIMCE */}
               <g transform={`translate(${layout.stdX}, 8)`}>
-                <rect x={0} y={0} width={layout.stdW} height={42} rx={10} fill="#0d1f3a" />
+                <rect x={0} y={0} width={layout.stdW} height={42} rx={10} fill="#0e1a4a" />
                 <text x={13} y={18} fontSize={12.5} fontWeight={800} fill="#ffffff">
                   META: {activeMilestone.shortLabel}
                 </text>
@@ -627,7 +627,7 @@ export default function TrajectoryMap({
                       key={`${edge.oaId}-${edge.stdCode}-${idx}`}
                       d={d}
                       className="traj-edge"
-                      stroke={isHighlighted ? edge.color : "#8796ab"}
+                      stroke={isHighlighted ? edge.color : "#a9b9ff"}
                       strokeWidth={isHighlighted ? (edge.direct ? 2.6 : 2.1) : 1.1}
                       strokeDasharray={edge.direct ? undefined : "5 4"}
                       opacity={opacity}
@@ -663,21 +663,21 @@ export default function TrajectoryMap({
                         rx={9}
                         fill={
                           isSelected
-                            ? "#13294b"
+                            ? "#1a34b8"
                             : isGapEmphasis
-                            ? "#fef6e7"
+                            ? "#ffefc9"
                             : isActive && focusSets.hasFocus
                             ? "#ffffff"
-                            : "#faf9f5"
+                            : "#f4f6ff"
                         }
                         stroke={
                           isSelected
-                            ? "#0d1f3a"
+                            ? "#0e1a4a"
                             : isGapEmphasis
-                            ? "#d97706"
+                            ? "#c98a00"
                             : isActive && focusSets.hasFocus
-                            ? "#1c3d6e"
-                            : "#d6d3c9"
+                            ? "#1f3fd6"
+                            : "#bcc9ff"
                         }
                         strokeWidth={isSelected || (isActive && focusSets.hasFocus) ? 1.8 : 1}
                       />
@@ -686,8 +686,8 @@ export default function TrajectoryMap({
                         cx={12}
                         cy={15}
                         r={4}
-                        fill={oa.covered ? (isSelected ? "#5eead4" : "#0e6f67") : "#fef6e7"}
-                        stroke={oa.covered ? "none" : "#c2610c"}
+                        fill={oa.covered ? (isSelected ? "#bcc9ff" : "#1f3fd6") : "#ffefc9"}
+                        stroke={oa.covered ? "none" : "#c98a00"}
                         strokeWidth={1.6}
                       />
                       <text
@@ -695,8 +695,8 @@ export default function TrajectoryMap({
                         y={18.5}
                         fontSize={11.5}
                         fontWeight={800}
-                        fontFamily="JetBrains Mono, monospace"
-                        fill={isSelected ? "#ffffff" : "#0c1b33"}
+                        fontFamily="inherit"
+                        fill={isSelected ? "#ffffff" : "#0e1a4a"}
                       >
                         {oa.oa}
                       </text>
@@ -706,7 +706,7 @@ export default function TrajectoryMap({
                         textAnchor="end"
                         fontSize={9.5}
                         fontWeight={600}
-                        fill={isSelected ? "rgba(255,255,255,0.75)" : oa.covered ? "#0e6f67" : "#a6520a"}
+                        fill={isSelected ? "rgba(255,255,255,0.75)" : oa.covered ? "#1f3fd6" : "#6b4500"}
                       >
                         {oa.covered ? `${oa.mats} rec.` : "Brecha"}
                       </text>
@@ -714,7 +714,7 @@ export default function TrajectoryMap({
                         x={10}
                         y={34}
                         fontSize={10.2}
-                        fill={isSelected ? "rgba(255,255,255,0.85)" : "#52637a"}
+                        fill={isSelected ? "rgba(255,255,255,0.85)" : "#52608f"}
                       >
                         {excerpt}
                       </text>
@@ -749,8 +749,8 @@ export default function TrajectoryMap({
                       width={pos.w}
                       height={pos.h}
                       rx={10}
-                      fill={isSelected ? "#13294b" : "#ffffff"}
-                      stroke={isSelected ? "#0d1f3a" : isActive && focusSets.hasFocus ? barColor : "#cdc9be"}
+                      fill={isSelected ? "#1a34b8" : "#ffffff"}
+                      stroke={isSelected ? "#0e1a4a" : isActive && focusSets.hasFocus ? barColor : "#bcc9ff"}
                       strokeWidth={isSelected ? 2.2 : isActive && focusSets.hasFocus ? 1.8 : 1.1}
                     />
                     {/* Barra lateral de nivel mínimo */}
@@ -767,8 +767,8 @@ export default function TrajectoryMap({
                       y={18}
                       fontSize={11.5}
                       fontWeight={800}
-                      fontFamily="JetBrains Mono, monospace"
-                      fill={isSelected ? "#93c5fd" : "#1c3d6e"}
+                      fontFamily="inherit"
+                      fill={isSelected ? "#bcc9ff" : "#1f3fd6"}
                     >
                       {ind.code}
                     </text>
@@ -778,8 +778,8 @@ export default function TrajectoryMap({
                       textAnchor="end"
                       fontSize={10}
                       fontWeight={700}
-                      fontFamily="JetBrains Mono, monospace"
-                      fill={isSelected ? "#5eead4" : "#0e6f67"}
+                      fontFamily="inherit"
+                      fill={isSelected ? "#bcc9ff" : "#1f3fd6"}
                     >
                       {oaCount} OA
                     </text>
@@ -790,7 +790,7 @@ export default function TrajectoryMap({
                         y={33 + lIdx * 13}
                         fontSize={10.8}
                         fontWeight={600}
-                        fill={isSelected ? "#ffffff" : "#14253f"}
+                        fill={isSelected ? "#ffffff" : "#0e1a4a"}
                       >
                         {ln}
                       </text>

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   AlertOctagon,
   AlertTriangle,
@@ -8,10 +8,12 @@ import {
   ExternalLink,
   Eye,
   FolderOpen,
+  Info,
   Printer,
   Search,
   Users,
 } from "lucide-react";
+import { displayName } from "../display";
 import {
   AUDIT_CATEGORY_META,
   normText,
@@ -29,10 +31,26 @@ interface Props {
   onCopyText: (text: string, label: string) => void;
 }
 
-type SeverityFilter = "errores" | "critico" | "moderado" | "limpio" | "todos";
+const DOCS_STEP = 20;
+
+const SEVERITY_PILL = { critico: "crit", moderado: "mod", leve: "leve" } as const;
+const SEVERITY_LABEL = { critico: "Crítico", moderado: "Moderado", leve: "Leve" } as const;
+
+type SeverityFilter = "errores" | "critico" | "moderado" | "leve" | "limpio" | "todos";
 type TeacherSort = "criticos" | "tasa" | "docs" | "nombre";
 
 const CYCLES = ["1° Ciclo", "2° Ciclo", "Enseñanza Media"] as const;
+
+function matchesSeverity(it: TeacherAuditDoc, filter: SeverityFilter): boolean {
+  if (filter === "todos") return true;
+  if (filter === "errores") return it.severity === "critico" || it.severity === "moderado";
+  return it.severity === filter;
+}
+
+/** Categorías del documento con al menos un hallazgo crítico o moderado */
+function relevantCategories(it: TeacherAuditDoc): Set<AuditErrorCategory> {
+  return new Set(it.hallazgos.filter((h) => h.severidad !== "leve").map((h) => h.categoria));
+}
 
 function cicloOfDoc(it: { ciclo?: string; curso: string }): string {
   if (it.ciclo && (CYCLES as readonly string[]).includes(it.ciclo)) return it.ciclo;
@@ -54,7 +72,26 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
   const [cursoFilter, setCursoFilter] = useState<string>("");
   const [asigFilter, setAsigFilter] = useState<string>("");
   const [query, setQuery] = useState<string>("");
-  const [showLimit, setShowLimit] = useState<number>(60);
+  const [showLimit, setShowLimit] = useState<number>(DOCS_STEP);
+
+  // La evidencia va plegada en pantalla, pero debe salir completa al imprimir
+  useEffect(() => {
+    let opened: HTMLDetailsElement[] = [];
+    const expand = () => {
+      opened = Array.from(document.querySelectorAll<HTMLDetailsElement>(".audit-details:not([open])"));
+      for (const d of opened) d.open = true;
+    };
+    const restore = () => {
+      for (const d of opened) d.open = false;
+      opened = [];
+    };
+    window.addEventListener("beforeprint", expand);
+    window.addEventListener("afterprint", restore);
+    return () => {
+      window.removeEventListener("beforeprint", expand);
+      window.removeEventListener("afterprint", restore);
+    };
+  }, []);
 
   const materialById = useMemo(() => {
     const map = new Map<string, MaterialItem>();
@@ -94,6 +131,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
         docs_2026: number;
         criticos: number;
         moderados: number;
+        leves: number;
         limpios: number;
         con_errores: number;
         tasa_error_pct: number;
@@ -120,6 +158,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
             docs_2026: 0,
             criticos: 0,
             moderados: 0,
+            leves: 0,
             limpios: 0,
             con_errores: 0,
             tasa_error_pct: 0,
@@ -139,11 +178,13 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
         } else if (it.severity === "moderado") {
           rec.moderados += 1;
           rec.con_errores += 1;
+        } else if (it.severity === "leve") {
+          rec.leves += 1;
         } else {
           rec.limpios += 1;
         }
         rec.ciclos.add(c);
-        for (const cat of it.error_categories) {
+        for (const cat of relevantCategories(it)) {
           rec.by_category[cat] = (rec.by_category[cat] || 0) + 1;
         }
       }
@@ -201,12 +242,13 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();
     for (const it of teacherScopedItems) {
+      if (!matchesSeverity(it, severityFilter)) continue;
       for (const cat of it.error_categories) {
         map.set(cat, (map.get(cat) || 0) + 1);
       }
     }
     return map;
-  }, [teacherScopedItems]);
+  }, [teacherScopedItems, severityFilter]);
 
   const yearTrend = useMemo(() => {
     const stats = {
@@ -225,10 +267,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
   const filteredItems = useMemo(() => {
     const nq = normText(query.trim());
     const list = teacherScopedItems.filter((it) => {
-      if (severityFilter === "errores" && it.severity === "limpio") return false;
-      if (severityFilter === "critico" && it.severity !== "critico") return false;
-      if (severityFilter === "moderado" && it.severity !== "moderado") return false;
-      if (severityFilter === "limpio" && it.severity !== "limpio") return false;
+      if (!matchesSeverity(it, severityFilter)) return false;
       if (categoryFilter && !it.error_categories.includes(categoryFilter as AuditErrorCategory)) {
         return false;
       }
@@ -243,7 +282,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
       }
       return true;
     });
-    const sevRank = { critico: 0, moderado: 1, limpio: 2 };
+    const sevRank = { critico: 0, moderado: 1, leve: 2, limpio: 3 };
     return list.sort((a, b) => {
       const sr = sevRank[a.severity] - sevRank[b.severity];
       if (sr !== 0) return sr;
@@ -321,7 +360,12 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
     const errs = teacherScopedItems.filter((x) => x.severity !== "limpio");
     const crits = errs.filter((x) => x.severity === "critico");
     const mods = errs.filter((x) => x.severity === "moderado");
-    const topCats = Array.from(categoryCounts.entries())
+    const leves = errs.filter((x) => x.severity === "leve");
+    const catCounts = new Map<string, number>();
+    for (const it of errs) {
+      for (const cat of relevantCategories(it)) catCounts.set(cat, (catCounts.get(cat) || 0) + 1);
+    }
+    const topCats = Array.from(catCounts.entries())
       .sort((a, b) => b[1] - a[1])
       .slice(0, 6)
       .map(([k, v]) => `- ${AUDIT_CATEGORY_META[k as AuditErrorCategory]?.label || k}: ${v} docs`)
@@ -337,7 +381,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
 
     const brief = [
       `PAUTA DE RETROALIMENTACIÓN UTP (2025–2026) — ${scopeLabel}`,
-      `Documentos revisados: ${teacherScopedItems.length} | Críticos: ${crits.length} | Moderados: ${mods.length} | Sin errores: ${teacherScopedItems.length - errs.length}`,
+      `Documentos revisados: ${teacherScopedItems.length} | Críticos: ${crits.length} | Moderados: ${mods.length} | Solo detalles leves: ${leves.length} | Sin errores: ${teacherScopedItems.length - errs.length}`,
       `Carpeta Drive con copias destacadas (errores/): ${activeFolder.url}`,
       "",
       "PATRONES RECURRENTES DETECTADOS:",
@@ -425,51 +469,30 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
     let total = 0;
     let crit = 0;
     let mod = 0;
+    let leve = 0;
     let clean = 0;
     for (const it of audit.items) {
       if (cicloFilter && cicloOfDoc(it) !== cicloFilter) continue;
       total += 1;
       if (it.severity === "critico") crit += 1;
       else if (it.severity === "moderado") mod += 1;
+      else if (it.severity === "leve") leve += 1;
       else clean += 1;
     }
-    return { total, crit, mod, clean, err: crit + mod };
+    return { total, crit, mod, leve, clean, err: crit + mod };
   }, [audit.items, cicloFilter]);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {/* Cabecera ejecutiva */}
-      <section className="panel panel-pad">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            gap: 12,
-            flexWrap: "wrap",
-          }}
-        >
+      <header className="section-head" style={{ marginBottom: 10 }}>
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <span className="badge badge-danger" style={{ fontWeight: 700 }}>
-                <AlertOctagon size={12} /> Auditoría Curricular UTP · 2025–2026
-              </span>
-              <span className="badge badge-navy tabular">
-                {audit.teachers.length} docentes · {audit.meta.total_unique_docs} documentos únicos auditados
-              </span>
-              <span className="badge badge-warn tabular">
-                {audit.meta.total_con_errores} con hallazgos ({audit.meta.total_criticos} críticos ·{" "}
-                {audit.meta.total_moderados} moderados)
-              </span>
-            </div>
-            <h2 style={{ margin: "8px 0 4px", fontSize: 19, color: "var(--navy-950)" }}>
-              Revisión Exhaustiva de Material Docente — Coherencia OA y Calidad Técnica
-            </h2>
-            <p style={{ margin: 0, fontSize: 13, color: "var(--ink-600)", maxWidth: 880 }}>
-              Evaluación documento por documento del material pedagógico (2025–2026) por ciclo y docente,
-              contrastado contra el catálogo oficial de OA MINEDUC. Todos los documentos con hallazgos cuentan
-              con <strong>copia destacada en amarillo y portada UTP</strong> (sin mover los originales) en{" "}
-              <code>errores/</code> de Google Drive.
+            <h1>Revisión de Material Docente</h1>
+            <p className="tabular">
+              Auditoría curricular UTP 2025–2026 · {audit.teachers.length} docentes · {audit.meta.total_unique_docs} documentos
+              únicos · {audit.meta.total_con_errores} por corregir ({audit.meta.total_criticos} críticos,{" "}
+              {audit.meta.total_moderados} moderados)
+              {audit.meta.total_leves ? ` · ${audit.meta.total_leves} solo con detalles leves` : ""}
             </p>
           </div>
 
@@ -492,7 +515,20 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
               <Printer size={14} /> Imprimir
             </button>
           </div>
-        </div>
+      </header>
+
+      <section className="panel panel-pad">
+        <p style={{ margin: 0, fontSize: 13, color: "var(--ink-600)", maxWidth: 880 }}>
+          Evaluación documento por documento del material pedagógico (2025–2026) por ciclo y docente,
+          contrastado contra el catálogo oficial de OA MINEDUC. Todos los documentos con hallazgos cuentan
+          con <strong>copia destacada en amarillo y portada UTP</strong> (sin mover los originales) en{" "}
+          <code>errores/</code> de Google Drive. Esas copias conservan los niveles de la revisión anterior.
+        </p>
+        <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--ink-600)", maxWidth: 880 }}>
+          <strong>Crítico:</strong> impide responder o cambia la nota. <strong>Moderado:</strong> conviene
+          corregirlo antes de volver a usar el material. <strong>Leve:</strong> detalle de forma; no cuenta como
+          error.
+        </p>
 
         {/* Selector de Ciclo + Buscador y Orden de Docentes */}
         <div
@@ -517,7 +553,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 setSelectedTeacher("ALL");
                 setCursoFilter("");
                 setAsigFilter("");
-                setShowLimit(60);
+                setShowLimit(DOCS_STEP);
               }}
             >
               Todos los ciclos <strong className="tabular">({audit.meta.total_unique_docs})</strong>
@@ -535,7 +571,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                     setSelectedTeacher("ALL");
                     setCursoFilter("");
                     setAsigFilter("");
-                    setShowLimit(60);
+                    setShowLimit(DOCS_STEP);
                   }}
                 >
                   {c}{" "}
@@ -592,7 +628,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
               setSelectedTeacher("ALL");
               setCursoFilter("");
               setAsigFilter("");
-              setShowLimit(60);
+              setShowLimit(DOCS_STEP);
             }}
           >
             <div className="audit-teacher-top">
@@ -605,11 +641,12 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
             <div className="audit-kpi-row tabular">
               <span className="audit-pill crit">{cycleScopedTotal.crit} críticos</span>
               <span className="audit-pill mod">{cycleScopedTotal.mod} moderados</span>
+              <span className="audit-pill leve">{cycleScopedTotal.leve} leves</span>
               <span className="audit-pill clean">{cycleScopedTotal.clean} limpios</span>
             </div>
             <div style={{ fontSize: 11.5, color: "var(--ink-500)", marginTop: 6 }}>
-              {Math.round((100 * cycleScopedTotal.err) / Math.max(1, cycleScopedTotal.total))}% con
-              observaciones (incluye trabajos en dupla)
+              {Math.round((100 * cycleScopedTotal.err) / Math.max(1, cycleScopedTotal.total))}% por
+              corregir (incluye trabajos en dupla)
             </div>
           </button>
 
@@ -631,7 +668,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                   setSelectedTeacher(t.teacher);
                   setCursoFilter("");
                   setAsigFilter("");
-                  setShowLimit(60);
+                  setShowLimit(DOCS_STEP);
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -639,7 +676,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                     setSelectedTeacher(t.teacher);
                     setCursoFilter("");
                     setAsigFilter("");
-                    setShowLimit(60);
+                    setShowLimit(DOCS_STEP);
                   }
                 }}
               >
@@ -653,10 +690,11 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 <div className="audit-kpi-row tabular">
                   <span className="audit-pill crit">{t.criticos} críticos</span>
                   <span className="audit-pill mod">{t.moderados} moderados</span>
+                  <span className="audit-pill leve">{t.leves} leves</span>
                   <span className="audit-pill clean">{t.limpios} limpios</span>
                 </div>
 
-                <div className="audit-bar-track" title={`${t.tasa_error_pct}% con errores`}>
+                <div className="audit-bar-track" title={`${t.tasa_error_pct}% con errores críticos o moderados`}>
                   <div
                     className="audit-bar-crit"
                     style={{ width: `${(100 * t.criticos) / Math.max(1, t.total_docs)}%` }}
@@ -668,7 +706,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 </div>
 
                 <div style={{ fontSize: 11.5, color: "var(--ink-600)", marginTop: 6 }}>
-                  <strong>{t.tasa_error_pct}%</strong> con hallazgos · 2025 ({t.docs_2025}) / 2026 ({t.docs_2026})
+                  <strong>{t.tasa_error_pct}%</strong> por corregir · 2025 ({t.docs_2025}) / 2026 ({t.docs_2026})
                 </div>
 
                 {topCatEntries.length > 0 && (
@@ -694,7 +732,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                           setCicloFilter(c);
                           setCursoFilter("");
                           setAsigFilter("");
-                          setShowLimit(60);
+                          setShowLimit(DOCS_STEP);
                         }}
                         title={`Ver solo ${c} de ${t.teacher}`}
                       >
@@ -798,7 +836,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 className={`audit-cat-chip ${meta.tone} ${categoryFilter === cat ? "active" : ""}`}
                 onClick={() => {
                   setCategoryFilter(categoryFilter === cat ? "" : cat);
-                  if (severityFilter === "limpio") setSeverityFilter("errores");
+                  if (severityFilter === "limpio") setSeverityFilter("todos");
                 }}
               >
                 {meta.label} <strong className="tabular">({cnt})</strong>
@@ -824,7 +862,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
-                setShowLimit(60);
+                setShowLimit(DOCS_STEP);
               }}
             />
           </div>
@@ -834,14 +872,15 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
             value={severityFilter}
             onChange={(e) => {
               setSeverityFilter(e.target.value as SeverityFilter);
-              setShowLimit(60);
+              setShowLimit(DOCS_STEP);
             }}
             aria-label="Filtrar por severidad"
           >
             <option value="errores">Con errores (Críticos + Moderados)</option>
             <option value="critico">Solo Críticos</option>
             <option value="moderado">Solo Moderados</option>
-            <option value="limpio">Sin errores relevantes</option>
+            <option value="leve">Solo detalles leves</option>
+            <option value="limpio">Sin hallazgos</option>
             <option value="todos">Todos los documentos</option>
           </select>
 
@@ -851,7 +890,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
             onChange={(e) => {
               setCicloFilter(e.target.value);
               setCursoFilter("");
-              setShowLimit(60);
+              setShowLimit(DOCS_STEP);
             }}
             aria-label="Filtrar por ciclo"
           >
@@ -912,7 +951,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 setCursoFilter("");
                 setAsigFilter("");
                 setSeverityFilter("errores");
-                setShowLimit(60);
+                setShowLimit(DOCS_STEP);
               }}
             >
               Limpiar
@@ -945,12 +984,17 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                         <AlertTriangle size={12} /> Moderado
                       </span>
                     )}
-                    {it.severity === "limpio" && (
-                      <span className="audit-pill clean">
-                        <CheckCircle2 size={12} /> Sin errores relevantes
+                    {it.severity === "leve" && (
+                      <span className="audit-pill leve">
+                        <Info size={12} /> Leve
                       </span>
                     )}
-                    <span className="badge badge-navy">{it.teachers.join(" · ")}</span>
+                    {it.severity === "limpio" && (
+                      <span className="audit-pill clean">
+                        <CheckCircle2 size={12} /> Sin hallazgos
+                      </span>
+                    )}
+                    {it.teachers.length > 0 && <span className="badge badge-navy">{it.teachers.join(" · ")}</span>}
                     <span className="badge">{it.anio}</span>
                     <span className="badge">{it.curso}</span>
                     <span className="badge">{it.asignatura}</span>
@@ -960,12 +1004,15 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                     </span>
                   </div>
 
-                  <h4 style={{ margin: "2px 0 0", fontSize: 14.5, color: "var(--navy-950)", wordBreak: "break-word" }}>
-                    {it.name}
+                  <h4
+                    style={{ margin: "2px 0 0", fontSize: 14.5, color: "var(--navy-950)", wordBreak: "break-word" }}
+                    title={it.name}
+                  >
+                    {displayName(it).title}
                   </h4>
                 </div>
 
-                <div className="no-print" style={{ display: "flex", gap: 6, flexWrap: "wrap", flexShrink: 0 }}>
+                <div className="no-print" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   <button
                     type="button"
                     className="btn btn-sm btn-primary"
@@ -1000,6 +1047,16 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                 </div>
               </div>
 
+              {it.hallazgos.length > 0 && (
+                <ul className="audit-finding-summary">
+                  {it.hallazgos.map((h, idx) => (
+                    <li key={idx} className={h.severidad}>{h.titulo}</li>
+                  ))}
+                </ul>
+              )}
+
+              <details className="audit-details">
+              <summary>Ver evidencia y sugerencia</summary>
               {/* Comparación OA declarado vs Contenido real */}
               <div className="audit-compare-grid">
                 <div className="audit-compare-box">
@@ -1020,7 +1077,8 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                     return (
                       <div key={idx} className={`audit-finding-item ${h.severidad}`}>
                         <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 2 }}>
-                          <span className={`audit-pill ${h.severidad === "critico" ? "crit" : "mod"}`}>
+                          <span className={`audit-pill ${SEVERITY_PILL[h.severidad]}`}>
+                            {SEVERITY_LABEL[h.severidad]} ·{" "}
                             {meta?.label || h.categoria}
                           </span>
                           <strong style={{ fontSize: 13, color: "var(--ink-900)" }}>{h.titulo}</strong>
@@ -1039,6 +1097,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
                   <strong>Sugerencia de retroalimentación:</strong> {it.recomendacion}
                 </div>
               )}
+              </details>
             </article>
           );
         })}
@@ -1051,7 +1110,7 @@ export default function TeacherAuditView({ audit, dataset, onPreview, onCopyText
 
         {filteredItems.length > showLimit && (
           <div style={{ textAlign: "center", padding: 8 }}>
-            <button type="button" className="btn btn-primary" onClick={() => setShowLimit((n) => n + 60)}>
+            <button type="button" className="btn btn-primary" onClick={() => setShowLimit((n) => n + DOCS_STEP)}>
               Mostrar más documentos ({filteredItems.length - showLimit} restantes)
             </button>
           </div>

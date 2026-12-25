@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Award,
   BookMarked,
@@ -7,7 +7,6 @@ import {
   Copy,
   ExternalLink,
   FolderOpen,
-  Layers,
   LayoutGrid,
   Search,
   SlidersHorizontal,
@@ -21,6 +20,7 @@ import {
   CICLO_ORDER,
   groupMaterialsForDisplay,
   isExternalSource,
+  normText,
   sortCursos,
   type BancoDataset,
   type MaterialItem,
@@ -28,7 +28,10 @@ import {
   type StandardIndicator,
   type StandardsDataset,
 } from "../types";
+import { sortGroups, type MaterialSort } from "../display";
 import MaterialCard from "./MaterialCard";
+
+const CARDS_STEP = 24;
 
 interface PlannerBoardProps {
   dataset: BancoDataset;
@@ -79,6 +82,8 @@ export default function PlannerBoard({
   const [visualSelectorOpen, setVisualSelectorOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [oaPanelOpen, setOaPanelOpen] = useState(false);
+  const [sort, setSort] = useState<MaterialSort>("recientes");
+  const [cardLimit, setCardLimit] = useState(CARDS_STEP);
 
   const activeFilterCount =
     (tipoFilter ? 1 : 0) +
@@ -225,7 +230,7 @@ export default function PlannerBoard({
 
   // Materiales visibles tras filtrar unidad, tipo, origen, año, OA y texto
   const visibleMaterials = useMemo(() => {
-    const q = localQ.trim().toLowerCase();
+    const tokens = normText(localQ).split(/\s+/).filter(Boolean);
     return subjectMaterials.filter((m) => {
       if (selectedUnit && selectedUnit !== "Todas" && m.unidad !== selectedUnit) return false;
       if (tipoFilter && m.tipo !== tipoFilter) return false;
@@ -242,15 +247,22 @@ export default function PlannerBoard({
         return false;
       }
       if (oaFilter && !m.oas.includes(oaFilter)) return false;
-      if (q && !m.searchText.includes(q)) return false;
+      if (!tokens.every((t) => m.searchText.includes(t))) return false;
       return true;
     });
   }, [subjectMaterials, selectedUnit, tipoFilter, origenFilter, anioFilter, oaFilter, localQ]);
 
   const groupedMaterials = useMemo(
-    () => groupMaterialsForDisplay(visibleMaterials, allMaterialsById, collapseVersions),
-    [visibleMaterials, allMaterialsById, collapseVersions],
+    () => sortGroups(groupMaterialsForDisplay(visibleMaterials, allMaterialsById, collapseVersions), sort),
+    [visibleMaterials, allMaterialsById, collapseVersions, sort],
   );
+
+  // Volver al primer tramo de tarjetas cuando cambia lo que se está mirando (no al planificar o reubicar)
+  useEffect(() => {
+    setCardLimit(CARDS_STEP);
+  }, [selectedCiclo, selectedCurso, selectedAsig, selectedUnit, tipoFilter, origenFilter, anioFilter, oaFilter, localQ, collapseVersions, sort]);
+
+  const remainingCards = Math.max(0, groupedMaterials.length - cardLimit);
 
   // Orígenes presentes en la selección actual
   const origenesAvailable = useMemo(() => {
@@ -376,13 +388,16 @@ export default function PlannerBoard({
 
   return (
     <section aria-label="Planificador visual por curso y unidad">
-      <div className="section-head" style={{ marginBottom: 14 }}>
+      <div className="section-head is-joined">
         <div>
           <h1>
             {selectedCurso} · {selectedAsig}
           </h1>
-          <p>
-            Explora recursos por unidad junto a los OA MINEDUC y Estándares SIMCE.
+          <p className="tabular">
+            {subjectMaterials.length.toLocaleString("es-CL")} {subjectMaterials.length === 1 ? "archivo" : "archivos"}
+            {activeSubjectInfo && activeSubjectInfo.pct !== null && (
+              <> · {activeSubjectInfo.pct}% de los OA del año tiene material</>
+            )}
           </p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
@@ -400,6 +415,7 @@ export default function PlannerBoard({
       </div>
 
       {/* Selector compacto de contexto (Ciclo · Curso · Asignatura) + vista visual opcional */}
+      <div className="hero-band">
       <div className="compact-selector-bar">
         <div className="compact-selector-row">
           <div className="compact-field">
@@ -466,12 +482,6 @@ export default function PlannerBoard({
             </select>
           </div>
 
-          {activeSubjectInfo && activeSubjectInfo.pct !== null && (
-            <span className="badge badge-ok tabular" title="Porcentaje de OA MINEDUC cubiertos en esta asignatura">
-              {activeSubjectInfo.pct}% OA
-            </span>
-          )}
-
           <button
             type="button"
             className={`btn btn-sm ${visualSelectorOpen ? "btn-primary" : ""}`}
@@ -484,7 +494,7 @@ export default function PlannerBoard({
         </div>
 
         {visualSelectorOpen && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingTop: 10, borderTop: "1px solid var(--border)" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingTop: 10, borderTop: "1px solid #4262ea" }}>
             <div>
               <div className="step-label">1. Ciclo</div>
               <div className="cycle-pills">
@@ -603,7 +613,6 @@ export default function PlannerBoard({
                   setOaFilter("");
                 }}
               >
-                <Layers size={13} />
                 {u.startsWith("Transversal") ? "Transversal" : u}
                 <span className="tabular" style={{ opacity: 0.78, fontSize: 11.5 }}>
                   ({cnt})
@@ -636,6 +645,8 @@ export default function PlannerBoard({
             {activeFilterCount > 0 && <span className="filter-count-dot tabular">{activeFilterCount}</span>}
           </button>
         </div>
+      </div>
+
       </div>
 
       {/* Panel agrupado de filtros secundarios */}
@@ -905,17 +916,17 @@ export default function PlannerBoard({
                                   <span className="mono">{ind.code}</span> · {ind.tema}
                                 </div>
                                 {ind.elemental && (
-                                  <div style={{ fontSize: 11, color: "var(--warn-fg)", marginBottom: 2 }}>
+                                  <div style={{ fontSize: 11, color: "var(--lv1-fg)", marginBottom: 2 }}>
                                     <strong>Elemental:</strong> {ind.elemental}
                                   </div>
                                 )}
                                 {ind.adecuado && (
-                                  <div style={{ fontSize: 11, color: "var(--ok-fg)", marginBottom: 2 }}>
+                                  <div style={{ fontSize: 11, color: "var(--lv2-fg)", marginBottom: 2 }}>
                                     <strong>Adecuado:</strong> {ind.adecuado}
                                   </div>
                                 )}
                                 {ind.avanzado && (
-                                  <div style={{ fontSize: 11, color: "#3730a3" }}>
+                                  <div style={{ fontSize: 11, color: "var(--lv3-fg)" }}>
                                     <strong>Avanzado:</strong> {ind.avanzado}
                                   </div>
                                 )}
@@ -1018,8 +1029,25 @@ export default function PlannerBoard({
           </button>
         </div>
       ) : (
+        <>
+        <div className="results-bar">
+          <span className="tabular" role="status">
+            <strong>{groupedMaterials.length.toLocaleString("es-CL")}</strong>{" "}
+            {groupedMaterials.length === 1 ? "material" : "materiales"}
+            {selectedUnit !== "Todas" && ` en ${selectedUnit}`}
+            {visibleMaterials.length > groupedMaterials.length &&
+              ` (${visibleMaterials.length.toLocaleString("es-CL")} archivos contando versiones)`}
+          </span>
+          <label className="results-sort">
+            Ordenar
+            <select className="select" value={sort} onChange={(e) => setSort(e.target.value as MaterialSort)}>
+              <option value="recientes">Más recientes</option>
+              <option value="nombre">Nombre (A–Z)</option>
+            </select>
+          </label>
+        </div>
         <div className="cards-grid">
-          {groupedMaterials.map(({ primary, versions }) => (
+          {groupedMaterials.slice(0, cardLimit).map(({ primary, versions }) => (
             <MaterialCard
               key={primary.id}
               material={primary}
@@ -1031,9 +1059,22 @@ export default function PlannerBoard({
               onTogglePlan={onTogglePlan}
               onRelocate={onRelocate}
               onClickOa={(code) => setOaFilter(oaFilter === code ? "" : code)}
+              showUnit={selectedUnit === "Todas"}
+              oaCatalog={dataset.oaCatalog}
             />
           ))}
         </div>
+        {remainingCards > 0 && (
+          <div className="load-more">
+            <button type="button" className="btn" onClick={() => setCardLimit((n) => n + CARDS_STEP)}>
+              Mostrar {Math.min(CARDS_STEP, remainingCards)} más
+            </button>
+            <span className="tabular">
+              Viendo {cardLimit} de {groupedMaterials.length}
+            </span>
+          </div>
+        )}
+        </>
       )}
     </section>
   );

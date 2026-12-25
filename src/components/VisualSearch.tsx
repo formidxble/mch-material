@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { ArrowRightLeft, BookmarkCheck, BookmarkPlus, ExternalLink, Eye, Layers, LayoutGrid, List, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { CICLO_ORDER, FUENTE_ORDER, getSourceBadgeClass, groupMaterialsForDisplay, isExternalSource, normText, sortCursos, type BancoDataset, type MaterialItem } from "../types";
+import { displayExcerpt, displayName, sortGroups, type MaterialSort } from "../display";
 import MaterialCard from "./MaterialCard";
 
 interface VisualSearchProps {
@@ -31,7 +32,9 @@ export default function VisualSearch({
   const [collapseVersions, setCollapseVersions] = useState(true);
   const [moreFiltersOpen, setMoreFiltersOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
+  const [sort, setSort] = useState<MaterialSort>("recientes");
   const [page, setPage] = useState(1);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
   const pageSize = viewMode === "cards" ? 24 : 35;
 
   const extraFiltersCount =
@@ -106,15 +109,18 @@ export default function VisualSearch({
   }, [dataset.materials, q, ciclo, curso, asig, unidad, tipo, origen, anio]);
 
   const grouped = useMemo(
-    () => groupMaterialsForDisplay(filtered, allMaterialsById, collapseVersions),
-    [filtered, allMaterialsById, collapseVersions],
+    () => sortGroups(groupMaterialsForDisplay(filtered, allMaterialsById, collapseVersions), sort),
+    [filtered, allMaterialsById, collapseVersions, sort],
   );
-
-  const multiCount = useMemo(() => grouped.filter((g) => g.versions.length > 1).length, [grouped]);
 
   const totalPages = Math.max(1, Math.ceil(grouped.length / pageSize));
   const safePage = Math.min(page, totalPages);
   const pageItems = grouped.slice((safePage - 1) * pageSize, safePage * pageSize);
+
+  const goToPage = (next: number) => {
+    setPage(Math.min(totalPages, Math.max(1, next)));
+    resultsRef.current?.scrollIntoView({ block: "start" });
+  };
 
   const reset = () => {
     setQ("");
@@ -125,14 +131,15 @@ export default function VisualSearch({
     setTipo("");
     setOrigen("");
     setAnio("");
+    setCollapseVersions(true);
     setPage(1);
   };
 
   return (
     <section aria-label="Buscador visual global de materiales">
-      <div className="section-head">
+      <div className="section-head is-joined">
         <div>
-          <h1>Buscador Rápido ({dataset.meta.totals.materiales.toLocaleString("es-CL")} recursos)</h1>
+          <h1>Buscador Global</h1>
           <p>
             Busca por tema, OA (ej. <code>OA 3</code>), contenido del encabezado, curso o tipo de evaluación en todo el colegio.
           </p>
@@ -141,27 +148,36 @@ export default function VisualSearch({
           <button
             type="button"
             className={`segmented-btn ${viewMode === "cards" ? "active" : ""}`}
-            onClick={() => setViewMode("cards")}
+            aria-pressed={viewMode === "cards"}
+            onClick={() => {
+              setViewMode("cards");
+              setPage(1);
+            }}
           >
             <LayoutGrid size={14} /> Tarjetas
           </button>
           <button
             type="button"
             className={`segmented-btn ${viewMode === "table" ? "active" : ""}`}
-            onClick={() => setViewMode("table")}
+            aria-pressed={viewMode === "table"}
+            onClick={() => {
+              setViewMode("table");
+              setPage(1);
+            }}
           >
             <List size={14} /> Tabla
           </button>
         </div>
       </div>
 
-      <div className="selector-panel">
+      <div className="hero-band">
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <div className="search-wrap" style={{ flex: "1 1 260px" }}>
             <Search size={15} />
             <input
               type="search"
               className="input"
+              aria-label="Buscar en todo el banco"
               placeholder="Ej. fracciones, fotosíntesis, comprensión lectora, OA 4, rúbrica..."
               value={q}
               onChange={(e) => {
@@ -174,6 +190,7 @@ export default function VisualSearch({
           <select
             className="select"
             style={{ width: 155 }}
+            aria-label="Filtrar por curso"
             value={curso}
             onChange={(e) => {
               setCurso(e.target.value);
@@ -190,6 +207,7 @@ export default function VisualSearch({
           <select
             className="select"
             style={{ width: 175 }}
+            aria-label="Filtrar por asignatura"
             value={asig}
             onChange={(e) => {
               setAsig(e.target.value);
@@ -205,6 +223,7 @@ export default function VisualSearch({
           <select
             className="select"
             style={{ width: 155 }}
+            aria-label="Filtrar por tipo de material"
             value={tipo}
             onChange={(e) => {
               setTipo(e.target.value);
@@ -231,10 +250,7 @@ export default function VisualSearch({
             <button
               type="button"
               className="btn btn-sm"
-              onClick={() => {
-                reset();
-                setCollapseVersions(true);
-              }}
+              onClick={reset}
             >
               <RotateCcw size={13} /> Limpiar
             </button>
@@ -242,9 +258,10 @@ export default function VisualSearch({
         </div>
 
         {moreFiltersOpen && (
-          <div className="filter-drawer-grid" style={{ paddingTop: 10, borderTop: "1px solid var(--border)" }}>
+          <div className="filter-drawer-grid" style={{ paddingTop: 10, borderTop: "1px solid #4262ea" }}>
             <select
               className="select"
+              aria-label="Filtrar por ciclo"
               value={ciclo}
               onChange={(e) => {
                 setCiclo(e.target.value);
@@ -261,6 +278,7 @@ export default function VisualSearch({
 
             <select
               className="select"
+              aria-label="Filtrar por unidad"
               value={unidad}
               onChange={(e) => {
                 setUnidad(e.target.value);
@@ -300,6 +318,7 @@ export default function VisualSearch({
 
             <select
               className="select"
+              aria-label="Filtrar por año o versiones"
               value={anio}
               onChange={(e) => {
                 setAnio(e.target.value);
@@ -326,22 +345,41 @@ export default function VisualSearch({
             </label>
           </div>
         )}
-
-        <div className="tabular" style={{ fontSize: 12.5, color: "var(--ink-500)" }}>
-          <strong>{grouped.length.toLocaleString("es-CL")}</strong>{" "}
-          {collapseVersions ? "materiales únicos" : "archivos"} encontrados
-          {collapseVersions && filtered.length > grouped.length && (
-            <>
-              {" "}
-              (<strong>{multiCount.toLocaleString("es-CL")}</strong> con múltiples versiones ·{" "}
-              {filtered.length.toLocaleString("es-CL")} archivos totales)
-            </>
-          )}{" "}
-          · Página {safePage} de {totalPages}
-        </div>
       </div>
 
-      {viewMode === "cards" ? (
+      <div className="results-bar" ref={resultsRef}>
+        <span className="tabular" role="status">
+          <strong>{grouped.length.toLocaleString("es-CL")}</strong> {grouped.length === 1 ? "material" : "materiales"}
+          {filtered.length > grouped.length &&
+            ` (${filtered.length.toLocaleString("es-CL")} archivos contando versiones)`}
+          {totalPages > 1 && ` · Página ${safePage} de ${totalPages}`}
+        </span>
+        <label className="results-sort">
+          Ordenar
+          <select
+            className="select"
+            value={sort}
+            onChange={(e) => {
+              setSort(e.target.value as MaterialSort);
+              setPage(1);
+            }}
+          >
+            <option value="recientes">Más recientes</option>
+            <option value="nombre">Nombre (A–Z)</option>
+            <option value="catalogo">Orden del catálogo</option>
+          </select>
+        </label>
+      </div>
+
+      {grouped.length === 0 ? (
+        <div className="panel empty-state">
+          <strong>No encontramos materiales{q.trim() ? ` para “${q.trim()}”` : " con estos filtros"}.</strong>
+          <p>Prueba con menos palabras o quita algún filtro. La búsqueda no distingue tildes ni mayúsculas.</p>
+          <button type="button" className="btn" onClick={reset}>
+            <RotateCcw size={13} /> Limpiar búsqueda y filtros
+          </button>
+        </div>
+      ) : viewMode === "cards" ? (
         <div className="cards-grid">
           {pageItems.map(({ primary, versions }) => (
             <MaterialCard
@@ -355,6 +393,7 @@ export default function VisualSearch({
               onTogglePlan={onTogglePlan}
               onRelocate={onRelocate}
               showCourseBadge
+              oaCatalog={dataset.oaCatalog}
             />
           ))}
         </div>
@@ -367,7 +406,7 @@ export default function VisualSearch({
                   <th>Archivo y encabezado</th>
                   <th>Curso / Asignatura</th>
                   <th>Unidad / OA</th>
-                  <th>Tipo / Origen / Año</th>
+                  <th>Tipo / Origen / Fecha</th>
                   <th style={{ textAlign: "right" }}>Acciones</th>
                 </tr>
               </thead>
@@ -375,11 +414,13 @@ export default function VisualSearch({
                 {pageItems.map(({ primary: m, versions }) => {
                   const planned = plannedIds.has(m.id);
                   const relocated = relocatedIds.has(m.id);
+                  const name = displayName(m);
+                  const excerpt = displayExcerpt(m.extracto);
                   return (
                     <tr key={m.id}>
                       <td>
                         <div style={{ fontWeight: 700, color: "var(--navy-950)", display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                          {m.name}
+                          <span title={m.name}>{name.title}</span>
                           {versions.length > 1 && (
                             <span className="badge badge-versions">
                               <Layers size={11} /> {versions.length} versiones ({m.versionYears.join(" / ")})
@@ -402,9 +443,9 @@ export default function VisualSearch({
                             ))}
                           </div>
                         )}
-                        {m.extracto && (
+                        {excerpt && (
                           <div style={{ fontSize: 11.5, color: "var(--ink-500)", marginTop: 2 }}>
-                            {m.extracto.slice(0, 125)}
+                            {excerpt.length > 125 ? `${excerpt.slice(0, 125).trimEnd()}…` : excerpt}
                           </div>
                         )}
                       </td>
@@ -426,7 +467,7 @@ export default function VisualSearch({
                           <span className={`badge ${getSourceBadgeClass(m.origen)}`}>{m.origen}</span>
                         </div>
                         <div className="mono tabular" style={{ fontSize: 11.5, color: "var(--ink-500)", marginTop: 3 }}>
-                          {m.anio}
+                          {name.dateLabel}
                         </div>
                       </td>
                       <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
@@ -434,16 +475,18 @@ export default function VisualSearch({
                           <button type="button" className="btn btn-sm btn-primary" onClick={() => onPreview(m)}>
                             <Eye size={12} /> Ver
                           </button>
-                          <button type="button" className="btn btn-sm" onClick={() => onRelocate(m)} title="Reubicar o marcar que no corresponde">
+                          <button type="button" className="btn btn-sm" onClick={() => onRelocate(m)} title="Reubicar o marcar que no corresponde" aria-label="Reubicar o marcar que no corresponde">
                             <ArrowRightLeft size={12} />
                           </button>
-                          <a href={m.driveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm">
+                          <a href={m.driveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm" title="Abrir en Drive" aria-label="Abrir en Drive">
                             <ExternalLink size={12} />
                           </a>
                           <button
                             type="button"
                             className={`btn btn-sm ${planned ? "btn-ok" : ""}`}
                             onClick={() => onTogglePlan(m)}
+                            title={planned ? "Quitar de Mi Planificación" : "Agregar a Mi Planificación"}
+                            aria-label={planned ? "Quitar de Mi Planificación" : "Agregar a Mi Planificación"}
                           >
                             {planned ? <BookmarkCheck size={12} /> : <BookmarkPlus size={12} />}
                           </button>
@@ -464,18 +507,18 @@ export default function VisualSearch({
             type="button"
             className="btn"
             disabled={safePage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            onClick={() => goToPage(safePage - 1)}
           >
             Anterior
           </button>
-          <span className="btn tabular" style={{ cursor: "default" }}>
+          <span className="tabular" style={{ alignSelf: "center", padding: "0 6px" }}>
             {safePage} / {totalPages}
           </span>
           <button
             type="button"
             className="btn"
             disabled={safePage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            onClick={() => goToPage(safePage + 1)}
           >
             Siguiente
           </button>
