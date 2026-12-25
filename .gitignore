@@ -11,3 +11,6 @@ credentials.json
 token.json
 salida_revisor/
 *.sqlite
+
+# Auditoría docente: solo en Drive (carpeta mch-material), nunca en el repo público
+auditoria-docentes*.json
