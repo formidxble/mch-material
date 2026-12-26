@@ -10,7 +10,10 @@
     "build": "tsc -b && vite build",
     "build:trayectorias": "npm --prefix trayectorias-simce run build",
     "build:all": "npm run build && npm run build:trayectorias && rm -rf dist/trayectorias && mkdir -p dist/trayectorias && cp -R trayectorias-simce/dist/. dist/trayectorias/",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preparador": "python3 app-ordenar-material/app.py",
+    "bloques": "python3 bloques/bloques.py abrir",
+    "flujo": "python3 flujo/flujo.py vigilar"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

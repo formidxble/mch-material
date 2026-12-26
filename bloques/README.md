@@ -6,9 +6,13 @@ Funciona en tu computador, sin internet y sin gastar tokens. La IA sólo se usa,
 
 ## Uso diario
 
-Doble clic en `bloques/abrir.command`, o:
+En macOS, instala las apps nativas en `~/Applications/` con `./scripts/instalar_apps_macos.sh` y abre **Banco de Bloques** desde Spotlight o el Dock (el doble clic sobre `.command` suele quedar bloqueado en macOS).
+
+También puedes abrirlo desde Terminal:
 
 ```
+npm run bloques
+# o:
 python3 bloques/bloques.py abrir
 ```
 

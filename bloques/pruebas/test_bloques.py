@@ -76,6 +76,20 @@ class Pruebas(unittest.TestCase):
         self.assertEqual(claves_pauta("1 D 1 NÚMEROS 4 C 1 AZAR\n2 C 1 NÚMEROS 5 A 1 AZAR\n3 B 1 NÚMEROS"), dict(zip("12345", "DCBCA")))
         self.assertEqual(claves_pauta("Del 5 a 8 de mayo hay 3 a 4 cosas"), {})
 
+    def test_sugeridor_oa_media_y_electivos(self):
+        from nucleo.clasificar import SugeridorOA
+        for curso, asig in [
+            ("3° Medio", "Matemática"),
+            ("4° Medio", "Matemática"),
+            ("3° Medio", "Lengua y Literatura"),
+            ("4° Medio", "Lengua y Literatura"),
+            ("3° Medio", "Historia, Geografía y Ciencias Sociales"),
+            ("1° Medio", "Biología"),
+            ("Electivos", "Geometría 3D"),
+        ]:
+            sug = SugeridorOA(curso, asig)
+            self.assertGreater(len(sug.oa), 0, f"Catálogo vacío para {curso} · {asig}")
+
 
 if __name__ == "__main__":
     unittest.main()

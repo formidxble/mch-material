@@ -29,15 +29,19 @@ Cuando su contenido ya fue revisado (al entrar en `persona`), el archivo pasa a 
 |---|---|---|
 | `registrado` | Recibido | computador |
 | `leido` | Texto extraído | computador |
-| `clasificado` | Curso y asignatura | computador |
+| `clasificado` | Curso, asignatura y categoría | computador |
 | `separado` | Separado en actividades | computador |
-| `ia_clasifica` | OA y habilidad | ia |
-| `ia_revisa` | Revisión de contenido | ia |
+| `verificado` | Chequeo automático | computador |
+| `ia_clasifica` | OA / Marco y habilidad | ia |
+| `ia_revisa` | Revisión de ítems | ia |
+| `ia_pedagogica` | Revisión pedagógica | ia |
 | `persona` | Aprobación docente | persona |
 | `listo` | En el banco | computador |
 
 `paso` = el paso que le toca AHORA al archivo (salvo `listo`, que es final).
 `estado`: `ok` (avanza solo), `espera_persona`, `error`, `duplicado`, `privado`, `descartado`. Sólo `ok` avanza.
+
+Categorías pedagógicas (`categoria`): `ensayo_simce`, `ensayo_paes`, `diagnostico`, `evaluacion_aula`, `guia_aprendizaje`, `guia_ejercicios`, `autoaprendizaje`, `guia_estudio`, `taller_proyecto`, `instrumento_correccion`, `no_estudiantil`.
 
 ## `_sistema/estado.json` (lo escribe el computador)
 
@@ -49,6 +53,8 @@ Cuando su contenido ya fue revisado (al entrar en `persona`), el archivo pasa a 
   "archivos": [{
     "id": "N-3fa91c20", "nombre": "2026-12-25_Ensayo SIMCE.pdf",
     "curso": "4° Básico", "asignatura": "Matemática", "unidad": "", "tipo": "Evaluación",
+    "categoria": "ensayo_simce", "categoria_nombre": "Ensayo SIMCE", "revisar_doc": false,
+    "calidad": {"marco": {"sistema": "SIMCE", "nivel_oficial": true}, "hallazgos_locales": [], "especificaciones": {}, "auditoria_ia": {}},
     "paso": "ia_clasifica", "estado": "ok", "detalle": "",
     "actualizado": "2026-12-25T10:12:00-03:00", "drive_id": "1AbC…",
     "bloques": 35, "por_aprobar": 35,
@@ -56,7 +62,7 @@ Cuando su contenido ya fue revisado (al entrar en `persona`), el archivo pasa a 
   }],
   "ia": [{"tarea": "clasificar", "modelo": "claude-haiku-4-5", "lotes": 4, "actividades": 160, "tokens": 21000, "rechazadas": 3}],
   "rechazos": [{"id": "…", "fecha": "…", "usuario": "correo@dominio", "motivo": "La clave E no es una alternativa"}],
-  "catalogo": {"cursos": ["1° Básico"], "asignaturas": ["Matemática"]}
+  "catalogo": {"cursos": ["1° Básico"], "asignaturas": ["Matemática"], "categorias": [["ensayo_simce", "Ensayo SIMCE"]]}
 }
 ```
 
@@ -72,6 +78,8 @@ Cuando su contenido ya fue revisado (al entrar en `persona`), el archivo pasa a 
   "actividades": [{
     "id": "N-3fa91c20-12", "doc": "N-3fa91c20", "archivo": "Ensayo SIMCE.pdf",
     "curso": "4° Básico", "asignatura": "Matemática",
+    "categoria": "ensayo_simce", "categoria_nombre": "Ensayo SIMCE",
+    "referentes_extra": ["SIMCE: M4-NUM-01"], "visual_pendiente": false,
     "texto": "¿Cuál es el resultado…", "alternativas": [["A", "100"], ["B", "200"]],
     "oa": "OA 3", "habilidad": "resolver problemas", "nivel": "2", "clave": "B",
     "origen": {"oa": "ia", "clave": "ia"},
@@ -120,8 +128,8 @@ el panel muestra cada curso por separado y no arma rankings.
  "actividad": "N-3fa91c20-12", "cambios": {"estado": "aprobado", "oa": "OA 3", "clave": "B", "habilidad": "…", "nivel": "2"}}
 
 {"id": "…", "fecha": "…", "usuario": "…", "tipo": "archivo", "archivo": "N-3fa91c20",
- "accion": "ubicar", "curso": "4° Básico", "asignatura": "Matemática", "unidad": "Unidad 1"}
+ "accion": "ubicar", "curso": "4° Básico", "asignatura": "Matemática", "unidad": "Unidad 1", "categoria": "ensayo_simce"}
 ```
 
-`accion` ∈ `ubicar`, `reintentar`, `descartar`, `liberar` (una persona confirma que un archivo apartado no tiene datos personales). `cambios` lleva sólo lo que cambió. El computador aplica las acciones en orden de nombre,
+`accion` ∈ `ubicar`, `reintentar`, `descartar`, `liberar` (una persona confirma que un archivo apartado no tiene datos personales), `aprobar_doc` (aprueba el documento cuando tiene hallazgos críticos o veredicto `ajustar`/`rehacer`). `categoria` en `ubicar` es opcional. `cambios` lleva sólo lo que cambió. El computador aplica las acciones en orden de nombre,
 publica los JSON y recién entonces mueve cada archivo a `acciones/aplicadas/`. Si rechaza una, el motivo va en `rechazos`. Mientras tanto, el panel muestra el cambio como «guardado».

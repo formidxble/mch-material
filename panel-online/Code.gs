@@ -20,7 +20,7 @@ var EXTENSIONES = {
 var RE_ID = /^[A-Za-z0-9.\-]+$/;
 var LARGO_CAMBIOS = { estado: 20, oa: 40, clave: 500, habilidad: 120, nivel: 20 };
 var ESTADOS_ACTIVIDAD = ['propuesto', 'aprobado', 'descartado'];
-var ACCIONES_ARCHIVO = ['ubicar', 'reintentar', 'descartar', 'liberar'];
+var ACCIONES_ARCHIVO = ['ubicar', 'reintentar', 'descartar', 'liberar', 'aprobar_doc'];
 
 // Clave de la carpeta -> [clave de la carpeta madre, nombre]
 var CARPETAS = [
@@ -220,6 +220,10 @@ function accionArchivo_(accion) {
   res.curso = deCatalogo_(accion.curso, catalogo.cursos, 'curso');
   res.asignatura = deCatalogo_(accion.asignatura, catalogo.asignaturas, 'asignatura');
   res.unidad = nombreDeCarpeta_(accion.unidad === undefined ? '' : accion.unidad, 'unidad');
+  if (accion.categoria !== undefined && accion.categoria !== '') {
+    var cats = (catalogo.categorias || []).map(function (p) { return Array.isArray(p) ? p[0] : p; });
+    res.categoria = deCatalogo_(accion.categoria, cats, 'categoria');
+  }
   return res;
 }
 
@@ -351,6 +355,13 @@ function superponerArchivos_(estado, acciones) {
       a.curso = x.curso;
       a.asignatura = x.asignatura;
       a.unidad = x.unidad;
+      if (x.categoria) {
+        a.categoria = x.categoria;
+        var par = ((estado.catalogo && estado.catalogo.categorias) || []).filter(function (p) { return p[0] === x.categoria; })[0];
+        if (par) a.categoria_nombre = par[1];
+      }
+    } else if (x.accion === 'aprobar_doc') {
+      a.revisar_doc = false;
     }
     a.porSincronizar = x.accion;
   });

@@ -36,13 +36,54 @@ def raices(t: str) -> list[str]:
 class SugeridorOA:
     """Compara el bloque con la descripción de cada OA y con bloques ya validados del mismo curso."""
 
+    @staticmethod
+    def _cursos_fg(curso: str) -> tuple[str, ...]:
+        if curso == "3° Medio":
+            return ("3° Medio (FG)", "3° y 4° Medio (FG)")
+        if curso == "4° Medio":
+            return ("4° Medio (FG)", "3° y 4° Medio (FG)")
+        return ()
+
+    def _agregar(self, codigo: str, eje: str, desc: str, unidad: str) -> None:
+        if not codigo:
+            return
+        d = self.oa.setdefault(codigo, {"eje": eje, "desc": desc, "unidades": []})
+        if unidad and unidad not in d["unidades"]:
+            d["unidades"].append(unidad)
+
     def __init__(self, curso: str, asignatura: str, ejemplos: list[tuple[str, str]] = ()):
         self.oa: dict[str, dict] = {}
-        for f in banco.filas("bases/oa_por_unidad_mineduc.csv"):
+        mineduc = banco.filas("bases/oa_por_unidad_mineduc.csv")
+        for f in mineduc:
             if f["Curso"] == curso and f["Asignatura"] == asignatura:
-                d = self.oa.setdefault(f["OA"], {"eje": f["Eje (Bases Curriculares)"], "desc": f["Objetivo de Aprendizaje"], "unidades": []})
-                if f["Unidad"] not in d["unidades"]:
-                    d["unidades"].append(f["Unidad"])
+                self._agregar(f["OA"], f["Eje (Bases Curriculares)"], f["Objetivo de Aprendizaje"], f["Unidad"])
+
+        # Complementa con banco_oa_todos.csv (3°/4° Medio, Electivos, Biología/Física/Química en 1°/2° Medio).
+        todos = banco.filas("bases/banco_oa_todos.csv")
+        for f in todos:
+            if f["Curso"] == curso and f["Asignatura"] == asignatura and f["OA"] not in self.oa:
+                self._agregar(f["OA"], f["Eje Curricular"], f["Descripción del Objetivo de Aprendizaje (MINEDUC)"], f["Unidad"])
+
+        if not self.oa:
+            cursos_alt = self._cursos_fg(curso)
+            asig_hist = asignatura == "Historia, Geografía y Ciencias Sociales"
+            for f in mineduc:
+                if f["Curso"] in cursos_alt and (
+                    f["Asignatura"] == asignatura
+                    or f["Asignatura"].startswith(asignatura + ":")
+                    or (asig_hist and f["Asignatura"].startswith("Historia"))
+                ):
+                    self._agregar(f["OA"], f["Eje (Bases Curriculares)"], f["Objetivo de Aprendizaje"], f["Unidad"])
+
+        if not self.oa:
+            asig_hist = asignatura == "Historia, Geografía y Ciencias Sociales"
+            for f in todos:
+                if f["Curso"] == curso and (
+                    f["Asignatura"].startswith(asignatura + ":")
+                    or (asig_hist and f["Asignatura"] == "Historia")
+                ):
+                    self._agregar(f["OA"], f["Eje Curricular"], f["Descripción del Objetivo de Aprendizaje (MINEDUC)"], f["Unidad"])
+
         self.simce = defaultdict(list)
         for f in banco.filas("relaciones/cruce_oa_estandares.csv"):
             if f["Curso"] == curso and f["Asignatura"] == asignatura and f["Tipo de Vínculo"] != "Indirecto":

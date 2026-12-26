@@ -23,11 +23,12 @@ No necesitas leer el resto del repositorio.
 
 | Tarea | Qué decides | Modelo | Ficha |
 |---|---|---|---|
-| `ubicar` | curso y asignatura de un archivo que las reglas no reconocieron | pequeño | [ubicar.md](flujo/tareas/ubicar.md) |
-| `clasificar` | OA, habilidad, nivel y clave de cada actividad | pequeño | [clasificar.md](flujo/tareas/clasificar.md) |
-| `revisar` | segunda opinión: resolver de nuevo y avisar sólo errores que impiden responder | mediano, distinto del que clasificó | [revisar.md](flujo/tareas/revisar.md) |
+| `ubicar` | curso, asignatura y (opcional) categoría de un archivo que las reglas no reconocieron | pequeño | [ubicar.md](flujo/tareas/ubicar.md) |
+| `clasificar` | OA (o código PAES), habilidad, nivel y clave de cada actividad | pequeño | [clasificar.md](flujo/tareas/clasificar.md) |
+| `revisar` | segunda opinión: resolver de nuevo y avisar errores que impiden responder (modo psicométrico en SIMCE/PAES) | mediano, distinto del que clasificó | [revisar.md](flujo/tareas/revisar.md) |
+| `auditar` | revisión pedagógica global del documento según su categoría (`apto`, `ajustar`, `rehacer`) | mediano | [auditar.md](flujo/tareas/auditar.md) |
 
-Haz primero `ubicar`, después `clasificar` y al final `revisar`.
+Haz primero `ubicar`, después `clasificar`, luego `revisar` y al final `auditar`.
 
 ## Dónde se escribe
 

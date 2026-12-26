@@ -20,11 +20,11 @@ from nucleo.clasificar import SugeridorOA
 from revisor import metadatos
 from revisor.paquete import anonimizar
 
-from . import base, pasos
+from . import base, pasos, perfiles
 from .base import Base
 
-TAREAS = {"ubicar": 25, "clasificar": 40, "revisar": 30}      # actividades por lote
-PASO = {"clasificar": "ia_clasifica", "revisar": "ia_revisa"}
+TAREAS = {"ubicar": 25, "clasificar": 40, "revisar": 30, "auditar": 10}      # ítems o documentos por lote
+PASO = {"clasificar": "ia_clasifica", "revisar": "ia_revisa", "auditar": "ia_pedagogica"}
 VENCE = 2 * 3600
 INTENTOS = 2
 A_LA_VEZ = 3
@@ -55,9 +55,16 @@ def pendientes(b: Base, tarea: str) -> list[dict]:
     fuera = tomado | hechos
     if tarea == "ubicar":
         return [a for a in b.archivos("paso='leido' AND estado='ok'") if a["extra"].get("pide_ubicar") and not a["extra"].get("ubicar_ia") and a["id"] not in fuera]
+    if tarea == "auditar":
+        return [a for a in b.archivos("paso='ia_pedagogica' AND estado='ok'") if a["id"] not in fuera and pasos.necesita_auditoria(a)]
     out = []
     for a in b.archivos("paso=? AND estado='ok'", PASO[tarea]):
-        out += [x for x in pasos.actividades(a["id"]) if x["id"] not in fuera and pasos.necesita(x, tarea)]
+        if not (banco.RAIZ / "documentos" / f"{a['id']}.json").exists():
+            continue
+        cat, marco = perfiles.categoria_efectiva(a, base.texto_de(a["id"]))
+        for x in pasos.actividades(a["id"]):
+            if x["id"] not in fuera and pasos.necesita(x, tarea, cat):
+                out.append({**x, "_categoria": cat, "_marco": marco})
     return out
 
 
@@ -127,19 +134,53 @@ def pedir(b: Base, tarea: str, modelo: str, maximo: int = 0) -> tuple[str, str] 
     if tarea == "ubicar":
         lote = p[:maximo]
         c = metadatos.catalogo()
-        cuerpo = ["Cursos: " + " | ".join(c["cursos"]), "Asignaturas: " + " | ".join(c["asignaturas"]), ""]
+        cuerpo = [
+            "Cursos: " + " | ".join(c["cursos"]),
+            "Asignaturas: " + " | ".join(c["asignaturas"]),
+            "Categorías (opcional): " + " | ".join(perfiles.CATEGORIAS.keys()),
+            "",
+        ]
         cuerpo += [f"[{n}] {_plano(a['origen'], 200)} — {_plano(base.texto_de(a['id']), 500)}" for n, a in enumerate(lote, 1)]
+    elif tarea == "auditar":
+        lote = p[:maximo]
+        cuerpo = ["Aspectos válidos: " + " | ".join(sorted(perfiles.ASPECTOS_AUDITORIA)), ""]
+        for n, a in enumerate(lote, 1):
+            doc_existe = (banco.RAIZ / "documentos" / f"{a['id']}.json").exists()
+            doc_b = banco.documento(a["id"]) if doc_existe else None
+            acts = pasos.actividades(a["id"]) if doc_existe else []
+            cuerpo.append(f"[{n}] {perfiles.ficha_auditoria(a, base.texto_de(a['id']), acts, doc_b)}\n")
     else:
-        # Un lote = un curso y una asignatura: así el catálogo de OA se manda una sola vez.
+        # Un lote = un curso, asignatura y marco: así el catálogo (OA, SIMCE o PAES) se manda una sola vez.
         g = defaultdict(list)
         for x in p:
-            g[x["curso"], x["asignatura"]].append(x)
-        (curso, asig), xs = max(g.items(), key=lambda kv: len(kv[1]))
+            cat = x.get("_categoria") or ""
+            marco = x.get("_marco") or {}
+            if cat == "ensayo_paes":
+                prueba = marco.get("prueba") or perfiles.detectar_prueba_paes("", x["nombre"], "", x["asignatura"])
+                k_marco = ("PAES", prueba, cat)
+            elif cat == "ensayo_simce":
+                k_marco = ("SIMCE", "", cat)
+            else:
+                k_marco = ("OA", "", cat if tarea == "clasificar" else "")
+            g[x["curso"], x["asignatura"], k_marco].append(x)
+        (curso, asig, k_marco), xs = max(g.items(), key=lambda kv: len(kv[1]))
         lote = xs[:maximo]
-        cuerpo = [f"Curso: {curso}. Asignatura: {asig}."]
+        sistema, prueba, cat_lote = k_marco
+        et_cat = perfiles.nombre_categoria(cat_lote)
+        cuerpo = [f"Curso: {curso}. Asignatura: {asig}." + (f" Categoría: {et_cat}." if et_cat else "")]
         if tarea == "clasificar":
-            cuerpo.append("Habilidades: " + " | ".join(HABILIDADES.get(grupo(asig)) or ["(dejar vacío)"]))
-            cuerpo += [f"{k}: {_plano(v['desc'], 170)}" for k, v in SugeridorOA(curso, asig).oa.items()]
+            if sistema == "PAES":
+                cuerpo.append(f"Marco: PAES Regular (DEMRE 2026) — {prueba}.")
+                cuerpo.append("Habilidades: " + " | ".join(perfiles.habilidades_paes(prueba)))
+                cuerpo += [f"{k}: {v}" for k, v in perfiles.codigos_paes(prueba).items()]
+            else:
+                if sistema == "SIMCE":
+                    cuerpo.append("Marco: Estándares SIMCE (1=Elemental, 2=Adecuado, 3=Sobre Adecuado).")
+                cuerpo.append("Habilidades: " + " | ".join(HABILIDADES.get(grupo(asig)) or ["(dejar vacío)"]))
+                cuerpo += [f"{k}: {_plano(v['desc'], 170)}" for k, v in SugeridorOA(curso, asig).oa.items()]
+        elif sistema in ("PAES", "SIMCE"):
+            et_inst = perfiles.nombre_categoria(cat_lote) + (f" ({prueba})" if prueba else "")
+            cuerpo.append(f"Instrumento: {et_inst}. Modo psicométrico activo.")
         cuerpo.append("")
         vistos: dict = {}
         cuerpo += [_linea(n, x, vistos) for n, x in enumerate(lote, 1)]
@@ -180,7 +221,7 @@ def entregar(b: Base, lote: str, respuesta: str, tokens: int = 0) -> dict:
             leidas[n] = [c.strip(" `") for c in m[2].split(";")]
     if corrida:                                               # numeración inventada: las respuestas pueden estar corridas
         leidas, malas = {}, ["Hay números que no están en el lote. Se rechaza completo: usa sólo los números entre corchetes."]
-    f = {"ubicar": _ubicar, "clasificar": _clasificar, "revisar": _revisar}[tarea]
+    f = {"ubicar": _ubicar, "clasificar": _clasificar, "revisar": _revisar, "auditar": _auditar}[tarea]
     buenas = f(b, {ids[n - 1]: (n, c) for n, c in leidas.items()}, r["modelo"], malas)
     with b.c:
         for i in ids:
@@ -204,6 +245,17 @@ def _agotados(b: Base, tarea: str, ids: list[str]) -> None:
         if tarea == "ubicar":
             a = b.archivo(i)
             b.cambiar(i, extra={**a["extra"], "ubicar_ia": True})
+        elif tarea == "auditar":
+            a = b.archivo(i)
+            if a:
+                ex = {**a["extra"], "auditoria_ia": {
+                    "veredicto": "ajustar",
+                    "aspectos": [],
+                    "observacion": "No se obtuvo revisión pedagógica automática: revisar manualmente.",
+                    "modelo": "sistema",
+                    "fecha": base.ahora(),
+                }}
+                b.cambiar(i, "Auditoría sin respuesta válida: queda para revisión manual", extra=ex)
         else:
             banco.decidir({i: {"duda": True}}, "ia")
 
@@ -212,13 +264,23 @@ def _ubicar(b: Base, resp: dict, modelo: str, malas: list[str]) -> set[str]:
     c = metadatos.catalogo()
     ok = set()
     for i, (n, col) in resp.items():
-        curso, asig = (col + ["", ""])[:2]
+        curso, asig, cat = (col + ["", "", ""])[:3]
+        cat = cat.strip().lower()
         if curso and curso not in c["cursos"] or asig and asig not in c["asignaturas"]:
             malas.append(f"{n}: curso o asignatura fuera de la lista")
             continue
+        if cat and cat not in perfiles.CATEGORIAS:
+            malas.append(f"{n}: categoría «{cat}» fuera de la lista")
+            continue
         a = b.archivo(i)
-        b.cambiar(i, f"Propuesto: {curso or 'curso sin definir'}, {asig or 'asignatura sin definir'}", quien=modelo,
-                  curso=a["curso"] or curso, asignatura=a["asignatura"] or asig, extra={**a["extra"], "ubicar_ia": True})
+        ex = {**a["extra"], "ubicar_ia": True}
+        dat: dict = {}
+        if cat:
+            dat["categoria"] = cat
+            ex["categoria_origen"] = "ia"
+            ex["categoria_provisional"] = False
+        b.cambiar(i, f"Propuesto: {curso or 'curso sin definir'}, {asig or 'asignatura sin definir'}" + (f" · {perfiles.nombre_categoria(cat)}" if cat else ""),
+                  quien=modelo, curso=a["curso"] or curso, asignatura=a["asignatura"] or asig, extra=ex, **dat)
         ok.add(i)
     return ok
 
@@ -228,26 +290,40 @@ def _bloques(ids) -> dict[str, dict]:
     return {x["id"]: x for d in docs for x in pasos.actividades(d)}
 
 
+def _meta_docs(b: Base, ids) -> dict[str, dict]:
+    docs = {i.rsplit("-", 1)[0] for i in ids}
+    return {d: (b.archivo(d) or {}) for d in docs}
+
+
+def _tiene_imagen(x: dict, bloques_doc: dict[str, dict]) -> bool:
+    if x.get("imagenes"):
+        return True
+    return any(bloques_doc.get(e, {}).get("imagenes") for e in x.get("estimulos") or [])
+
+
+def _agregar_cruce_simce(refs: list[dict], sug_obj: SugeridorOA, oa_cod: str) -> list[dict]:
+    if not oa_cod or oa_cod == "OA 0":
+        return refs
+    existentes = {(r["marco"], r["codigo"]) for r in refs}
+    salida = list(refs)
+    for sc in sug_obj.simce.get(oa_cod, []):
+        if ("SIMCE", sc) not in existentes:
+            salida.append({"marco": "SIMCE", "codigo": sc, "origen": "cruce"})
+            existentes.add(("SIMCE", sc))
+    return salida
+
+
 def _clasificar(b: Base, resp: dict, modelo: str, malas: list[str]) -> set[str]:
-    xs, sug, cambios = _bloques(resp), {}, {}
+    xs, docs, sug, cambios = _bloques(resp), _meta_docs(b, resp), {}, {}
     for i, (n, col) in resp.items():
         x = xs.get(i)
         if not x:
             continue
         oa, hab, niv, clave, duda = (col + [""] * 5)[:5]
-        k = (x["curso"], x["asignatura"])
-        if k not in sug:
-            sug[k] = SugeridorOA(*k).oa
-        m = re.fullmatch(r"(?:OA\s*)?0*(\d{1,2})", oa, re.I)
-        cod = f"OA {int(m[1])}" if m else None
-        habs = HABILIDADES.get(grupo(x["asignatura"])) or []
-        hab = hab.lower()
-        if cod is None or (cod != "OA 0" and cod not in sug[k]):
-            malas.append(f"{n}: el OA «{oa}» no existe en {k[0]} {k[1]}")
-            continue
-        if habs and hab not in habs:
-            malas.append(f"{n}: habilidad «{hab}» fuera de la lista")
-            continue
+        a_doc = docs.get(x["doc"], {})
+        cat, marco_doc = perfiles.categoria_efectiva(a_doc, base.texto_de(x["doc"])) if a_doc else ("", {})
+        es_paes = cat == "ensayo_paes"
+        hab = hab.lower().strip()
         if niv not in ("1", "2", "3"):
             malas.append(f"{n}: el nivel debe ser 1, 2 o 3")
             continue
@@ -257,13 +333,60 @@ def _clasificar(b: Base, resp: dict, modelo: str, malas: list[str]) -> set[str]:
             malas.append(f"{n}: la clave {clave} no es una alternativa")
             continue
         oficial = bool(x["clave"]) and x["clave_origen"] != "ia"
-        # Con clave oficial o con imágenes que la IA no ve, dudar de la clave no aporta.
-        c: dict = {"habilidad": hab if habs else "", "nivel": niv, "duda": cod == "OA 0" or (bool(duda) and not oficial and not x["imagenes"])}
-        # Lo que declara el propio documento vale más que la opinión de la IA.
-        if pasos.oa_de(x)["origen"] not in ("declarado", "tabla", "validado"):
-            c["referentes"] = [r for r in x["referentes"] if r["marco"] != "OA"] + ([{"marco": "OA", "codigo": cod, "origen": "ia"}] if cod != "OA 0" else [])
+
+        if es_paes:
+            prueba = marco_doc.get("prueba") or perfiles.detectar_prueba_paes(
+                a_doc.get("origen", ""), a_doc.get("nombre", ""), "", x["asignatura"]
+            )
+            validos = {k.upper(): k for k in perfiles.codigos_paes(prueba)}
+            oa_up = oa.strip().upper()
+            if oa_up == "0":
+                cod_paes = "0"
+            elif oa_up in validos:
+                cod_paes = validos[oa_up]
+            else:
+                malas.append(f"{n}: el código PAES «{oa}» no es válido para {prueba}")
+                continue
+            habs = perfiles.habilidades_paes(prueba)
+            if habs and hab not in habs:
+                malas.append(f"{n}: habilidad «{hab}» fuera de la lista")
+                continue
+            c: dict = {
+                "habilidad": hab if habs else "",
+                "nivel": niv,
+                "duda": cod_paes == "0" or (bool(duda) and not oficial and not x["imagenes"]),
+                "referentes": [r for r in x["referentes"] if r["marco"] != "PAES"]
+                + ([{"marco": "PAES", "codigo": cod_paes, "origen": "ia"}] if cod_paes != "0" else []),
+            }
+            if cod_paes == "0":
+                c["observacion"] = "Posiblemente fuera del temario PAES vigente."
         else:
-            c["duda"] = False
+            k = (x["curso"], x["asignatura"])
+            if k not in sug:
+                sug[k] = SugeridorOA(*k)
+            sug_obj = sug[k]
+            m = re.fullmatch(r"(?:OA\s*)?0*(\d{1,2})", oa, re.I)
+            cod = f"OA {int(m[1])}" if m else None
+            habs = HABILIDADES.get(grupo(x["asignatura"])) or []
+            if cod is None or (cod != "OA 0" and cod not in sug_obj.oa):
+                malas.append(f"{n}: el OA «{oa}» no existe en {k[0]} {k[1]}")
+                continue
+            if habs and hab not in habs:
+                malas.append(f"{n}: habilidad «{hab}» fuera de la lista")
+                continue
+            # Con clave oficial o con imágenes que la IA no ve, dudar de la clave no aporta.
+            c = {"habilidad": hab if habs else "", "nivel": niv, "duda": cod == "OA 0" or (bool(duda) and not oficial and not x["imagenes"])}
+            # Lo que declara el propio documento vale más que la opinión de la IA.
+            oa_actual = pasos.oa_de(x)
+            if oa_actual["origen"] not in ("declarado", "tabla", "validado"):
+                refs = [r for r in x["referentes"] if r["marco"] != "OA"] + ([{"marco": "OA", "codigo": cod, "origen": "ia"}] if cod != "OA 0" else [])
+                oa_cruce = cod
+            else:
+                refs = list(x["referentes"])
+                oa_cruce = oa_actual["codigo"]
+                c["duda"] = False
+            c["referentes"] = _agregar_cruce_simce(refs, sug_obj, oa_cruce)
+
         if clave and letras:
             if not x["clave"]:
                 c["clave"], c["clave_origen"] = clave, "ia"
@@ -275,7 +398,8 @@ def _clasificar(b: Base, resp: dict, modelo: str, malas: list[str]) -> set[str]:
 
 
 def _revisar(b: Base, resp: dict, modelo: str, malas: list[str]) -> set[str]:
-    xs, cambios = _bloques(resp), {}
+    xs, docs, cambios = _bloques(resp), _meta_docs(b, resp), {}
+    bloques_por_doc: dict[str, dict[str, dict]] = {}
     for i, (n, col) in resp.items():
         x = xs.get(i)
         if not x:
@@ -285,18 +409,63 @@ def _revisar(b: Base, resp: dict, modelo: str, malas: list[str]) -> set[str]:
         if clave not in letras | {"?"}:
             malas.append(f"{n}: la clave «{clave}» no es una alternativa")
             continue
+        if x["doc"] not in bloques_por_doc:
+            bloques_por_doc[x["doc"]] = {e["id"]: e for e in banco.documento(x["doc"])["bloques"]}
+        a_doc = docs.get(x["doc"], {})
+        cat, _ = perfiles.categoria_efectiva(a_doc, base.texto_de(x["doc"])) if a_doc else ("", {})
         c: dict = {"revisado": True, "observacion": _plano(prob, 220) if len(prob) > 3 else ""}
         if clave == "?":
             c["observacion"] = ""                                 # le faltó ver algo; no significa que la pregunta esté mala
+            if cat in ("ensayo_simce", "ensayo_paes", "evaluacion_aula", "diagnostico") and _tiene_imagen(x, bloques_por_doc[x["doc"]]):
+                c["visual_pendiente"] = True
         elif not x["clave"]:
             c["clave"], c["clave_origen"] = clave, "ia"
         elif x["clave"] == clave:
             c["clave_confirmada"] = True
-        elif not c["observacion"]:
-            c["observacion"] = f"Clave por confirmar: figura {x['clave']}, pero en la revisión resultó {clave}."
+        else:
+            conflicto = f"Clave por confirmar: figura {x['clave']}, pero en la revisión resultó {clave}."
+            c["observacion"] = (conflicto + " " + c["observacion"]).strip()[:220] if c["observacion"] else conflicto
         cambios[i] = c
     banco.decidir(cambios, "ia")
     return set(cambios)
+
+
+def _auditar(b: Base, resp: dict, modelo: str, malas: list[str]) -> set[str]:
+    ok = set()
+    for i, (n, col) in resp.items():
+        a = b.archivo(i)
+        if not a:
+            continue
+        veredicto = (col[0] if col else "").strip().lower()
+        aspectos_raw = col[1] if len(col) > 1 else ""
+        obs = "; ".join(c for c in col[2:] if c) if len(col) > 2 else ""
+        if veredicto not in perfiles.VEREDICTOS:
+            malas.append(f"{n}: veredicto «{veredicto}» debe ser apto, ajustar o rehacer")
+            continue
+        aspectos = [x.strip().lower() for x in re.split(r"[,\s|/]+", aspectos_raw) if x.strip()]
+        invalidos = [x for x in aspectos if x not in perfiles.ASPECTOS_AUDITORIA]
+        if invalidos:
+            malas.append(f"{n}: aspecto(s) fuera de la lista: {', '.join(invalidos)}")
+            continue
+        obs = _plano(obs, 260) if obs.strip() else ""
+        if veredicto != "apto" and not obs:
+            malas.append(f"{n}: si el veredicto es {veredicto}, indica una observación breve")
+            continue
+        ex = {**a["extra"], "auditoria_ia": {
+            "veredicto": veredicto,
+            "aspectos": aspectos,
+            "observacion": obs,
+            "modelo": modelo,
+            "fecha": base.ahora(),
+        }}
+        b.cambiar(
+            i,
+            f"Revisión pedagógica: {veredicto}" + (f" — {obs[:120]}" if obs else ""),
+            quien=modelo,
+            extra=ex,
+        )
+        ok.add(i)
+    return ok
 
 
 # ------------------------------------------------------------------ hacerlo solo, con los límites del plan

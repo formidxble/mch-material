@@ -18,7 +18,6 @@
 from __future__ import annotations
 
 import argparse
-import fcntl
 import sys
 import time
 from collections import Counter
@@ -30,14 +29,7 @@ from motor import base, catalogo, ia, pasos, sincronizar  # noqa: E402
 
 def candado():
     """Un solo proceso a la vez toca los archivos."""
-    base.CASA.mkdir(parents=True, exist_ok=True)
-    f = open(base.CASA / "candado", "w")
-    try:
-        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        print("Esperando a que termine otro proceso…", file=sys.stderr)
-        fcntl.flock(f, fcntl.LOCK_EX)
-    return f
+    return base.candado()
 
 
 def vuelta(b, carpetas=None, copiar=False, limite=0) -> Counter:

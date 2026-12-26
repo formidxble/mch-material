@@ -36,39 +36,41 @@ Herramienta en Python para **macOS** (compatible también con Linux/Windows) que
 
 ---
 
-## Modo 1: App de escritorio para preparar descargas antes de subir a Drive (macOS)
+## Modo 1: App local unificada (`Preparador Material` → `flujo/` y `bloques/`)
 
-Ideal cuando descargas guías, pruebas o presentaciones de internet y quieres **revisarlas, limpiarles el nombre, detectar su curso/asignatura/unidad/OA y dejarlas listas para Drive + IA** sin gastar tokens en pre-procesamiento.
+Interfaz web local con diseño **Cobalto** que usa directamente el motor de [`flujo/`](../flujo/) y [`bloques/`](../bloques/). Al agregar archivos o carpetas, el computador ejecuta de inmediato todo el proceso local y sube/sincroniza automáticamente el material ya avanzado en Google Drive.
 
 ### Cómo abrirla
-- **Doble clic** en **`Preparador Material.command`** desde Finder, o desde Terminal:
+- **Recomendado en macOS — app nativa en `~/Applications/`** (aparece en Spotlight y puedes fijarla en el Dock):
   ```bash
+  ./scripts/instalar_apps_macos.sh
+  ```
+  (O sólo esta app con `./instalar_app_macos.sh` desde `app-ordenar-material/`.) Crea `~/Applications/Preparador Material.app`, donde también puedes **soltar archivos o carpetas directamente encima del ícono**. Si ya está abierta, envía los archivos nuevos a la misma ventana.
+- **Desde Terminal**:
+  ```bash
+  npm run preparador
+  # o dentro de app-ordenar-material/:
   python3 app.py
   ```
-- **Opcional — instalar como app nativa en tu Mac / Dock**:
-  ```bash
-  ./instalar_app_macos.sh
-  ```
-  Crea `~/Applications/Preparador Material.app` (puedes arrastrarla al Dock y además **soltar archivos o carpetas directamente encima del ícono**).
+  En macOS moderno, el doble clic sobre archivos `.command` en Finder suele quedar bloqueado; usa la `.app` nativa o Terminal.
 
-### Flujo en la app
-1. **Ingresa archivos** de cualquiera de estas formas:
-   - **☁️ Desde Google Drive (nube)**: haz clic en **Explorar Google Drive** para navegar tus carpetas (`mch-material`, `archivos x ubicar`, `archivos`, o cualquier enlace de carpeta). Lee `.docx`, `.doc`, `.pdf`, `.pptx`, `.xlsx`, `.odt` **y también documentos nativos de Google (Docs, Sheets y Slides)**.
-   - **Arrastra archivos o carpetas locales** descargadas de internet (o usa los botones nativos de Finder).
-2. La app analiza todo localmente (0 tokens), sugiere **nombre limpio (`YYYY-MM-DD_Tema.ext`)** y **ruta exacta de Drive** (`archivos/<Curso>/<Asignatura>/<Unidad>/` o `archivos x ubicar/`), deduciendo incluso la **Unidad** a partir de los OA MINEDUC detectados, y alerta si hay **PII/RUT** o errores mecánicos.
-3. **(Opcional) Revisión semántica y clasificación asistida por IA**:
-   - Haz clic en **📋 Copiar paquete compacto para IA (`para_ia.md`)** y pégalo en el chat de IA.
-   - Pega el bloque `jsonl` que te devuelva en **✨ Pegar respuesta JSONL de la IA** → la app actualiza toda la bandeja automáticamente.
-4. **Guardar / Ordenar**:
-   - **☁️ Subir / Mover directo en Google Drive**: sube tus descargas locales a la carpeta exacta de `mch-material/archivos/...` y **mueve/renombra en el lugar** los archivos que ya estaban en Drive (por ejemplo, sacándolos de `archivos x ubicar/` sin duplicarlos).
-   - **📦 Guardar carpeta local + `para_ia.md`**: crea una copia local ordenada si prefieres subirla manualmente.
+### Qué hace al agregar archivos
+1. **Arrastra archivos o carpetas** (o usa `+ Elegir archivos` / `Elegir carpeta`). Acepta `.docx`, `.doc`, `.pdf`, `.pptx`, `.xlsx`, `.odt`. Tus originales no se tocan.
+2. **En este computador (sin IA)**:
+   - Detecta duplicados por contenido (MD5) contra el banco y lo ya ingresado (los repetidos no se suben a Drive).
+   - Extrae el texto (y aplica OCR en macOS si el PDF está escaneado).
+   - **Barrera de datos personales ANTES de subir**: si detecta RUT, diagnósticos o nóminas de estudiantes, el archivo queda en cuarentena local (`~/Library/Application Support/mch-flujo/cuarentena/`) y **no se sube a Google Drive** ni aparece en `_sistema/estado.json`.
+   - Detecta curso, asignatura, unidad, tipo y OA.
+   - Separa guías y pruebas en actividades reutilizables con `bloques/` (y empareja pautas subidas en el mismo lote).
+3. **Subida y sincronización automática con Google Drive**:
+   - Copia los archivos limpios a `Importación/2 En proceso/` (o directo a `archivos/<curso>/<asignatura>/<unidad>/` si no tienen actividades para separar) y actualiza `_sistema/*.json` para el panel online.
+   - Si falta curso o asignatura, puedes elegirlos en **Ubicar ahora** y la app separa actividades y vuelve a sincronizar al instante.
+4. **Visor de actividades, vigilancia e IA**:
+   - Desde cada tarjeta o en la pestaña **Archivos** puedes abrir **Ver actividades** (con vista previa segura) o **Mostrar en Finder**.
+   - La app vigila `Importación/1 Por revisar` cada 60 segundos (puedes pausarla en **IA y herramientas**).
+   - En **IA y herramientas** también puedes pedir/entregar lotes manuales (`ubicar`, `clasificar`, `revisar`), deshacer el último movimiento, sumar terminados al catálogo web o actualizar el resumen público.
 
-### Configuración única para conectar la API de Google Drive (2 minutos)
-1. Asegúrate de haber ejecutado `pip3 install -r requirements.txt`.
-2. Abre [Google Cloud Console → Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com), crea un proyecto (ej. `Preparador Material`) y haz clic en **Habilitar**.
-3. En **APIs y servicios → Pantalla de consentimiento OAuth** elige **Externo** y agrega tu correo en **Usuarios de prueba**.
-4. En **Credenciales → Crear credenciales → ID de cliente de OAuth** elige **Aplicación de escritorio** y descarga el archivo JSON.
-5. En la app, abre **☁️ Explorar Google Drive**, haz clic en **📄 Cargar `credentials.json`** y luego en **🔐 Conectar mi cuenta de Google Drive**. El token queda guardado localmente en `~/.revisor-material/token.json`.
+> **Requisitos para separar PDFs y Word:** `python-docx`, `lxml`, `pypdfium2`, `pillow`, `numpy` (y `xcode-select --install` en macOS para OCR de PDF escaneados).
 
 ---
 

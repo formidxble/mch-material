@@ -36,6 +36,8 @@ def catalogar(b: Base) -> tuple[int, int]:
     def fuente(a: dict) -> str:
         if re.search(r"marina de chile", base.texto_de(a["id"])[:3000], re.I):
             return "Docentes Colegio"
+        if re.search(r"mineduc|agencia|deg_|escuelasarriba|aprendosinparar|bicentenario|piap", a["origen"], re.I):
+            return "MINEDUC / Agencia"
         return "Preu / Ensayos" if re.search(r"ensayo|simce|paes|preu", a["origen"], re.I) else "Otra Organización"
 
     cob = {(c["curso"], c["asig"], c["unidad"]): c for c in d["coverage"]}
@@ -80,4 +82,5 @@ def catalogar(b: Base) -> tuple[int, int]:
             w = csv.DictWriter(f, campos, lineterminator="\r\n")
             w.writeheader()
             w.writerows(filas)
+        pasos._CAT.clear()
     return n, sin

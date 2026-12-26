@@ -12,7 +12,7 @@ from nucleo.clasificar import SugeridorOA
 from revisor import metadatos
 from revisor.principal import leer_drive_id
 
-from . import base, ia, pasos
+from . import base, ia, pasos, perfiles
 from .base import Base
 
 MAX_REVISION = 600
@@ -34,23 +34,44 @@ def _escribir(p: Path, dato) -> bool:
 
 # ------------------------------------------------------------------ lo que ve el panel
 
-def estado(b: Base) -> dict:
+def estado(b: Base, incluir_solo_local: bool = False) -> dict:
     fs = []
+    drv = base.drive_disponible() if incluir_solo_local else None
     for a in b.archivos("1 ORDER BY actualizado DESC"):
-        if not a["drive_id"] and Path(a["ruta"]).exists():
+        solo_local = bool(a["extra"].get("solo_local"))
+        if solo_local and not incluir_solo_local:
+            continue
+        if not solo_local and not a["drive_id"] and Path(a["ruta"]).exists():
             a["drive_id"] = leer_drive_id(a["ruta"]) or ""
             if a["drive_id"]:
                 with b.c:
                     b.c.execute("UPDATE archivos SET drive_id=? WHERE id=?", (a["drive_id"], a["id"]))
         act = pasos.actividades(a["id"]) if (banco.RAIZ / "documentos" / f"{a['id']}.json").exists() else []
-        fs.append({**{k: a[k] for k in ("id", "nombre", "curso", "asignatura", "unidad", "tipo", "paso", "estado", "detalle", "actualizado", "drive_id")},
-                   "bloques": len(act), "por_aprobar": sum(map(pasos.por_aprobar, act)), "historial": b.historial(a["id"])[-12:]})
-        if a["paso"] == "persona" and a["estado"] == "ok":
-            fs[-1]["estado"] = "espera_persona"
+        ex = a.get("extra") or {}
+        cat, marco_ef = perfiles.categoria_efectiva(a, base.texto_de(a["id"]))
+        rev_doc = pasos.pendiente_doc(a)
+        fila = {**{k: a[k] for k in ("id", "nombre", "curso", "asignatura", "unidad", "tipo", "paso", "estado", "detalle", "actualizado", "drive_id")},
+                "categoria": cat, "categoria_nombre": perfiles.nombre_categoria(cat),
+                "revisar_doc": rev_doc,
+                "calidad": {
+                    "marco": marco_ef,
+                    "hallazgos_locales": ex.get("hallazgos_locales") or [],
+                    "especificaciones": ex.get("especificaciones") or {},
+                    "auditoria_ia": ex.get("auditoria_ia") or {},
+                },
+                "bloques": len(act), "por_aprobar": sum(map(pasos.por_aprobar, act)), "historial": b.historial(a["id"])[-12:]}
+        if a["paso"] == "persona" and (a["estado"] == "ok" or rev_doc):
+            fila["estado"] = "espera_persona"
+        if incluir_solo_local:
+            fila["solo_local"] = solo_local
+            fila["pide_ubicar"] = bool(a["extra"].get("pide_ubicar")) and not (a["curso"] and a["asignatura"])
+            fila["ruta_rel"] = "" if solo_local else pasos._ruta_rel_drive(a["ruta"], drv)
+        fs.append(fila)
     c = metadatos.catalogo()
     rech = [dict(r) for r in b.c.execute("SELECT id,fecha,usuario,resultado motivo FROM acciones WHERE resultado<>'ok' ORDER BY fecha DESC LIMIT 20")]
     return {"version": 1, "generado": base.ahora(), "pasos": [dict(zip(("id", "nombre", "quien"), p)) for p in base.PASOS],
-            "archivos": fs, "ia": ia.uso(b), "rechazos": rech, "catalogo": {"cursos": c["cursos"], "asignaturas": c["asignaturas"]}}
+            "archivos": fs, "ia": ia.uso(b), "rechazos": rech,
+            "catalogo": {"cursos": c["cursos"], "asignaturas": c["asignaturas"], "categorias": perfiles.CATALOGO_CATEGORIAS}}
 
 
 def por_revisar(b: Base) -> list[dict]:
@@ -66,20 +87,35 @@ def por_revisar(b: Base) -> list[dict]:
     return out[:MAX_REVISION]
 
 
-def revision(xs: list[dict]) -> dict:
+def revision(xs: list[dict], b: Base | None = None) -> dict:
+    meta_docs = {a["id"]: a for a in b.archivos()} if b is not None else {}
     oas, habs, out = {}, {}, []
     for x in xs:
         k = f"{x['curso']}|{x['asignatura']}"
         if k not in oas:
             oas[k] = {o: re.sub(r"\s+", " ", d["desc"])[:260] for o, d in SugeridorOA(x["curso"], x["asignatura"]).oa.items()}
-            habs[k] = HABILIDADES.get(grupo(x["asignatura"])) or []
-        o = pasos.oa_de(x)
+            habs[k] = list(HABILIDADES.get(grupo(x["asignatura"])) or [])
+        a_doc = meta_docs.get(x["doc"], {})
+        cat, marco = perfiles.categoria_efectiva(a_doc, base.texto_de(x["doc"])) if a_doc else ("", {})
+        if cat == "ensayo_paes":
+            prueba = marco.get("prueba") or perfiles.detectar_prueba_paes(a_doc.get("origen", ""), x["nombre"], "", x["asignatura"])
+            for pc, pdesc in perfiles.codigos_paes(prueba).items():
+                oas[k].setdefault(pc, pdesc)
+            for ph in perfiles.habilidades_paes(prueba):
+                if ph not in habs[k]:
+                    habs[k].append(ph)
+        o = pasos.referente_principal(x)
+        refs_extra = [f"{r['marco']}: {r['codigo']}" for r in x["referentes"] if not (r["marco"] == o["marco"] and r["codigo"] == o["codigo"])] if o.get("codigo") else [f"{r['marco']}: {r['codigo']}" for r in x["referentes"]]
+        obs = x.get("observacion") or ("Contiene imagen: confirmar clave mirando la vista previa." if x.get("visual_pendiente") else ("La IA no está segura de esta clasificación." if x.get("duda") else ""))
         out.append({"id": x["id"], "doc": x["doc"], "archivo": x["nombre"], "curso": x["curso"], "asignatura": x["asignatura"],
+                    "categoria": cat, "categoria_nombre": perfiles.nombre_categoria(cat),
+                    "referentes_extra": refs_extra,
+                    "visual_pendiente": bool(x.get("visual_pendiente")),
                     "texto": x["texto"][:1500], "alternativas": x["alternativas"], "oa": o["codigo"], "habilidad": x["habilidad"], "nivel": str(x["nivel"]),
                     "clave": x["clave"], "origen": {"oa": "persona" if o["origen"] == "validado" else o["origen"],
                                                     "clave": "ia" if x["clave_origen"] == "ia" else "persona" if x["clave_origen"] == "persona" else "pauta" if x["clave"] else ""},
                     "estado": x["estado"], "alertas": x["alertas"],
-                    "observacion": x.get("observacion") or ("La IA no está segura de esta clasificación." if x.get("duda") else "")})
+                    "observacion": obs})
     return {"version": 1, "generado": base.ahora(), "oa": oas, "habilidades": habs, "actividades": out}
 
 
@@ -161,23 +197,29 @@ def _actividad(x: dict) -> str:
         if c["estado"] not in ("propuesto", "aprobado", "descartado"):
             return "Estado no válido"
         d["estado"] = c["estado"]
-    if c.get("oa") and c["oa"] not in SugeridorOA(y["curso"], y["asignatura"]).oa:
-        return f"{c['oa']} no existe en {y['curso']} {y['asignatura']}"
+    todos_paes = {pc for m in perfiles.PAES_EJES.values() for pc in m}
+    if c.get("oa"):
+        if c["oa"].startswith("PAES-"):
+            if c["oa"] not in todos_paes:
+                return f"{c['oa']} no es un código PAES válido"
+        elif c["oa"] not in SugeridorOA(y["curso"], y["asignatura"]).oa:
+            return f"{c['oa']} no existe en {y['curso']} {y['asignatura']}"
     letras = {a[0] for a in y["alternativas"]}
     if c.get("clave") and letras and c["clave"] not in letras:
         return f"La clave {c['clave']} no es una alternativa"
     if c.get("nivel") and c["nivel"] not in ("1", "2", "3"):
         return "Nivel no válido"
     aprueba = d.get("estado") == "aprobado"
-    oa = c.get("oa", pasos.oa_de(y)["codigo"])
+    oa = c.get("oa", pasos.referente_principal(y)["codigo"])
     if ("oa" in c or aprueba) and oa:
-        d["referentes"] = [r for r in y["referentes"] if r["marco"] != "OA"] + [{"marco": "OA", "codigo": oa, "origen": "validado"}]
+        marco = "PAES" if oa.startswith("PAES-") else "OA"
+        d["referentes"] = [r for r in y["referentes"] if r["marco"] != marco] + [{"marco": marco, "codigo": oa, "origen": "validado"}]
     clave = c.get("clave", y["clave"])
     if "clave" in c or (aprueba and clave):
         d["clave"], d["clave_origen"] = clave, "persona"
     d.update({k: c[k] for k in ("habilidad", "nivel") if k in c})
     if aprueba:
-        d["observacion"], d["duda"] = "", False
+        d["observacion"], d["duda"], d["visual_pendiente"] = "", False, False
     banco.decidir({i: d})
     return "ok"
 
@@ -190,23 +232,56 @@ def _archivo(b: Base, x: dict) -> str:
     if a["paso"] == "listo" or not Path(a["ruta"]).exists():
         return "El archivo ya terminó o fue movido"
     if x["accion"] == "descartar":
+        if a["extra"].get("solo_local"):
+            p = Path(a["ruta"]).resolve()
+            cuar = (base.CASA / "cuarentena").resolve()
+            if cuar in p.parents and p.exists():
+                p.unlink()
+            b.cambiar(a["id"], "Descartado en este computador", quien=quien, estado="descartado", detalle="Descartado en este computador")
+            return "ok"
         b.mover(a, base.carpeta("descartado"))
         b.cambiar(a["id"], "Descartado", quien=quien, estado="descartado", detalle="Descartado")
         return "ok"
+    if x["accion"] == "aprobar_doc":
+        if a["paso"] != "persona" and not pasos.pendiente_doc(a):
+            return "El documento no está pendiente de aprobación"
+        ex = {**a["extra"], "doc_aprobado": quien}
+        b.cambiar(a["id"], "Documento aprobado por revisión humana", quien=quien, estado="ok", detalle="", extra=ex)
+        pasos.archivar(b, b.archivo(a["id"]), "Documento aprobado", paso=a["paso"])
+        return "ok"
     if x["accion"] == "ubicar":
+        if a["extra"].get("solo_local"):
+            return "Confirma primero que no tiene datos personales"
         c = metadatos.catalogo()
         if x.get("curso") not in c["cursos"] or x.get("asignatura") not in c["asignaturas"] or re.search(r"[/\\]|^\.", x.get("unidad") or ""):
             return "Curso, asignatura o unidad no válidos"
-        if a["paso"] in ("ia_clasifica", "ia_revisa", "persona"):
+        if x.get("tipo_material") and x["tipo_material"] not in c["tipos"]:
+            return "Tipo de material no válido"
+        if x.get("categoria") and x["categoria"] not in perfiles.CATEGORIAS:
+            return "Categoría no válida"
+        if a["paso"] in ("ia_clasifica", "ia_revisa", "ia_pedagogica", "persona"):
             return "El archivo ya está separado; no se puede cambiar de curso"
-        dat = dict(curso=x["curso"], asignatura=x["asignatura"], unidad=x.get("unidad") or "")
-        nota = f"Ubicado en {x['curso']}, {x['asignatura']}"
+        ex = {k: v for k, v in a["extra"].items() if k != "pide_ubicar"}
+        dat = dict(curso=x["curso"], asignatura=x["asignatura"], unidad=x.get("unidad") or "", extra=ex)
+        if x.get("tipo_material"):
+            dat["tipo"] = x["tipo_material"]
+        if x.get("categoria"):
+            dat["categoria"] = x["categoria"]
+            ex["categoria_origen"] = "persona"
+            ex["categoria_provisional"] = False
+            if not x.get("tipo_material"):
+                dat["tipo"] = perfiles.CATEGORIAS[x["categoria"]]["tipo_defecto"]
+        nota = f"Ubicado en {x['curso']}, {x['asignatura']}" + (f" · {perfiles.nombre_categoria(x['categoria'])}" if x.get("categoria") else "")
     elif x["accion"] == "reintentar":
+        if a["extra"].get("solo_local"):
+            return "Confirma primero que no tiene datos personales"
         dat, nota = {}, "Se vuelve a intentar"
     elif x["accion"] == "liberar":
         if a["estado"] != "privado":
             return "El archivo no estaba apartado por datos personales"
-        dat, nota = {"extra": {**a["extra"], "liberado": quien}}, "Una persona confirmó que no tiene datos personales"
+        ex = {**a["extra"], "liberado": quien}
+        ex.pop("solo_local", None)
+        dat, nota = {"extra": ex}, "Una persona confirmó que no tiene datos personales"
     else:
         return "Acción desconocida"
     if a["estado"] == "duplicado":
@@ -214,6 +289,16 @@ def _archivo(b: Base, x: dict) -> str:
     b.mover(a, base.carpeta("proceso"))
     b.cambiar(a["id"], nota, quien=quien, estado="ok", detalle="", **({"paso": "registrado"} if a["estado"] in ("error", "privado") else {}), **dat)
     return "ok"
+
+
+def accion_local(b: Base, x: dict) -> str:
+    """Aplica una acción desde la interfaz local en este computador, avanza y sincroniza Drive."""
+    x = {**x, "usuario": x.get("usuario") or "persona"}
+    res = _actividad(x) if x.get("tipo") == "actividad" else _archivo(b, x) if x.get("tipo") == "archivo" else "Acción desconocida"
+    if res == "ok":
+        pasos.avanzar(b)
+        sincronizar(b)
+    return res
 
 
 def aplicar(b: Base) -> tuple[Counter, list[Path]]:
@@ -248,7 +333,7 @@ def sincronizar(b: Base) -> Counter:
     sis = base.carpeta("sistema")
     xs = por_revisar(b)
     r["vistas"] = vistas(xs, sis)
-    r["revision"] = _escribir(sis / "revision.json", revision(xs))
+    r["revision"] = _escribir(sis / "revision.json", revision(xs, b=b))
     r["evaluacion"] = _escribir(sis / "evaluacion.json", evaluacion())
     e = estado(b)
     if not _escribir(sis / "estado.json", e):                # deja constancia de que el computador sigue encendido

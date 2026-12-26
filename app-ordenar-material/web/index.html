@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparador de Material · Banco Docente</title>
+<style>
+:root {
+  --navy-950: #0e1a4a;
+  --navy-900: #1a34b8;
+  --navy-800: #1f3fd6;
+  --navy-600: #4262ea;
+  --navy-100: #e3e9ff;
+  --navy-50: #eef2ff;
+  --warm: #f4f6ff;
+  --border: #d9e1ff;
+  --border-strong: #bcc9ff;
+  --control: #7080b0;
+  --ink-900: #0e1a4a;
+  --ink-700: #34426f;
+  --ink-500: #52608f;
+  --ok-bg: #e3e9ff;
+  --ok-fg: #1a34b8;
+  --ok-bd: #bcc9ff;
+  --warn-bg: #ffefc9;
+  --warn-fg: #6b4500;
+  --warn-bd: #ffd98a;
+  --err-bg: #fdeeee;
+  --err-fg: #b91c1c;
+  --err-bd: #f5c2c2;
+  --shadow-lg: 0 20px 50px rgba(14, 26, 74, 0.25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; padding: 0; background: #fff; color: var(--ink-900);
+  font-family: "Schibsted Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
+h2 { font-size: 19px; margin: 28px 0 12px; color: var(--navy-950); }
+h2:first-child { margin-top: 0; }
+h3 { font-size: 15.5px; color: var(--navy-950); }
+p { margin: 6px 0; }
+a { color: var(--navy-800); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+:focus-visible { outline: 3px solid var(--navy-600); outline-offset: 2px; }
+
+.barra { background: var(--navy-800); color: #fff; position: sticky; top: 0; z-index: 30; }
+.barra-in { max-width: 1180px; margin: 0 auto; padding: 12px 20px 0; }
+.marca-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; }
+.marca { display: flex; align-items: center; gap: 11px; }
+.marca-logo {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.26);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 12.5px; letter-spacing: .04em;
+}
+.marca h1 { font-size: 17px; font-weight: 700; }
+.marca-sub { font-size: 12.5px; color: rgba(255,255,255,.8); }
+.barra-der { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.drive-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); color: #fff;
+}
+.drive-pill.off { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-fg); }
+.drive-dot { width: 8px; height: 8px; border-radius: 50%; background: #86efac; }
+.drive-pill.off .drive-dot { background: #b45309; }
+.barra-btn {
+  appearance: none; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.12);
+  color: #fff; font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px;
+  border-radius: 9px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.barra-btn:hover:not(:disabled) { background: rgba(255,255,255,.22); }
+.barra-btn:disabled { opacity: .6; cursor: default; }
+
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav button {
+  appearance: none; border: 0; background: transparent; color: rgba(255,255,255,.88); font: inherit; font-weight: 600;
+  font-size: 14px; min-height: 42px; padding: 8px 18px; border-radius: 10px 10px 0 0; cursor: pointer;
+}
+nav button:hover { color: #fff; background: rgba(255,255,255,.1); }
+nav button[aria-current="page"] { background: #fff; color: var(--navy-900); }
+nav button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+nav button[aria-current="page"]:focus-visible { outline-color: var(--navy-800); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 22px 20px 90px; }
+
+button.b, a.b {
+  font: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 7px 14px; border-radius: 10px;
+  cursor: pointer; border: 1px solid var(--control); background: #fff; color: var(--ink-900);
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+}
+button.b:hover:not(:disabled), a.b:hover { background: var(--navy-50); }
+button.b.primario { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+button.b.primario:hover:not(:disabled) { background: var(--navy-900); }
+button.b.peligro { color: var(--err-fg); border-color: var(--err-fg); }
+button.b.peligro:hover:not(:disabled) { background: var(--err-bg); }
+button.b.chico { min-height: 34px; padding: 4px 11px; font-size: 13px; border-radius: 8px; }
+button.b:disabled { opacity: .5; cursor: default; }
+
+label.campo { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--ink-700); min-width: 0; }
+input[type=text], input[type=search], input[type=number], select, textarea {
+  font: inherit; font-size: 14px; min-height: 40px; padding: 7px 10px; border: 1px solid var(--control);
+  border-radius: 9px; background: #fff; color: var(--ink-900); width: 100%; min-width: 0;
+}
+textarea { min-height: 110px; resize: vertical; }
+.filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.fila-botones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nota { color: var(--ink-500); font-size: 13.5px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+
+.aviso { border: 1px solid var(--warn-bd); background: var(--warn-bg); color: var(--warn-fg); border-radius: 12px; padding: 12px 15px; margin: 0 0 16px; }
+.falla { border: 1px solid var(--err-bd); background: var(--err-bg); color: var(--err-fg); border-radius: 12px; padding: 12px 15px; margin: 0 0 16px; }
+.exito { border: 1px solid var(--ok-bd); background: var(--ok-bg); color: var(--ok-fg); border-radius: 12px; padding: 12px 15px; margin: 0 0 16px; }
+.vacio { border: 1px dashed var(--border-strong); border-radius: 12px; padding: 20px; text-align: center; color: var(--ink-700); background: #fff; }
+.caja { border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; background: #fff; margin-bottom: 16px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
+  border-radius: 999px; padding: 2px 9px; border: 1px solid var(--border-strong);
+  background: var(--warm); color: var(--ink-700); white-space: nowrap;
+}
+.chip.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-fg); }
+.chip.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-fg); }
+.chip.err { background: var(--err-bg); border-color: var(--err-bd); color: var(--err-fg); }
+.chip.local { background: var(--navy-950); border-color: var(--navy-950); color: #fff; }
+
+.soltar {
+  border: 2px dashed var(--navy-600); border-radius: 16px; padding: 34px 20px;
+  text-align: center; background: var(--warm); transition: background .15s, border-color .15s;
+}
+.soltar.encima { background: var(--navy-100); border-color: var(--navy-800); }
+.soltar h2 { margin: 0 0 6px; font-size: 20px; }
+.soltar p { margin: 0 auto 14px; max-width: 720px; color: var(--ink-700); font-size: 14.5px; }
+.soltar-pasos {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px;
+  margin-top: 14px; font-size: 12.5px; color: var(--ink-500);
+}
+
+.progreso-caja {
+  border: 1px solid var(--border-strong); background: var(--navy-50); border-radius: 14px;
+  padding: 14px 16px; margin-top: 16px;
+}
+.progreso-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.medida { height: 9px; border-radius: 999px; background: var(--navy-100); overflow: hidden; min-width: 60px; }
+.medida i { display: block; height: 100%; background: var(--navy-800); transition: width .2s ease; }
+.medida.sinfin i { width: 35% !important; animation: ir 1.2s ease-in-out infinite alternate; }
+@keyframes ir { from { margin-left: 0; } to { margin-left: 65%; } }
+
+ul.lista { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; }
+ul.lista > li + li { border-top: 1px solid var(--border); }
+
+.res-item { padding: 13px 15px; display: flex; flex-direction: column; gap: 8px; }
+.res-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.res-titulo { min-width: 0; flex: 1 1 280px; overflow-wrap: anywhere; }
+.res-titulo strong { font-size: 15px; }
+.res-chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.res-meta { font-size: 13px; color: var(--ink-700); overflow-wrap: anywhere; }
+.ruta-tag {
+  display: inline-block; background: var(--warm); border: 1px solid var(--border); border-radius: 6px;
+  padding: 2px 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--ink-700);
+}
+
+.ubicar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: end;
+  background: var(--warm); border: 1px solid var(--border); border-radius: 11px; padding: 12px; margin-top: 4px;
+}
+
+.grupos { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: 10px; align-items: stretch; }
+.grupo { border: 1px solid var(--border); border-radius: 13px; padding: 10px; min-width: 0; background: #fff; }
+.grupo h3 { font-size: 12.5px; color: var(--ink-700); margin: 0 0 8px; }
+.grupo ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.grupo li button {
+  width: 100%; height: 100%; appearance: none; border: 1px solid transparent; background: var(--warm);
+  border-radius: 9px; padding: 8px; min-width: 0; display: flex; flex-direction: column;
+  justify-content: space-between; align-items: flex-start; gap: 4px; font: inherit; font-size: 12.5px;
+  color: var(--ink-900); text-align: left; cursor: pointer;
+}
+.grupo li button:hover { border-color: var(--navy-600); background: var(--navy-50); }
+.grupo li b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.grupo li b.cero { color: var(--ink-500); font-weight: 400; }
+
+.atencion li { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 15px; flex-wrap: wrap; }
+.atencion li > div { min-width: 0; flex: 1 1 280px; overflow-wrap: anywhere; }
+
+.arch > button {
+  width: 100%; appearance: none; border: 0; background: #fff; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 11px 14px; min-height: 54px;
+}
+.arch > button:hover, .arch > button[aria-expanded="true"] { background: var(--warm); }
+.arch .nom { font-weight: 600; overflow-wrap: anywhere; }
+.arch .sub { font-size: 13px; color: var(--ink-500); grid-column: 1; }
+.arch .chips { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.detalle { padding: 8px 14px 16px; background: var(--warm); border-top: 1px solid var(--border); }
+.historial { margin: 8px 0 12px; padding: 0; list-style: none; font-size: 13.5px; }
+.historial li { display: grid; grid-template-columns: 140px 90px minmax(0, 1fr); gap: 8px; padding: 2px 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; color: var(--ink-700); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+.dos-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.pend-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.pend-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--warm); }
+.pend-card strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; color: var(--navy-900); }
+.pend-card span { font-size: 13px; color: var(--ink-700); }
+.cli-box { background: var(--navy-950); color: #eef2ff; padding: 11px 13px; border-radius: 10px; font-size: 12.5px; overflow-x: auto; white-space: pre; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--border); }
+.toggle-row:first-child { border-top: 0; padding-top: 0; }
+
+.modal-fondo {
+  position: fixed; inset: 0; background: rgba(14, 26, 74, .48); z-index: 60;
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.modal {
+  background: #fff; border-radius: 16px; width: min(960px, 100%); max-height: 90vh;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg);
+}
+.modal-head {
+  padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex;
+  justify-content: space-between; align-items: flex-start; gap: 12px; background: var(--warm);
+}
+.modal-body { padding: 16px 18px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.act-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.act-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; font-size: 13px; }
+.act-texto { font-size: 14px; color: var(--ink-900); white-space: pre-wrap; overflow-wrap: anywhere; }
+.act-alts { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13.5px; color: var(--ink-700); }
+.act-marco { width: 100%; border: 1px solid var(--border); border-radius: 8px; height: 220px; display: block; margin-top: 8px; background: #fff; }
+
+#aviso-flotante {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; width: min(560px, calc(100% - 24px));
+  z-index: 80; background: var(--navy-950); color: #fff; border-radius: 12px; padding: 9px 10px 9px 16px;
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; box-shadow: var(--shadow-lg);
+}
+#aviso-flotante.mal { background: var(--err-fg); }
+
+@media (max-width: 860px) {
+  .grupos { grid-template-columns: 1fr; }
+  .grupo ol { grid-auto-flow: row; }
+  .grupo li button { flex-direction: row; align-items: center; }
+  .pend-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  main { padding: 16px 12px 90px; }
+  .barra-in { padding: 10px 10px 0; }
+  nav button { flex: 1; padding: 8px 6px; font-size: 13px; }
+  .historial li { grid-template-columns: 1fr; gap: 0; padding: 4px 0; }
+  .arch > button { grid-template-columns: minmax(0, 1fr); }
+  .arch .chips { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .medida.sinfin i { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="barra-in">
+    <div class="marca-fila">
+      <div class="marca">
+        <div class="marca-logo" aria-hidden="true">CMC</div>
+        <div>
+          <h1>Preparador de Material · Banco Docente</h1>
+          <div class="marca-sub">Procesa en este computador y sube avanzado a Google Drive</div>
+        </div>
+      </div>
+      <div class="barra-der">
+        <span id="drive-estado" class="drive-pill off"><span class="drive-dot" aria-hidden="true"></span><span>Revisando Drive…</span></span>
+        <button id="btn-sync" type="button" class="barra-btn">Sincronizar ahora</button>
+        <a id="link-panel" class="barra-btn" target="_blank" rel="noopener noreferrer" hidden>Abrir panel</a>
+      </div>
+    </div>
+    <nav id="menu" aria-label="Secciones">
+      <button type="button" data-tab="agregar" aria-current="page">Agregar material</button>
+      <button type="button" data-tab="archivos">Archivos</button>
+      <button type="button" data-tab="ia">IA y herramientas</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tab-agregar" aria-label="Agregar material"></section>
+  <section id="tab-archivos" aria-label="Archivos" hidden></section>
+  <section id="tab-ia" aria-label="IA y herramientas" hidden></section>
+</main>
+
+<div id="modal" class="modal-fondo" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-head">
+      <div>
+        <h3 id="modal-titulo">Actividades</h3>
+        <div id="modal-sub" class="nota"></div>
+      </div>
+      <button id="modal-cerrar" type="button" class="b chico">Cerrar</button>
+    </div>
+    <div id="modal-cuerpo" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="aviso-flotante" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- Utilidades DOM seguras (nunca usa innerHTML con datos) ---------- */
+
+function el(tag, props) {
+  var n = document.createElement(tag);
+  if (props) Object.keys(props).forEach(function (k) {
+    var v = props[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), v);
+    else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'hidden') n[k] = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  });
+  for (var i = 2; i < arguments.length; i++) agregar(n, arguments[i]);
+  return n;
+}
+function agregar(n, c) {
+  if (c === null || c === undefined || c === false || c === '') return;
+  if (Array.isArray(c)) c.forEach(function (x) { agregar(n, x); });
+  else n.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
+}
+function vaciar(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+function boton(texto, alPulsar, clase, extra) {
+  return el('button', Object.assign({ type: 'button', class: 'b ' + (clase || ''), onclick: alPulsar }, extra || {}), texto);
+}
+function plural(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
+function unir(ps) { return ps.filter(Boolean).join(' · '); }
+function sinTildes(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function unicos(xs) { return xs.filter(function (x, i) { return x && xs.indexOf(x) === i; }); }
+function num(x) { return typeof x === 'number' && isFinite(x) ? x.toLocaleString('es-CL') : '—'; }
+
+function hace(iso) {
+  if (!iso) return '';
+  var min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (isNaN(min)) return '';
+  if (min < 2) return 'recién';
+  if (min < 60) return 'hace ' + min + ' min';
+  if (min < 1440) return 'hace ' + Math.floor(min / 60) + ' h';
+  return 'hace ' + plural(Math.floor(min / 1440), 'día', 'días');
+}
+function fechaCorta(iso) {
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleString('es-CL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+}
+
+var ORDEN_CURSOS = ['prekinder', 'kinder'];
+['basico', 'medio'].forEach(function (nivel) {
+  for (var i = 1; i <= (nivel === 'basico' ? 8 : 4); i++) ORDEN_CURSOS.push(i + '° ' + nivel);
+});
+function porCurso(a, b) {
+  var i = ORDEN_CURSOS.indexOf(sinTildes(a)), j = ORDEN_CURSOS.indexOf(sinTildes(b));
+  if (i < 0) i = 99;
+  if (j < 0) j = 99;
+  return i - j || String(a).localeCompare(String(b), 'es');
+}
+
+function selector(etiqueta, opciones, valor, alCambiar, todos) {
+  var s = el('select', { onchange: function () { alCambiar(s.value); } });
+  if (todos !== undefined) s.appendChild(el('option', { value: '', text: todos }));
+  opciones.forEach(function (o) {
+    var par = Array.isArray(o) ? o : [o, o];
+    s.appendChild(el('option', { value: par[0], text: par[1] }));
+  });
+  s.value = valor || '';
+  return el('label', { class: 'campo' }, etiqueta, s);
+}
+
+var relojAviso;
+function avisar(texto, mal) {
+  var caja = vaciar(document.getElementById('aviso-flotante'));
+  caja.className = mal ? 'mal' : '';
+  agregar(caja, [el('span', { text: texto }), boton('Cerrar', function () { caja.hidden = true; }, 'chico')]);
+  caja.hidden = false;
+  clearTimeout(relojAviso);
+  relojAviso = setTimeout(function () { caja.hidden = true; }, mal ? 10000 : 5000);
+}
+
+function api(url, opts) {
+  return fetch(url, opts).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (d) {
+      if (!r.ok) throw new Error(d.error || ('Error HTTP ' + r.status));
+      return d;
+    });
+  });
+}
+function apiJson(url, body) {
+  return api(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+}
+
+/* ---------- Estado global ---------- */
+
+var EXT_OK = ['pdf', 'docx', 'doc', 'pptx', 'xlsx', 'odt'];
+var MAX_BYTES = 200 * 1024 * 1024;
+var S = {
+  tab: 'agregar',
+  data: null,
+  subida: null,
+  jobActivo: null,
+  pollTimer: null,
+  filtro: { texto: '', curso: '', asignatura: '', paso: '', estado: '', abierto: '', limite: 60 },
+  ubicarAbierto: {},
+  ia: { tarea: 'clasificar', modelo: 'gemini', maximo: 0, lote: '', texto: '', respuesta: '', resultado: null },
+};
+
+var FORMATOS = {
+  seleccion_multiple: 'Selección múltiple', verdadero_falso: 'Verdadero o falso',
+  pareados: 'Términos pareados', dibujo: 'Dibujar', completar: 'Completar',
+  problema: 'Problema', respuesta_abierta: 'Respuesta abierta', ejercicio: 'Ejercicio',
+};
+var ALERTAS = {
+  dibujos_word: 'Dibujos de Word', formula_incrustada: 'Fórmula antigua',
+  imagen_entre_preguntas: 'Imagen entre preguntas', sin_texto: 'Sin texto',
+  falta_imagen: 'Falta imagen', alternativas_incompletas: 'Alternativas incompletas',
+  muy_largo: 'Muy largo', respondida: 'Trae respuesta', varias_preguntas: 'Varias preguntas',
+  alcance_estimulo: 'Revisar alcance de texto', escaneado: 'Hoja escaneada',
+  columnas_dudosas: 'Columnas dudosas', sin_recorte: 'Sin recorte',
+};
+var ORIGEN_META = {
+  validado: 'docente', persona: 'docente', ia: 'IA', declarado: 'documento',
+  catalogo: 'catálogo', sugerido: 'sugerencia', tabla: 'tabla',
+};
+var ETAPAS = {
+  subiendo: 'Subiendo al servidor local',
+  en_cola: 'En cola',
+  iniciando: 'Iniciando',
+  revisando: 'Revisando duplicados',
+  extrayendo: 'Extrayendo texto',
+  ocr: 'Leyendo imagen (OCR)',
+  privacidad: 'Revisando datos personales',
+  clasificando: 'Detectando curso y asignatura',
+  separando: 'Separando actividades',
+  sincronizando: 'Sincronizando con Google Drive',
+  listo: 'Completado',
+  error: 'Error',
+};
+
+/* ---------- Navegación y carga ---------- */
+
+function irTab(tab) {
+  S.tab = tab;
+  ['agregar', 'archivos', 'ia'].forEach(function (t) {
+    document.getElementById('tab-' + t).hidden = t !== tab;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#menu button'), function (b) {
+    if (b.getAttribute('data-tab') === tab) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  renderTodo();
+}
+
+function cargarEstado(silencioso) {
+  return api('/api/estado').then(function (d) {
+    S.data = d;
+    pintarBarra();
+    var activo = (d.trabajos || []).filter(function (j) { return j.estado === 'en_cola' || j.estado === 'procesando'; })[0];
+    if (activo && (!S.jobActivo || S.jobActivo.id !== activo.id)) {
+      S.jobActivo = activo;
+      programarPoll(activo.id);
+    }
+    renderTodo();
+  }).catch(function (e) {
+    if (!silencioso) avisar(e.message, true);
+  });
+}
+
+function programarPoll(jid) {
+  clearTimeout(S.pollTimer);
+  S.pollTimer = setTimeout(function () {
+    api('/api/trabajo/' + encodeURIComponent(jid)).then(function (job) {
+      S.jobActivo = job;
+      if (job.estado === 'en_cola' || job.estado === 'procesando') {
+        pintarAgregar();
+        programarPoll(jid);
+      } else {
+        S.pollTimer = null;
+        if (job.estado === 'error') avisar('Error al procesar: ' + job.error, true);
+        else avisar('Proceso local terminado y sincronizado con Google Drive.');
+        cargarEstado(true);
+      }
+    }).catch(function () {
+      S.pollTimer = null;
+    });
+  }, 650);
+}
+
+function pintarBarra() {
+  if (!S.data) return;
+  var drv = S.data.drive || {};
+  var pill = vaciar(document.getElementById('drive-estado'));
+  pill.className = 'drive-pill' + (drv.disponible ? '' : ' off');
+  agregar(pill, [
+    el('span', { class: 'drive-dot', 'aria-hidden': 'true' }),
+    el('span', { text: drv.disponible ? 'Drive conectado · ' + (drv.nombre || 'Banco') : 'Drive no conectado' }),
+  ]);
+  var link = document.getElementById('link-panel');
+  if (drv.panel_url) { link.href = drv.panel_url; link.hidden = false; }
+  else { link.hidden = true; }
+}
+
+function renderTodo() {
+  if (!S.data) return;
+  if (S.tab === 'agregar') pintarAgregar();
+  else if (S.tab === 'archivos') pintarArchivos();
+  else pintarIA();
+}
+
+function nombrePaso(id) {
+  var ps = ((S.data && S.data.estado && S.data.estado.pasos) || []);
+  var p = ps.filter(function (x) { return x.id === id; })[0];
+  return p ? p.nombre : id;
+}
+
+function chipDe(a) {
+  if (a.estado === 'ignorado') return el('span', { class: 'chip', text: 'Ignorado' });
+  if (a.estado === 'error') return el('span', { class: 'chip err', text: 'Error' });
+  if (a.estado === 'duplicado') return el('span', { class: 'chip', text: 'Duplicado' });
+  if (a.estado === 'privado') return el('span', { class: 'chip warn', text: 'Datos personales' });
+  if (a.estado === 'descartado') return el('span', { class: 'chip', text: 'Descartado' });
+  if (a.pide_ubicar) return el('span', { class: 'chip warn', text: 'Falta ubicar' });
+  if (a.revisar_doc) return el('span', { class: 'chip warn', text: 'Revisar doc' });
+  if (a.estado === 'espera_persona') return el('span', { class: 'chip warn', text: a.paso === 'persona' ? 'Por aprobar' : 'Falta un dato' });
+  if (a.paso === 'listo') return el('span', { class: 'chip ok', text: 'En el banco' });
+  if (a.paso === 'ia_clasifica' || a.paso === 'ia_revisa' || a.paso === 'ia_pedagogica') return el('span', { class: 'chip ok', text: 'Listo para IA' });
+  return el('span', { class: 'chip', text: 'Avanzando' });
+}
+
+function medida(pct, sinfin) {
+  var i = el('i');
+  i.style.width = Math.max(0, Math.min(100, pct || 0)) + '%';
+  return el('div', { class: 'medida' + (sinfin ? ' sinfin' : ''), 'aria-hidden': 'true' }, i);
+}
+
+/* ---------- Subida inmediata de archivos y carpetas ---------- */
+
+function recorrerDrop(dataTransfer) {
+  var items = Array.prototype.slice.call(dataTransfer.items || []);
+  var tieneEntry = items.length && typeof items[0].webkitGetAsEntry === 'function';
+  if (!tieneEntry) {
+    return Promise.resolve(Array.prototype.map.call(dataTransfer.files || [], function (f) {
+      return { file: f, relpath: f.name };
+    }));
+  }
+  var encontrados = [];
+  function leerEntrada(entry, prefijo) {
+    if (!entry) return Promise.resolve();
+    if (entry.isFile) {
+      return new Promise(function (resolve) {
+        entry.file(function (f) {
+          if (f.name.indexOf('.') !== 0 && f.name.indexOf('~$') !== 0) {
+            encontrados.push({ file: f, relpath: prefijo ? prefijo + '/' + f.name : f.name });
+          }
+          resolve();
+        }, function () { resolve(); });
+      });
+    }
+    if (entry.isDirectory) {
+      if (entry.name.indexOf('.') === 0) return Promise.resolve();
+      var reader = entry.createReader();
+      var nuevoPref = prefijo ? prefijo + '/' + entry.name : entry.name;
+      var leerLote = function () {
+        return new Promise(function (resolve) {
+          reader.readEntries(function (entries) {
+            if (!entries || !entries.length) return resolve();
+            Promise.all(entries.map(function (en) { return leerEntrada(en, nuevoPref); }))
+              .then(leerLote).then(resolve);
+          }, function () { resolve(); });
+        });
+      };
+      return leerLote();
+    }
+    return Promise.resolve();
+  }
+  var promesas = items.map(function (it) {
+    var en = it.webkitGetAsEntry();
+    return en ? leerEntrada(en, '') : Promise.resolve();
+  });
+  return Promise.all(promesas).then(function () { return encontrados; });
+}
+
+function subirYProcesar(lista) {
+  if (!lista || !lista.length) return;
+  if (S.data && !S.data.drive.disponible) {
+    avisar('Conecta primero la carpeta de Google Drive para poder procesar y subir el material.', true);
+    return;
+  }
+  var validos = [];
+  var omitidos = 0;
+  lista.forEach(function (x) {
+    var ext = (x.file.name.split('.').pop() || '').toLowerCase();
+    if (EXT_OK.indexOf(ext) < 0) { omitidos++; return; }
+    if (x.file.size > MAX_BYTES) {
+      avisar(x.file.name + ' supera el límite de 200 MB.', true);
+      omitidos++;
+      return;
+    }
+    validos.push(x);
+  });
+  if (!validos.length) {
+    avisar('No hay archivos compatibles (.pdf, .docx, .doc, .pptx, .xlsx, .odt).', true);
+    return;
+  }
+  S.subida = { actual: 0, total: validos.length, nombre: '', omitidos: omitidos };
+  pintarAgregar();
+
+  apiJson('/api/lote/nuevo').then(function (r) {
+    var lid = r.lote_id;
+    var cadena = Promise.resolve();
+    validos.forEach(function (x, i) {
+      cadena = cadena.then(function () {
+        S.subida = { actual: i + 1, total: validos.length, nombre: x.file.name, omitidos: omitidos };
+        pintarAgregar();
+        return fetch('/api/lote/' + encodeURIComponent(lid) + '/archivo', {
+          method: 'POST',
+          headers: {
+            'X-Filename': encodeURIComponent(x.file.name),
+            'X-Relpath': encodeURIComponent(x.relpath || x.file.name),
+          },
+          body: x.file,
+        }).then(function (resp) {
+          if (!resp.ok) return resp.json().then(function (d) { throw new Error(d.error || 'Falló la subida'); });
+        });
+      });
+    });
+    return cadena.then(function () {
+      return apiJson('/api/lote/' + encodeURIComponent(lid) + '/ejecutar');
+    });
+  }).then(function (job) {
+    S.subida = null;
+    S.jobActivo = job;
+    pintarAgregar();
+    programarPoll(job.id);
+  }).catch(function (e) {
+    S.subida = null;
+    avisar(e.message, true);
+    pintarAgregar();
+  });
+}
+
+function elegirNativo(tipo) {
+  apiJson('/api/elegir/' + tipo).then(function (r) {
+    if (r.cancelado) return;
+    if (tipo === 'drive') {
+      avisar('Carpeta de Google Drive actualizada.');
+      cargarEstado();
+      return;
+    }
+    S.jobActivo = r;
+    pintarAgregar();
+    programarPoll(r.id);
+  }).catch(function (e) {
+    avisar(e.message, true);
+  });
+}
+
+/* ---------- Acciones sobre archivos ---------- */
+
+function ejecutarAccionArchivo(envio, msgOk) {
+  return apiJson('/api/archivo/accion', envio).then(function () {
+    avisar(msgOk || 'Cambio aplicado y sincronizado con Google Drive.');
+    return cargarEstado();
+  }).catch(function (e) {
+    avisar(e.message, true);
+  });
+}
+
+function crearFormUbicar(a, alCancelar) {
+  var cat = (S.data && S.data.estado && S.data.estado.catalogo) || {};
+  var datos = { curso: a.curso || '', asignatura: a.asignatura || '', unidad: a.unidad || '', categoria: a.categoria || '' };
+  var btnGuardar = el('button', { type: 'submit', class: 'b primario chico', text: 'Guardar y procesar' });
+  return el('form', {
+    class: 'ubicar',
+    onsubmit: function (ev) {
+      ev.preventDefault();
+      if (!datos.curso || !datos.asignatura) { avisar('Elige curso y asignatura.', true); return; }
+      btnGuardar.disabled = true;
+      btnGuardar.textContent = 'Procesando…';
+      var envio = { tipo: 'archivo', archivo: a.id, accion: 'ubicar', curso: datos.curso, asignatura: datos.asignatura, unidad: datos.unidad };
+      if (datos.categoria) envio.categoria = datos.categoria;
+      ejecutarAccionArchivo(envio, 'Ubicado, separado y sincronizado.').then(function () {
+        delete S.ubicarAbierto[a.id];
+        renderTodo();
+      });
+    },
+  },
+    selector('Curso', cat.cursos || [], datos.curso, function (v) { datos.curso = v; }, 'Elige…'),
+    selector('Asignatura', cat.asignaturas || [], datos.asignatura, function (v) { datos.asignatura = v; }, 'Elige…'),
+    selector('Categoría (opcional)', cat.categorias || [], datos.categoria, function (v) { datos.categoria = v; }, 'Automática'),
+    selector('Unidad (opcional)', cat.unidades || ['Unidad 1', 'Unidad 2', 'Unidad 3', 'Unidad 4'], datos.unidad, function (v) { datos.unidad = v; }, 'Automática'),
+    el('div', { class: 'fila-botones' }, btnGuardar, alCancelar && boton('Cancelar', alCancelar, 'chico')));
+}
+
+function botonConfirmar(texto, textoConf, clase, alConfirmar) {
+  var armado = false;
+  var b = boton(texto, function () {
+    if (!armado) {
+      armado = true;
+      b.textContent = textoConf;
+      return;
+    }
+    b.disabled = true;
+    alConfirmar();
+  }, clase + ' chico');
+  return b;
+}
+
+function accionesDeArchivo(a, conUbicar) {
+  var fila = el('div', { class: 'fila-botones' });
+  if (a.revisar_doc && a.id) {
+    fila.appendChild(boton('Aprobar documento', function () {
+      ejecutarAccionArchivo({ tipo: 'archivo', archivo: a.id, accion: 'aprobar_doc' }, 'Documento aprobado y sincronizado.');
+    }, 'primario chico'));
+  }
+  if (a.bloques > 0 && a.id) {
+    fila.appendChild(boton('Ver actividades (' + a.bloques + ')', function () { abrirActividades(a.id); }, 'chico'));
+  }
+  if (conUbicar && a.id && ['privado', 'duplicado', 'descartado'].indexOf(a.estado) < 0 && ['registrado', 'leido', 'clasificado', 'separado'].indexOf(a.paso) >= 0) {
+    fila.appendChild(boton(S.ubicarAbierto[a.id] ? 'Ocultar ubicación' : 'Ubicar ahora', function () {
+      S.ubicarAbierto[a.id] = !S.ubicarAbierto[a.id];
+      renderTodo();
+    }, (a.pide_ubicar || a.estado === 'espera_persona') ? 'primario chico' : 'chico'));
+  }
+  if (a.estado === 'privado' && a.id) {
+    fila.appendChild(botonConfirmar('No tiene datos personales', 'Confirmar: subir y procesar', '', function () {
+      ejecutarAccionArchivo({ tipo: 'archivo', archivo: a.id, accion: 'liberar' }, 'Liberado, procesado y sincronizado con Drive.');
+    }));
+  }
+  if (a.id && ['error', 'espera_persona'].indexOf(a.estado) >= 0 && a.paso !== 'persona' && !a.pide_ubicar) {
+    fila.appendChild(boton('Reintentar', function () {
+      ejecutarAccionArchivo({ tipo: 'archivo', archivo: a.id, accion: 'reintentar' }, 'Reintentando procesamiento…');
+    }, 'chico'));
+  }
+  if (S.data && S.data.es_mac && a.id && a.estado !== 'descartado' && a.estado !== 'duplicado') {
+    fila.appendChild(boton('Mostrar en Finder', function () {
+      apiJson('/api/archivo/abrir_finder', { archivo: a.id }).catch(function (e) { avisar(e.message, true); });
+    }, 'chico'));
+  }
+  if (a.drive_id && !a.solo_local) {
+    fila.appendChild(el('a', {
+      class: 'b chico',
+      href: 'https://drive.google.com/open?id=' + encodeURIComponent(a.drive_id),
+      target: '_blank', rel: 'noopener noreferrer', text: 'Abrir en Drive',
+    }));
+  }
+  if (a.id && a.paso !== 'listo' && (a.paso !== 'persona' || a.revisar_doc) && a.estado !== 'descartado' && a.estado !== 'duplicado') {
+    fila.appendChild(botonConfirmar('Descartar', 'Confirmar: descartar', 'peligro', function () {
+      ejecutarAccionArchivo(
+        { tipo: 'archivo', archivo: a.id, accion: 'descartar' },
+        a.solo_local ? 'Copia local eliminada.' : 'Archivo movido a Descartados.'
+      );
+    }));
+  }
+  return fila;
+}
+
+/* ---------- Pestaña 1: Agregar material ---------- */
+
+function pintarAgregar() {
+  var cont = vaciar(document.getElementById('tab-agregar'));
+  var drv = S.data.drive || {};
+  var est = S.data.estado || {};
+  var archivos = est.archivos || [];
+
+  if (!drv.disponible) {
+    agregar(cont, el('div', { class: 'aviso' },
+      el('strong', { text: 'Google Drive no está conectado en este computador. ' }),
+      'No se puede subir el material avanzado hasta indicar la carpeta del banco.',
+      el('div', { class: 'fila-botones', style: 'margin-top:8px' },
+        S.data.es_mac && boton('Elegir carpeta de Drive', function () { elegirNativo('drive'); }, 'primario chico'),
+        boton('Configurar ruta', function () { irTab('ia'); }, 'chico'))));
+  }
+
+  var inputArchivos = el('input', {
+    type: 'file', multiple: true, accept: EXT_OK.map(function (e) { return '.' + e; }).join(','),
+    hidden: true,
+    onchange: function () {
+      var lista = Array.prototype.map.call(inputArchivos.files || [], function (f) { return { file: f, relpath: f.name }; });
+      inputArchivos.value = '';
+      subirYProcesar(lista);
+    },
+  });
+  var inputCarpeta = el('input', {
+    type: 'file', multiple: true, webkitdirectory: true, hidden: true,
+    onchange: function () {
+      var lista = Array.prototype.map.call(inputCarpeta.files || [], function (f) {
+        return { file: f, relpath: f.webkitRelativePath || f.name };
+      });
+      inputCarpeta.value = '';
+      subirYProcesar(lista);
+    },
+  });
+
+  var zona = el('div', { class: 'soltar' },
+    el('h2', { text: 'Arrastra aquí guías, pruebas o carpetas completas' }),
+    el('p', { text: 'Apenas los agregues, el computador revisa duplicados, extrae texto (y OCR), filtra datos personales antes de subir nada, detecta curso/asignatura/OA, separa las actividades y sincroniza con Google Drive.' }),
+    el('div', { class: 'fila-botones', style: 'justify-content:center' },
+      boton('+ Elegir archivos', function () {
+        if (S.data.es_mac) elegirNativo('archivos');
+        else inputArchivos.click();
+      }, 'primario'),
+      boton('Elegir carpeta', function () {
+        if (S.data.es_mac) elegirNativo('carpeta');
+        else inputCarpeta.click();
+      }),
+      inputArchivos, inputCarpeta),
+    el('div', { class: 'soltar-pasos' },
+      el('span', { text: 'Formatos: PDF, DOCX, DOC, PPTX, XLSX, ODT' }),
+      el('span', { text: 'Tus originales no se tocan' }),
+      el('span', { text: 'Duplicados y datos personales nunca se suben a Drive' })));
+
+  zona.addEventListener('dragover', function (ev) { ev.preventDefault(); zona.classList.add('encima'); });
+  zona.addEventListener('dragleave', function (ev) { if (!zona.contains(ev.relatedTarget)) zona.classList.remove('encima'); });
+  zona.addEventListener('drop', function (ev) {
+    ev.preventDefault();
+    zona.classList.remove('encima');
+    recorrerDrop(ev.dataTransfer).then(subirYProcesar);
+  });
+  cont.appendChild(zona);
+
+  // Progreso en vivo
+  if (S.subida) {
+    var sp = S.subida;
+    agregar(cont, el('div', { class: 'progreso-caja', role: 'status' },
+      el('div', { class: 'progreso-head' },
+        el('strong', { text: 'Subiendo archivo ' + sp.actual + ' de ' + sp.total }),
+        el('span', { class: 'nota', text: sp.nombre })),
+      medida((100 * sp.actual) / Math.max(1, sp.total), false)));
+  } else if (S.jobActivo && (S.jobActivo.estado === 'en_cola' || S.jobActivo.estado === 'procesando')) {
+    var ja = S.jobActivo;
+    var pct = ja.total ? (100 * ja.actual) / ja.total : 0;
+    var sinfin = ja.etapa_actual === 'ocr' || ja.etapa_actual === 'separando' || ja.etapa_actual === 'sincronizando';
+    agregar(cont, el('div', { class: 'progreso-caja', role: 'status' },
+      el('div', { class: 'progreso-head' },
+        el('strong', { text: (ETAPAS[ja.etapa_actual] || ja.etapa_actual) + (ja.total ? ' (' + ja.actual + ' de ' + ja.total + ')' : '') }),
+        el('span', { class: 'nota', text: ja.archivo_actual || '' })),
+      medida(pct, sinfin),
+      el('p', { class: 'nota', style: 'margin:6px 0 0', text: ja.detalle_actual || '' })));
+  }
+
+  // Resultados recientes
+  var ultJob = (S.data.trabajos || []).filter(function (j) { return j.resultados && j.resultados.length; })[0];
+  if (ultJob) {
+    var porId = {};
+    archivos.forEach(function (a) { porId[a.id] = a; });
+    agregar(cont, el('h2', { text: 'Último ingreso procesado' }));
+    if (ultJob.omitidos > 0) {
+      agregar(cont, el('p', { class: 'nota', text: plural(ultJob.omitidos, 'archivo de formato no compatible omitido', 'archivos de formato no compatible omitidos') + '.' }));
+    }
+    var ulRes = el('ul', { class: 'lista' });
+    ultJob.resultados.forEach(function (r) {
+      // Usar estado fresco del backend si ya se ubicó/liberó/descartó
+      var actual = (r.id && porId[r.id]) ? Object.assign({}, r, porId[r.id]) : r;
+      var ruta = actual.solo_local ? '' : (actual.ruta_rel || actual.ruta_drive_rel || '');
+      var li = el('li', { class: 'res-item' },
+        el('div', { class: 'res-top' },
+          el('div', { class: 'res-titulo' },
+            el('strong', { text: actual.nombre }),
+            el('div', { class: 'res-meta', text: unir([
+              actual.curso || (actual.estado === 'duplicado' ? '' : 'Sin curso'),
+              actual.asignatura || (actual.estado === 'duplicado' ? '' : 'Sin asignatura'),
+              actual.unidad,
+              actual.categoria_nombre || actual.tipo,
+              actual.bloques > 0 && plural(actual.bloques, 'actividad separada', 'actividades separadas'),
+            ]) })),
+          el('div', { class: 'res-chips' },
+            chipDe(actual),
+            actual.solo_local && el('span', { class: 'chip local', text: 'Solo local · No subido a Drive' }))),
+        actual.detalle && el('div', { class: 'nota', text: actual.detalle }),
+        ruta && el('div', null, el('span', { class: 'ruta-tag', text: 'Drive/' + ruta })),
+        actual.id && actual.estado !== 'duplicado' && accionesDeArchivo(actual, true));
+      if (actual.id && S.ubicarAbierto[actual.id]) {
+        li.appendChild(crearFormUbicar(actual, function () { delete S.ubicarAbierto[actual.id]; renderTodo(); }));
+      }
+      ulRes.appendChild(li);
+    });
+    cont.appendChild(ulRes);
+  }
+
+  // Dónde está cada archivo (4 grupos como en panel-online)
+  pintarPasos(cont, est, archivos);
+
+  // Necesitan tu atención
+  pintarAtencion(cont, archivos);
+}
+
+function pintarPasos(cont, est, archivos) {
+  var activos = archivos.filter(function (a) { return ['duplicado', 'privado', 'descartado'].indexOf(a.estado) < 0; });
+  agregar(cont, el('h2', { text: 'Dónde está cada archivo' }));
+  var grupos = el('div', { class: 'grupos' });
+  [['computador', 'Lo hace el computador'], ['ia', 'Lo hace la IA'], ['persona', 'Lo hace una persona'], ['fin', 'Terminado']].forEach(function (g) {
+    var pasos = (est.pasos || []).filter(function (p) {
+      return g[0] === 'fin' ? p.id === 'listo' : p.quien === g[0] && p.id !== 'listo';
+    });
+    if (!pasos.length) return;
+    grupos.appendChild(el('div', { class: 'grupo' },
+      el('h3', { text: g[1] }),
+      el('ol', null, pasos.map(function (p) {
+        var n = activos.filter(function (a) { return a.paso === p.id; }).length;
+        return el('li', null, el('button', {
+          type: 'button',
+          onclick: function () {
+            S.filtro.paso = p.id;
+            S.filtro.estado = '';
+            S.filtro.limite = 60;
+            irTab('archivos');
+          },
+        }, el('span', { text: p.nombre }), el('b', { class: n ? '' : 'cero', text: n })));
+      }))));
+  });
+  cont.appendChild(grupos);
+  var dup = archivos.filter(function (a) { return a.estado === 'duplicado'; }).length;
+  var priv = archivos.filter(function (a) { return a.estado === 'privado'; }).length;
+  if (dup || priv) {
+    agregar(cont, el('p', { class: 'nota', text: 'Apartados, no se cuentan arriba: ' +
+      unir([dup && plural(dup, 'duplicado', 'duplicados'), priv && plural(priv, 'con datos personales', 'con datos personales')]) + '.' }));
+  }
+}
+
+function pintarAtencion(cont, archivos) {
+  var detenidos = archivos.filter(function (a) {
+    if (a.estado === 'descartado' || a.estado === 'duplicado') return false;
+    if (a.revisar_doc) return true;
+    if (a.estado === 'ok' && a.pide_ubicar) return true;
+    return a.estado !== 'ok' && !(a.estado === 'espera_persona' && a.paso === 'persona');
+  });
+  var porAprobar = archivos.filter(function (a) { return a.paso === 'persona' && a.por_aprobar > 0; });
+  var totalAprobar = porAprobar.reduce(function (s, a) { return s + a.por_aprobar; }, 0);
+
+  agregar(cont, el('h2', { text: 'Necesitan tu atención' }));
+  if (!detenidos.length && !totalAprobar) {
+    agregar(cont, el('p', { class: 'vacio', text: 'Nada detenido. Todo lo ingresado sigue su curso.' }));
+    return;
+  }
+  var ul = el('ul', { class: 'lista atencion' });
+  detenidos.forEach(function (a) {
+    ul.appendChild(el('li', null,
+      el('div', null,
+        chipDe(a), ' ',
+        a.solo_local && el('span', { class: 'chip local', text: 'Solo local · No subido a Drive' }), ' ',
+        el('strong', { text: a.nombre }),
+        el('div', { class: 'nota', text: a.detalle || (a.pide_ubicar ? 'Falta indicar curso y asignatura para separarlo y avanzar.' : '') })),
+      boton('Ver y resolver', function () {
+        S.filtro.texto = S.filtro.curso = S.filtro.asignatura = S.filtro.paso = S.filtro.estado = '';
+        S.filtro.abierto = a.id;
+        S.filtro.limite = 10000;
+        irTab('archivos');
+        var fila = document.getElementById('a-' + a.id);
+        if (fila) fila.scrollIntoView({ block: 'center' });
+      }, 'chico')));
+  });
+  if (totalAprobar) {
+    ul.appendChild(el('li', null,
+      el('div', null,
+        el('strong', { text: plural(totalAprobar, 'actividad espera', 'actividades esperan') + ' aprobación docente' }),
+        el('div', { class: 'nota', text: 'En ' + plural(porAprobar.length, 'archivo', 'archivos') + '. Puedes aprobarlas en el panel online.' }))));
+  }
+  cont.appendChild(ul);
+}
+
+/* ---------- Pestaña 2: Archivos ---------- */
+
+function pintarArchivos() {
+  var cont = vaciar(document.getElementById('tab-archivos'));
+  var est = S.data.estado || {};
+  var archivos = est.archivos || [];
+  var F = S.filtro;
+  agregar(cont, el('h2', { text: 'Archivos registrados' }));
+  if (!archivos.length) {
+    agregar(cont, el('p', { class: 'vacio', text: 'Todavía no hay archivos en el importador.' }));
+    return;
+  }
+  var cambiar = function (k) { return function (v) { F[k] = v; F.limite = 60; pintarListaArchivos(); }; };
+  var buscar = el('input', {
+    type: 'search', value: F.texto, placeholder: 'Nombre del archivo',
+    oninput: function () { cambiar('texto')(buscar.value); },
+  });
+  var valores = function (k) { return unicos(archivos.map(function (a) { return a[k]; })); };
+  agregar(cont, el('div', { class: 'filtros' },
+    el('label', { class: 'campo' }, 'Buscar', buscar),
+    selector('Curso', valores('curso').sort(porCurso), F.curso, cambiar('curso'), 'Todos'),
+    selector('Asignatura', valores('asignatura').sort(), F.asignatura, cambiar('asignatura'), 'Todas'),
+    selector('Paso', (est.pasos || []).map(function (p) { return [p.id, p.nombre]; }), F.paso, cambiar('paso'), 'Todos'),
+    selector('Situación', [
+      ['ok', 'Avanzando o listo'], ['pide_ubicar', 'Falta ubicar'],
+      ['espera_persona', 'Espera a una persona'], ['error', 'Con error'],
+      ['privado', 'Datos personales'], ['duplicado', 'Duplicado'], ['descartado', 'Descartado'],
+    ], F.estado, cambiar('estado'), 'Todas')));
+  var zona = el('div', { id: 'lista-archivos' });
+  cont.appendChild(zona);
+  pintarListaArchivos();
+}
+
+function pintarListaArchivos() {
+  var zona = document.getElementById('lista-archivos');
+  if (!zona) return;
+  vaciar(zona);
+  var F = S.filtro;
+  var texto = sinTildes(F.texto);
+  var lista = ((S.data.estado && S.data.estado.archivos) || []).filter(function (a) {
+    var coincideEstado = !F.estado || (F.estado === 'pide_ubicar' ? a.pide_ubicar : a.estado === F.estado);
+    return (!texto || sinTildes(a.nombre).indexOf(texto) >= 0) &&
+      (!F.curso || a.curso === F.curso) &&
+      (!F.asignatura || a.asignatura === F.asignatura) &&
+      (!F.paso || a.paso === F.paso) && coincideEstado;
+  }).sort(function (a, b) { return String(b.actualizado).localeCompare(String(a.actualizado)); });
+
+  agregar(zona, el('p', { class: 'nota', 'aria-live': 'polite', text: plural(lista.length, 'archivo', 'archivos') }));
+  if (!lista.length) {
+    agregar(zona, el('p', { class: 'vacio', text: 'Ningún archivo coincide con el filtro.' }));
+    return;
+  }
+  var ul = el('ul', { class: 'lista' });
+  lista.slice(0, F.limite).forEach(function (a) {
+    var abierto = F.abierto === a.id;
+    var li = el('li', { class: 'arch', id: 'a-' + a.id });
+    li.appendChild(el('button', {
+      type: 'button', 'aria-expanded': String(abierto),
+      onclick: function () { F.abierto = abierto ? '' : a.id; pintarListaArchivos(); },
+    },
+      el('span', { class: 'nom', text: a.nombre }),
+      el('span', { class: 'sub', text: unir([a.curso || 'Sin curso', a.asignatura || 'Sin asignatura', nombrePaso(a.paso), a.bloques > 0 && plural(a.bloques, 'actividad', 'actividades'), hace(a.actualizado)]) }),
+      el('span', { class: 'chips' }, chipDe(a), a.solo_local && el('span', { class: 'chip local', text: 'Solo local' }))));
+    if (abierto) {
+      var cal = a.calidad || {};
+      var hs = cal.hallazgos_locales || [];
+      var aud = cal.auditoria_ia || {};
+      var esp = cal.especificaciones || {};
+      var bloqueCal = null;
+      if (hs.length || aud.veredicto || (esp.alertas_balance || []).length) {
+        bloqueCal = el('div', { class: 'caja', style: 'margin:8px 0;padding:10px 12px' });
+        if (aud.veredicto) {
+          var clsV = aud.veredicto === 'rehacer' ? 'err' : aud.veredicto === 'ajustar' ? 'warn' : 'ok';
+          agregar(bloqueCal, el('p', { style: 'margin:0 0 4px' },
+            el('span', { class: 'chip ' + clsV, text: 'Revisión pedagógica: ' + aud.veredicto }),
+            (aud.aspectos || []).length ? ' ' + aud.aspectos.join(', ') : '',
+            aud.observacion ? el('div', { class: 'nota', text: aud.observacion }) : null));
+        }
+        if (esp.actividades > 0) {
+          var nv = esp.niveles || {};
+          agregar(bloqueCal, el('p', { class: 'nota', style: 'margin:2px 0' }, unir([
+            plural(esp.actividades, 'actividad', 'actividades'),
+            esp.sm > 0 && esp.sm + ' SM',
+            (nv['1'] || nv['2'] || nv['3']) && ('Niveles 1/2/3: ' + (nv['1'] || 0) + '/' + (nv['2'] || 0) + '/' + (nv['3'] || 0)),
+            esp.visuales_pendientes > 0 && plural(esp.visuales_pendientes, 'visual pendiente', 'visuales pendientes'),
+          ])));
+        }
+        if ((esp.alertas_balance || []).length) {
+          agregar(bloqueCal, el('ul', { class: 'nota', style: 'margin:4px 0 0;padding-left:18px' },
+            esp.alertas_balance.map(function (al) { return el('li', { text: al }); })));
+        }
+        if (hs.length) {
+          agregar(bloqueCal, el('ul', { class: 'nota', style: 'margin:4px 0 0;padding-left:18px' },
+            hs.slice(0, 6).map(function (h) {
+              return el('li', null, el('span', { class: 'chip ' + (h.severidad === 'critico' ? 'err' : 'warn'), text: h.severidad }), ' ', h.titulo);
+            })));
+        }
+      }
+      var det = el('div', { class: 'detalle' },
+        a.detalle && el('p', null, el('strong', { text: a.detalle })),
+        el('p', { class: 'nota', text: unir([a.categoria_nombre || a.tipo, a.unidad, a.bloques > 0 && plural(a.bloques, 'actividad', 'actividades'), a.por_aprobar > 0 && a.por_aprobar + ' por aprobar']) }),
+        bloqueCal,
+        a.solo_local
+          ? el('p', null, el('span', { class: 'chip local', text: 'Solo local · Retenido en este computador, no se subió a Drive' }))
+          : (a.ruta_rel && el('p', null, el('span', { class: 'ruta-tag', text: 'Drive/' + a.ruta_rel }))),
+        accionesDeArchivo(a, true),
+        S.ubicarAbierto[a.id] && crearFormUbicar(a, function () { delete S.ubicarAbierto[a.id]; pintarListaArchivos(); }),
+        el('h4', { style: 'margin:12px 0 4px;font-size:13px;color:var(--ink-700)', text: 'Historial' }),
+        el('ul', { class: 'historial' }, (a.historial || []).map(function (h) {
+          return el('li', null,
+            el('span', { class: 'nota', text: fechaCorta(h[0]) }),
+            el('span', { class: 'nota', text: h[1] === 'ia' ? 'IA' : String(h[1]).charAt(0).toUpperCase() + String(h[1]).slice(1) }),
+            el('span', { text: h[2] }));
+        })));
+      li.appendChild(det);
+    }
+    ul.appendChild(li);
+  });
+  zona.appendChild(ul);
+  if (lista.length > F.limite) {
+    agregar(zona, el('p', { style: 'margin-top:10px' }, boton('Mostrar más', function () { F.limite += 60; pintarListaArchivos(); })));
+  }
+}
+
+/* ---------- Pestaña 3: IA y herramientas ---------- */
+
+function pintarIA() {
+  var cont = vaciar(document.getElementById('tab-ia'));
+  var pend = S.data.pendientes_ia || {};
+  var drv = S.data.drive || {};
+  var est = S.data.estado || {};
+  var iaUso = est.ia || [];
+
+  agregar(cont, [
+    el('h2', { text: 'Pendiente para la IA' }),
+    el('div', { class: 'pend-grid' },
+      el('div', { class: 'pend-card' }, el('strong', { text: pend.ubicar || 0 }), el('span', { text: 'Archivos por ubicar (curso/asignatura)' })),
+      el('div', { class: 'pend-card' }, el('strong', { text: pend.clasificar || 0 }), el('span', { text: 'Actividades por clasificar (OA/marco y habilidad)' })),
+      el('div', { class: 'pend-card' }, el('strong', { text: pend.revisar || 0 }), el('span', { text: 'Ítems por revisar (segunda opinión)' })),
+      el('div', { class: 'pend-card' }, el('strong', { text: pend.auditar || 0 }), el('span', { text: 'Documentos por auditar (revisión pedagógica)' }))),
+  ]);
+
+  // Lotes manuales
+  var boxLote = el('div', { class: 'caja' },
+    el('h3', { text: 'Lotes manuales para cualquier IA' }),
+    el('p', { class: 'nota', text: 'Pide un lote, cópialo a tu IA preferida (Claude, Gemini, etc.) y pega aquí las líneas que respondió.' }),
+    el('div', { class: 'filtros', style: 'margin-top:10px' },
+      selector('Tarea', [['clasificar', 'Clasificar (OA / Marco y habilidad)'], ['ubicar', 'Ubicar (curso, asignatura y categoría)'], ['revisar', 'Revisar (ítems / psicométrico)'], ['auditar', 'Auditar (revisión pedagógica / instrumento)']], S.ia.tarea, function (v) { S.ia.tarea = v; }),
+      el('label', { class: 'campo' }, 'Nombre del modelo', el('input', { type: 'text', value: S.ia.modelo, oninput: function (ev) { S.ia.modelo = ev.target.value; } })),
+      el('label', { class: 'campo' }, 'Máximo por lote (0 = defecto)', el('input', { type: 'number', value: String(S.ia.maximo || 0), min: '0', max: '40', oninput: function (ev) { S.ia.maximo = parseInt(ev.target.value || '0', 10) || 0; } }))),
+    el('div', { class: 'fila-botones' },
+      boton('Pedir lote', function () {
+        apiJson('/api/ia/pedir', { tarea: S.ia.tarea, modelo: S.ia.modelo || 'manual', maximo: S.ia.maximo }).then(function (r) {
+          if (!r.lote) { avisar('No hay pendientes para esta tarea con ese modelo.'); return; }
+          S.ia.lote = r.lote; S.ia.texto = r.texto; S.ia.respuesta = ''; S.ia.resultado = null;
+          pintarIA();
+        }).catch(function (e) { avisar(e.message, true); });
+      }, 'primario'),
+      S.ia.lote && boton('Copiar texto del lote', function () {
+        navigator.clipboard.writeText(S.ia.texto).then(function () { avisar('Lote ' + S.ia.lote + ' copiado.'); });
+      }),
+      S.ia.lote && boton('Soltar lote ' + S.ia.lote, function () {
+        apiJson('/api/ia/soltar', { lote: S.ia.lote }).then(function () {
+          avisar('Lote liberado.'); S.ia.lote = ''; S.ia.texto = ''; S.ia.respuesta = ''; pintarIA();
+        }).catch(function (e) { avisar(e.message, true); });
+      }, 'peligro')));
+
+  if (S.ia.lote) {
+    var respArea = el('textarea', {
+      rows: '6', placeholder: 'Pega aquí las líneas respondidas por la IA…', value: S.ia.respuesta,
+      oninput: function () { S.ia.respuesta = respArea.value; },
+    });
+    agregar(boxLote, [
+      el('p', { style: 'margin-top:12px' }, el('strong', { text: 'Lote abierto: ' + S.ia.lote })),
+      el('textarea', { readonly: true, rows: '7', class: 'mono', value: S.ia.texto }),
+      el('label', { class: 'campo', style: 'margin-top:10px' }, 'Respuesta de la IA', respArea),
+      el('div', { class: 'fila-botones', style: 'margin-top:8px' },
+        boton('Entregar lote', function () {
+          apiJson('/api/ia/entregar', { lote: S.ia.lote, respuesta: S.ia.respuesta }).then(function (r) {
+            S.ia.resultado = r; S.ia.lote = ''; S.ia.texto = ''; S.ia.respuesta = '';
+            avisar('Aceptadas: ' + r.aceptadas + ' · Sin aceptar: ' + r.sin_aceptar);
+            cargarEstado(true);
+          }).catch(function (e) { avisar(e.message, true); });
+        }, 'primario')),
+    ]);
+  }
+  if (S.ia.resultado) {
+    var ir_ = S.ia.resultado;
+    agregar(boxLote, el('div', { class: 'exito', style: 'margin-top:12px;margin-bottom:0' },
+      el('strong', { text: 'Lote ' + ir_.lote + ': ' + ir_.aceptadas + ' aceptadas, ' + ir_.sin_aceptar + ' sin aceptar.' }),
+      (ir_.avisos || []).length > 0 && el('ul', { style: 'margin:6px 0 0;padding-left:18px;font-size:13px' },
+        ir_.avisos.map(function (m) { return el('li', { text: m }); }))));
+  }
+  agregar(boxLote, [
+    el('p', { class: 'nota', style: 'margin-top:12px', text: 'También puedes avanzar por lotes desde la terminal:' }),
+    el('div', { class: 'cli-box', text: 'python3 flujo/flujo.py ia clasificar --modelo haiku --lotes 5\npython3 flujo/flujo.py ia revisar --modelo sonnet --lotes 5\npython3 flujo/flujo.py ia auditar --modelo sonnet --lotes 3' }),
+  ]);
+  cont.appendChild(boxLote);
+
+  // Uso de IA
+  var boxUso = el('div', { class: 'caja' }, el('h3', { text: 'Uso registrado de IA', style: 'margin-bottom:8px' }));
+  if (!iaUso.length) {
+    boxUso.appendChild(el('p', { class: 'nota', text: 'Todavía no hay lotes entregados.' }));
+  } else {
+    var tareas = { ubicar: 'Ubicación', clasificar: 'OA / Marco y habilidad', revisar: 'Revisión de ítems', auditar: 'Revisión pedagógica' };
+    boxUso.appendChild(el('table', null,
+      el('thead', null, el('tr', null, ['Tarea', 'Modelo', 'Lotes', 'Actividades', 'Tokens', 'Rechazadas'].map(function (h, i) {
+        return el('th', { class: i >= 2 ? 'n' : '', text: h });
+      }))),
+      el('tbody', null, iaUso.map(function (x) {
+        return el('tr', null,
+          el('td', { text: tareas[x.tarea] || x.tarea }),
+          el('td', { text: x.modelo }),
+          el('td', { class: 'n', text: num(x.lotes) }),
+          el('td', { class: 'n', text: num(x.actividades) }),
+          el('td', { class: 'n', text: num(x.tokens) }),
+          el('td', { class: 'n', text: num(x.rechazadas) }));
+      }))));
+  }
+  cont.appendChild(boxUso);
+
+  // Configuración y mantenimiento
+  var rutaInput = el('input', { type: 'text', value: drv.ruta || '', placeholder: '/ruta/a/mch-material' });
+  var boxConf = el('div', { class: 'caja' },
+    el('h3', { text: 'Configuración de Google Drive y mantenimiento', style: 'margin-bottom:10px' }),
+    el('div', { class: 'toggle-row' },
+      el('div', { style: 'flex:1 1 320px' },
+        el('strong', { text: 'Carpeta raíz del banco en Google Drive' }),
+        el('div', { class: 'nota', text: drv.disponible ? 'Conectada correctamente.' : 'No encontrada en esta ruta.' }),
+        el('div', { class: 'fila-botones', style: 'margin-top:6px' },
+          rutaInput,
+          boton('Guardar ruta', function () {
+            apiJson('/api/config/drive', { ruta: rutaInput.value.trim() }).then(function () {
+              avisar('Ruta de Google Drive actualizada.'); cargarEstado();
+            }).catch(function (e) { avisar(e.message, true); });
+          }, 'chico'),
+          S.data.es_mac && boton('Elegir en Finder', function () { elegirNativo('drive'); }, 'chico')))),
+    el('div', { class: 'toggle-row' },
+      el('div', null,
+        el('strong', { text: 'Vigilancia automática (cada 60 s)' }),
+        el('div', { class: 'nota', text: 'Revisa también los archivos que dejes directo en Drive «Importación/1 Por revisar» y sincroniza acciones del panel.' })),
+      boton(S.data.vigilancia ? 'Pausar vigilancia' : 'Activar vigilancia', function () {
+        apiJson('/api/vigilancia', { activa: !S.data.vigilancia }).then(function (r) {
+          S.data.vigilancia = r.vigilancia;
+          avisar(r.vigilancia ? 'Vigilancia automática activada.' : 'Vigilancia automática pausada.');
+          pintarIA();
+        }).catch(function (e) { avisar(e.message, true); });
+      }, S.data.vigilancia ? '' : 'primario')),
+    el('div', { class: 'toggle-row' },
+      el('div', null,
+        el('strong', { text: 'Mantenimiento' }),
+        el('div', { class: 'nota', text: 'Operaciones seguras sobre los movimientos, el catálogo web y el resumen público.' })),
+      el('div', { class: 'fila-botones' },
+        boton('Deshacer último movimiento', function () {
+          apiJson('/api/deshacer', { cuantos: 1 }).then(function (r) {
+            avisar((r.movimientos || []).join('; ') || 'No hay movimientos para deshacer.');
+            cargarEstado(true);
+          }).catch(function (e) { avisar(e.message, true); });
+        }, 'chico'),
+        boton('Sumar al catálogo web', function () {
+          apiJson('/api/catalogar').then(function (r) {
+            avisar(r.agregados + ' agregados al catálogo' + (r.esperando_drive ? ' · ' + r.esperando_drive + ' esperando enlace de Drive.' : '.'));
+          }).catch(function (e) { avisar(e.message, true); });
+        }, 'chico'),
+        boton('Actualizar resumen público', function () {
+          apiJson('/api/publicar').then(function () {
+            avisar('Resumen público actualizado en public/data/importacion.json (sólo totales).');
+          }).catch(function (e) { avisar(e.message, true); });
+        }, 'chico'))));
+  cont.appendChild(boxConf);
+}
+
+/* ---------- Modal visor de actividades separadas ---------- */
+
+function abrirActividades(docId) {
+  var modal = document.getElementById('modal');
+  var titulo = document.getElementById('modal-titulo');
+  var sub = document.getElementById('modal-sub');
+  var cuerpo = vaciar(document.getElementById('modal-cuerpo'));
+  titulo.textContent = 'Cargando actividades…';
+  sub.textContent = '';
+  cuerpo.appendChild(el('p', { class: 'nota', text: 'Leyendo bloques separados…' }));
+  modal.hidden = false;
+
+  api('/api/archivo/' + encodeURIComponent(docId) + '/actividades').then(function (d) {
+    var doc = d.documento || {};
+    titulo.textContent = doc.nombre || docId;
+    sub.textContent = unir([doc.curso, doc.asignatura, doc.unidad, plural((d.actividades || []).length, 'actividad', 'actividades')]);
+    vaciar(cuerpo);
+    if (!(d.actividades || []).length) {
+      cuerpo.appendChild(el('p', { class: 'vacio', text: 'No hay actividades separadas para mostrar.' }));
+      return;
+    }
+    d.actividades.forEach(function (act) {
+      var contVista = el('div');
+      var btnVista = boton('Ver tal como se ve', function () {
+        btnVista.disabled = true;
+        btnVista.textContent = 'Cargando…';
+        api('/api/archivo/' + encodeURIComponent(docId) + '/vista?bloque=' + encodeURIComponent(act.id)).then(function (v) {
+          btnVista.hidden = true;
+          vaciar(contVista);
+          if (!v.html) {
+            contVista.appendChild(el('p', { class: 'nota', text: 'No hay vista previa disponible para esta actividad.' }));
+            return;
+          }
+          var marco = el('iframe', { class: 'act-marco', sandbox: 'allow-same-origin', title: 'Vista de la actividad' });
+          var medir = function () {
+            var docM = marco.contentDocument;
+            if (docM && docM.body) marco.style.height = Math.max(110, Math.min(520, Math.ceil(docM.body.getBoundingClientRect().height) + 12)) + 'px';
+          };
+          marco.addEventListener('load', function () { medir(); setTimeout(medir, 250); });
+          marco.srcdoc = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">' +
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; font-src data:">' +
+            '<style>html,body{margin:0}body{padding:8px;font:14px/1.45 -apple-system,Segoe UI,sans-serif;color:#0e1a4a;overflow-wrap:anywhere}' +
+            'img,svg{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #bcc9ff;padding:4px 8px}' +
+            '.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}.fr span:first-child{border-bottom:1px solid}</style>' +
+            '</head><body>' + String(v.html) + '</body></html>';
+          contVista.appendChild(marco);
+        }).catch(function (e) {
+          btnVista.disabled = false;
+          btnVista.textContent = 'Ver tal como se ve';
+          avisar(e.message, true);
+        });
+      }, 'chico');
+
+      var card = el('div', { class: 'act-card' },
+        el('div', { class: 'act-head' },
+          act.numero ? el('strong', { text: 'Pregunta ' + act.numero }) : el('strong', { text: act.id }),
+          act.formato && el('span', { class: 'chip', text: FORMATOS[act.formato] || act.formato }),
+          act.oa && el('span', { class: 'chip ok', text: act.oa + (ORIGEN_META[act.oa_origen] ? ' · ' + ORIGEN_META[act.oa_origen] : '') }),
+          (act.referentes_extra || []).map(function (rf) { return el('span', { class: 'chip', text: rf }); }),
+          act.visual_pendiente && el('span', { class: 'chip warn', text: 'Revisar imagen' }),
+          act.clave && el('span', { class: 'chip', text: 'Clave ' + act.clave + (ORIGEN_META[act.clave_origen] ? ' (' + ORIGEN_META[act.clave_origen] + ')' : '') }),
+          act.habilidad && el('span', { class: 'chip', text: act.habilidad }),
+          act.nivel && el('span', { class: 'chip', text: ['','Básica','Media','Desafiante'][act.nivel] || ('Nivel ' + act.nivel) })),
+        (act.alertas || []).length > 0 && el('p', { class: 'nota', style: 'color:var(--warn-fg)', text: 'Alertas: ' + act.alertas.map(function (al) { return ALERTAS[al] || al; }).join(', ') }),
+        act.observacion && el('p', { class: 'nota', style: 'color:var(--warn-fg)', text: 'Observación: ' + act.observacion }),
+        el('div', { class: 'act-texto', text: act.texto || '(Sin texto extraído)' }),
+        (act.alternativas || []).length > 0 && el('ul', { class: 'act-alts' }, act.alternativas.map(function (alt) {
+          return el('li', null, el('strong', { text: alt[0] + ') ' }), alt[1]);
+        })),
+        el('div', { class: 'fila-botones', style: 'margin-top:8px' }, btnVista),
+        contVista);
+      cuerpo.appendChild(card);
+    });
+  }).catch(function (e) {
+    titulo.textContent = 'No se pudieron cargar las actividades';
+    vaciar(cuerpo).appendChild(el('div', { class: 'falla', text: e.message }));
+  });
+}
+
+function cerrarModal() {
+  document.getElementById('modal').hidden = true;
+}
+
+/* ---------- Eventos globales ---------- */
+
+document.querySelectorAll('#menu button').forEach(function (b) {
+  b.addEventListener('click', function () { irTab(b.getAttribute('data-tab')); });
+});
+document.getElementById('btn-sync').addEventListener('click', function () {
+  var btn = this;
+  btn.disabled = true; btn.textContent = 'Sincronizando…';
+  apiJson('/api/sincronizar').then(function () {
+    avisar('Google Drive sincronizado.');
+    return cargarEstado(true);
+  }).catch(function (e) {
+    avisar(e.message, true);
+  }).then(function () {
+    btn.disabled = false; btn.textContent = 'Sincronizar ahora';
+  });
+});
+document.getElementById('modal-cerrar').addEventListener('click', cerrarModal);
+document.getElementById('modal').addEventListener('click', function (ev) { if (ev.target === this) cerrarModal(); });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cerrarModal(); });
+window.addEventListener('dragover', function (ev) { ev.preventDefault(); });
+window.addEventListener('drop', function (ev) { ev.preventDefault(); });
+
+cargarEstado();
+})();
+</script>
+</body>
+</html>

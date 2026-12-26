@@ -7,11 +7,13 @@ una persona aprueba lo delicado.
 |---|---|---|
 | Recibido | computador | Detecta repetidos por contenido, aunque tengan otro nombre |
 | Texto extraído | computador | Lee Word, PDF y PDF escaneado. Si hay RUT, diagnósticos o listas de estudiantes, lo aparta |
-| Curso y asignatura | computador | Por carpeta, nombre y encabezado. Si no se reconoce, pregunta a la IA |
+| Curso, asignatura y categoría | computador | Por carpeta, nombre y encabezado (11 categorías: SIMCE, PAES, guías, autoaprendizaje, taller, rúbrica…). Si no se reconoce, pregunta a la IA |
 | Separado en actividades | computador | Cada pregunta queda como una pieza reutilizable |
-| OA y habilidad | IA pequeña | 40 actividades por lote |
-| Revisión de contenido | IA mediana, otra distinta | Resuelve de nuevo sin ver la clave. Si no coinciden, decide una persona |
-| Aprobación docente | persona | Claves puestas por la IA, OA dudosos y observaciones |
+| Chequeo automático | computador | Refina categoría por estructura y corre validaciones según tipo (opciones SIMCE/PAES, formatos PSU obsoletos, autosuficiencia, puntajes, pauta incrustada) |
+| OA / Marco y habilidad | IA pequeña | 40 actividades por lote (OA MINEDUC 1°B–4°M/Electivos, cruce SIMCE o ejes DEMRE PAES) |
+| Revisión de ítems | IA mediana, otra distinta | Resuelve de nuevo sin ver la clave. En ensayos SIMCE/PAES audita todos los ítems SM con modo psicométrico |
+| Revisión pedagógica | IA mediana | 10 fichas de documento por lote: evalúa alineación, progresión, autosuficiencia o criterios según categoría (`apto`, `ajustar`, `rehacer`) |
+| Aprobación docente | persona | Claves puestas por la IA, OA/marco dudosos, visuales pendientes, observaciones y documentos `ajustar`/`rehacer` o con hallazgos críticos |
 | En el banco | computador | El archivo queda en `archivos/curso/asignatura/unidad` |
 
 ## Uso diario
@@ -22,13 +24,14 @@ una persona aprueba lo delicado.
    ```
    python3 flujo/flujo.py ia clasificar --modelo haiku --lotes 5
    python3 flujo/flujo.py ia revisar --modelo sonnet --lotes 5
+   python3 flujo/flujo.py ia auditar --modelo sonnet --lotes 3
    ```
    O pídele a cualquier IA que abra este proyecto: «sigue AGENTS.md y haz 5 lotes de clasificar».
 
 Si el Mac está apagado, los archivos esperan. No se pierde nada.
 
 **Para que la IA avance sola** mientras la ventana está abierta, agrega en `~/Library/Application Support/mch-flujo/config.json`:
-`"ia": {"tareas": {"ubicar": "haiku", "clasificar": "haiku", "revisar": "sonnet"}, "lotes_por_vuelta": 1}`. Usa los límites de tu plan.
+`"ia": {"tareas": {"ubicar": "haiku", "clasificar": "haiku", "revisar": "sonnet", "auditar": "sonnet"}, "lotes_por_vuelta": 1}`. Usa los límites de tu plan.
 
 ## Una carpeta grande del computador
 

@@ -1,12 +1,12 @@
 {
- "generado": "2026-12-25T08:51:56-03:00",
+ "generado": "2026-12-26T07:54:35-03:00",
  "panel_url": "",
  "pasos": [
   {
    "id": "registrado",
    "nombre": "Recibido",
    "quien": "computador",
-   "archivos": 0
+   "archivos": 1
   },
   {
    "id": "leido",
@@ -16,9 +16,9 @@
   },
   {
    "id": "clasificado",
-   "nombre": "Curso y asignatura",
+   "nombre": "Curso, asignatura y categoría",
    "quien": "computador",
-   "archivos": 0
+   "archivos": 3
   },
   {
    "id": "separado",
@@ -27,14 +27,26 @@
    "archivos": 0
   },
   {
-   "id": "ia_clasifica",
-   "nombre": "OA y habilidad",
-   "quien": "ia",
+   "id": "verificado",
+   "nombre": "Chequeo automático",
+   "quien": "computador",
    "archivos": 0
   },
   {
+   "id": "ia_clasifica",
+   "nombre": "OA / Marco y habilidad",
+   "quien": "ia",
+   "archivos": 1548
+  },
+  {
    "id": "ia_revisa",
-   "nombre": "Revisión de contenido",
+   "nombre": "Revisión de ítems",
+   "quien": "ia",
+   "archivos": 1
+  },
+  {
+   "id": "ia_pedagogica",
+   "nombre": "Revisión pedagógica",
    "quien": "ia",
    "archivos": 0
   },
@@ -42,16 +54,518 @@
    "id": "persona",
    "nombre": "Aprobación docente",
    "quien": "persona",
-   "archivos": 0
+   "archivos": 31
   },
   {
    "id": "listo",
    "nombre": "En el banco",
    "quien": "computador",
-   "archivos": 0
+   "archivos": 889
   }
  ],
- "detenidos": [],
- "por_aprobar": 0,
- "grupos": []
+ "detenidos": [
+  {
+   "motivo": "con datos personales",
+   "archivos": 23
+  },
+  {
+   "motivo": "falta un dato",
+   "archivos": 3
+  },
+  {
+   "motivo": "con error",
+   "archivos": 1
+  }
+ ],
+ "por_aprobar": 560,
+ "grupos": [
+  {
+   "curso": "8° Básico",
+   "asignatura": "Matemática",
+   "archivos": 160,
+   "listos": 53,
+   "actividades": 1779,
+   "por_aprobar": 60
+  },
+  {
+   "curso": "Profesores",
+   "asignatura": "Gestión y Transversal",
+   "archivos": 2,
+   "listos": 1,
+   "actividades": 1,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "8° Básico",
+   "asignatura": "Lengua y Literatura",
+   "archivos": 161,
+   "listos": 66,
+   "actividades": 1461,
+   "por_aprobar": 1
+  },
+  {
+   "curso": "8° Básico",
+   "asignatura": "Historia, Geografía y Ciencias Sociales",
+   "archivos": 7,
+   "listos": 2,
+   "actividades": 124,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "6° Básico",
+   "asignatura": "Matemática",
+   "archivos": 49,
+   "listos": 11,
+   "actividades": 708,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "6° Básico",
+   "asignatura": "Lenguaje y Comunicación",
+   "archivos": 44,
+   "listos": 7,
+   "actividades": 624,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "6° Básico",
+   "asignatura": "Ciencias Naturales",
+   "archivos": 5,
+   "listos": 2,
+   "actividades": 87,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Básico",
+   "asignatura": "Matemática",
+   "archivos": 86,
+   "listos": 35,
+   "actividades": 752,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Básico",
+   "asignatura": "Lenguaje y Comunicación",
+   "archivos": 53,
+   "listos": 10,
+   "actividades": 710,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Básico",
+   "asignatura": "Gestión y Transversal",
+   "archivos": 3,
+   "listos": 0,
+   "actividades": 60,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Básico",
+   "asignatura": "Historia, Geografía y Ciencias Sociales",
+   "archivos": 5,
+   "listos": 2,
+   "actividades": 45,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "2° Medio",
+   "asignatura": "Matemática",
+   "archivos": 151,
+   "listos": 54,
+   "actividades": 1906,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "3° Básico",
+   "asignatura": "Matemática",
+   "archivos": 24,
+   "listos": 9,
+   "actividades": 106,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "2° Medio",
+   "asignatura": "Lengua y Literatura",
+   "archivos": 171,
+   "listos": 76,
+   "actividades": 2007,
+   "por_aprobar": 139
+  },
+  {
+   "curso": "2° Medio",
+   "asignatura": "Historia, Geografía y Ciencias Sociales",
+   "archivos": 16,
+   "listos": 3,
+   "actividades": 303,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "2° Básico",
+   "asignatura": "Lenguaje y Comunicación",
+   "archivos": 27,
+   "listos": 11,
+   "actividades": 190,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "8° Básico",
+   "asignatura": "Gestión y Transversal",
+   "archivos": 2,
+   "listos": 0,
+   "actividades": 132,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "8° Básico",
+   "asignatura": "Ciencias Naturales",
+   "archivos": 24,
+   "listos": 0,
+   "actividades": 1143,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "6° Básico",
+   "asignatura": "Gestión y Transversal",
+   "archivos": 1,
+   "listos": 0,
+   "actividades": 26,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Básico",
+   "asignatura": "Ciencias Naturales",
+   "archivos": 3,
+   "listos": 0,
+   "actividades": 38,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "2° Medio",
+   "asignatura": "Gestión y Transversal",
+   "archivos": 5,
+   "listos": 0,
+   "actividades": 198,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "Transversal",
+   "asignatura": "Matemática",
+   "archivos": 19,
+   "listos": 9,
+   "actividades": 440,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "Transversal",
+   "asignatura": "Gestión y Transversal",
+   "archivos": 7,
+   "listos": 1,
+   "actividades": 184,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "Transversal",
+   "asignatura": "Ciencias Naturales",
+   "archivos": 29,
+   "listos": 9,
+   "actividades": 472,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "8° Básico",
+   "asignatura": "Educación Ciudadana",
+   "archivos": 2,
+   "listos": 0,
+   "actividades": 28,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "2° Medio",
+   "asignatura": "Ciencias Naturales",
+   "archivos": 10,
+   "listos": 1,
+   "actividades": 131,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "Transversal",
+   "asignatura": "Lenguaje y Comunicación",
+   "archivos": 16,
+   "listos": 0,
+   "actividades": 841,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "Transversal",
+   "asignatura": "Inglés",
+   "archivos": 3,
+   "listos": 3,
+   "actividades": 0,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "Transversal",
+   "asignatura": "Historia, Geografía y Ciencias Sociales",
+   "archivos": 16,
+   "listos": 5,
+   "actividades": 77,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "Profesores",
+   "asignatura": "Matemática",
+   "archivos": 1,
+   "listos": 0,
+   "actividades": 19,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "Profesores",
+   "asignatura": "Lenguaje y Comunicación",
+   "archivos": 7,
+   "listos": 1,
+   "actividades": 953,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "Profesores",
+   "asignatura": "Ciencias Naturales",
+   "archivos": 1,
+   "listos": 0,
+   "actividades": 81,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Matemática",
+   "archivos": 56,
+   "listos": 19,
+   "actividades": 1637,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Lengua y Literatura",
+   "archivos": 30,
+   "listos": 8,
+   "actividades": 757,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Inglés",
+   "archivos": 48,
+   "listos": 14,
+   "actividades": 586,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Historia, Geografía y Ciencias Sociales",
+   "archivos": 35,
+   "listos": 8,
+   "actividades": 1262,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Gestión y Transversal",
+   "archivos": 1,
+   "listos": 0,
+   "actividades": 9,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Filosofía",
+   "archivos": 7,
+   "listos": 4,
+   "actividades": 28,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Ciencias Naturales",
+   "archivos": 37,
+   "listos": 9,
+   "actividades": 1028,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "2° Medio",
+   "asignatura": "Inglés",
+   "archivos": 44,
+   "listos": 15,
+   "actividades": 381,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "7° Básico",
+   "asignatura": "Lengua y Literatura",
+   "archivos": 159,
+   "listos": 55,
+   "actividades": 1377,
+   "por_aprobar": 170
+  },
+  {
+   "curso": "1° Medio",
+   "asignatura": "Lengua y Literatura",
+   "archivos": 152,
+   "listos": 58,
+   "actividades": 1171,
+   "por_aprobar": 72
+  },
+  {
+   "curso": "1° Medio",
+   "asignatura": "Matemática",
+   "archivos": 112,
+   "listos": 41,
+   "actividades": 1113,
+   "por_aprobar": 49
+  },
+  {
+   "curso": "7° Básico",
+   "asignatura": "Matemática",
+   "archivos": 120,
+   "listos": 42,
+   "actividades": 1132,
+   "por_aprobar": 69
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Química",
+   "archivos": 17,
+   "listos": 8,
+   "actividades": 673,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Física",
+   "archivos": 17,
+   "listos": 8,
+   "actividades": 640,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "4° Medio",
+   "asignatura": "Biología",
+   "archivos": 17,
+   "listos": 8,
+   "actividades": 673,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "5° Básico",
+   "asignatura": "Matemática",
+   "archivos": 17,
+   "listos": 3,
+   "actividades": 124,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "5° Básico",
+   "asignatura": "Lenguaje y Comunicación",
+   "archivos": 31,
+   "listos": 4,
+   "actividades": 309,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "3° Medio",
+   "asignatura": "Matemática",
+   "archivos": 93,
+   "listos": 42,
+   "actividades": 531,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "3° Básico",
+   "asignatura": "Lenguaje y Comunicación",
+   "archivos": 31,
+   "listos": 2,
+   "actividades": 240,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "2° Básico",
+   "asignatura": "Matemática",
+   "archivos": 16,
+   "listos": 7,
+   "actividades": 29,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "1° Básico",
+   "asignatura": "Matemática",
+   "archivos": 7,
+   "listos": 6,
+   "actividades": 4,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "1° Básico",
+   "asignatura": "Lenguaje y Comunicación",
+   "archivos": 12,
+   "listos": 3,
+   "actividades": 26,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "8° Básico",
+   "asignatura": "Inglés",
+   "archivos": 32,
+   "listos": 16,
+   "actividades": 215,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "7° Básico",
+   "asignatura": "Inglés",
+   "archivos": 30,
+   "listos": 15,
+   "actividades": 178,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "6° Básico",
+   "asignatura": "Inglés",
+   "archivos": 32,
+   "listos": 16,
+   "actividades": 199,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "5° Básico",
+   "asignatura": "Inglés",
+   "archivos": 33,
+   "listos": 15,
+   "actividades": 255,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "3° Medio",
+   "asignatura": "Inglés",
+   "archivos": 31,
+   "listos": 14,
+   "actividades": 166,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "1° Medio",
+   "asignatura": "Inglés",
+   "archivos": 32,
+   "listos": 17,
+   "actividades": 133,
+   "por_aprobar": 0
+  },
+  {
+   "curso": "3° Medio",
+   "asignatura": "Lengua y Literatura",
+   "archivos": 113,
+   "listos": 61,
+   "actividades": 977,
+   "por_aprobar": 0
+  }
+ ]
 }

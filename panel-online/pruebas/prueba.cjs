@@ -108,8 +108,8 @@ prueba('instalar crea las carpetas y se puede repetir', () => {
 
 const estado = {
   version: 1, generado: '2026-12-25T10:30:00-03:00', pasos: [],
-  archivos: [{ id: 'N-1', nombre: 'a.pdf', curso: '', asignatura: '', paso: 'clasificado', estado: 'espera_persona', drive_id: '' }],
-  ia: [], catalogo: { cursos: ['4° Básico'], asignaturas: ['Matemática'] }
+  archivos: [{ id: 'N-1', nombre: 'a.pdf', curso: '', asignatura: '', paso: 'clasificado', estado: 'espera_persona', drive_id: '', revisar_doc: true }],
+  ia: [], catalogo: { cursos: ['4° Básico'], asignaturas: ['Matemática'], categorias: [['ensayo_simce', 'Ensayo SIMCE'], ['guia_ejercicios', 'Guía de ejercicios']] }
 };
 const revision = { version: 1, oa: {}, habilidades: {}, actividades: [
   { id: 'N-1-1', doc: 'N-1', estado: 'propuesto', oa: 'OA 1', clave: 'A', origen: { oa: 'ia', clave: 'ia' } }
@@ -157,7 +157,7 @@ prueba('docente: no puede subir, ver resultados, mover archivos ni instalar', ()
   como('profe@colegio.cl');
   rechaza(() => gs.subir(pdf), /permiso/);
   rechaza(() => gs.evaluacion(), /permiso/);
-  for (const accion of ['ubicar', 'reintentar', 'descartar']) {
+  for (const accion of ['ubicar', 'reintentar', 'descartar', 'aprobar_doc']) {
     rechaza(() => gs.guardarAccion({ ...ubicar, accion }), /permiso/);
   }
   rechaza(() => gs.instalar(), /permiso/);
@@ -172,7 +172,8 @@ prueba('rechaza acciones inválidas sin escribir nada', () => {
     { ...aprobar, cambios: JSON.parse('{"__proto__":"x"}') }, { ...aprobar, cambios: { estado: 'listo' } },
     { ...aprobar, cambios: { clave: 'x'.repeat(501) } }, { ...aprobar, cambios: { oa: 3 } },
     { ...ubicar, accion: 'borrar' }, { ...ubicar, archivo: 'N-9' }, { ...ubicar, curso: '' },
-    { ...ubicar, curso: '13° Básico' }, { ...ubicar, unidad: '../../fuera' }, { ...ubicar, unidad: 'a/b' }
+    { ...ubicar, curso: '13° Básico' }, { ...ubicar, unidad: '../../fuera' }, { ...ubicar, unidad: 'a/b' },
+    { ...ubicar, categoria: 'inexistente' }
   ].forEach(a => assert.throws(() => gs.guardarAccion(a), undefined, JSON.stringify(a)));
   rechaza(() => gs.vista('../estado'), /no válido/);
   rechaza(() => gs.vista('a/b'), /no válido/);
@@ -199,10 +200,16 @@ prueba('lo pendiente se muestra como guardado al recargar', () => {
   assert.equal(a.origen.clave, 'ia');
   assert.equal(a.porSincronizar, true);
   como(DUENO);
-  gs.guardarAccion(ubicar);
+  gs.guardarAccion({ ...ubicar, categoria: 'ensayo_simce' });
   const f = plano(gs.inicio()).estado.archivos[0];
   assert.equal(f.curso, '4° Básico');
+  assert.equal(f.categoria, 'ensayo_simce');
+  assert.equal(f.categoria_nombre, 'Ensayo SIMCE');
   assert.equal(f.porSincronizar, 'ubicar');
+  gs.guardarAccion({ tipo: 'archivo', archivo: 'N-1', accion: 'aprobar_doc' });
+  const f2 = plano(gs.inicio()).estado.archivos[0];
+  assert.equal(f2.revisar_doc, false);
+  assert.equal(f2.porSincronizar, 'aprobar_doc');
 });
 prueba('un archivo de acción dañado no bota el panel', () => {
   como(DUENO);

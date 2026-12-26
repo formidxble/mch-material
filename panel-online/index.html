@@ -65,7 +65,7 @@ ul.lista > li + li { border-top:1px solid var(--border); }
 .atencion li { display:flex; gap:12px; justify-content:space-between; align-items:center; padding:12px 14px; flex-wrap:wrap; }
 .atencion li > div { min-width:0; flex:1 1 260px; overflow-wrap:anywhere; }
 
-.grupos { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,1.3fr); gap:10px; align-items:stretch; }
+.grupos { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,1.2fr) minmax(0,1.2fr); gap:10px; align-items:stretch; }
 .grupo { border:1px solid var(--border); border-radius:13px; padding:10px; min-width:0; }
 .grupo h3 { font-size:13px; color:var(--ink-700); margin:0 0 6px; }
 .grupo ol { list-style:none; margin:0; padding:0; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:6px; }
@@ -371,6 +371,7 @@ function nombrePaso(id) {
 }
 function chipEstado(a) {
   if (a.estado === 'error') return el('span', { class: 'chip err', text: 'Error' });
+  if (a.revisar_doc) return el('span', { class: 'chip warn', text: 'Revisar documento' });
   if (a.estado === 'espera_persona') return el('span', { class: 'chip warn', text: a.paso === 'persona' ? 'Por aprobar' : 'Falta un dato' });
   if (a.estado === 'duplicado') return el('span', { class: 'chip', text: 'Duplicado' });
   if (a.estado === 'privado') return el('span', { class: 'chip warn', text: 'Datos personales' });
@@ -416,8 +417,10 @@ function pintarAtencion(cont, archivos) {
     duplicado: 'Ya existe en el banco.'
   };
   var detenidos = archivos.filter(function (a) {
-    return a.estado !== 'ok' && a.estado !== 'descartado' && !(a.estado === 'espera_persona' && a.paso === 'persona') && !a.porSincronizar;
-  }).sort(function (a, b) { return orden[a.estado] - orden[b.estado]; });
+    if (a.porSincronizar || a.estado === 'descartado') return false;
+    if (a.revisar_doc) return true;
+    return a.estado !== 'ok' && !(a.estado === 'espera_persona' && a.paso === 'persona');
+  }).sort(function (a, b) { return (orden[a.estado] !== undefined ? orden[a.estado] : 2) - (orden[b.estado] !== undefined ? orden[b.estado] : 2); });
   var porAprobar = archivos.filter(function (a) { return a.por_aprobar > 0 && a.paso === 'persona'; });
   var total = porAprobar.reduce(function (s, a) { return s + a.por_aprobar; }, 0);
 
@@ -579,11 +582,45 @@ function verArchivo(id) {
   }
 }
 
+function bloqueCalidad(a) {
+  var c = a.calidad || {};
+  var hs = c.hallazgos_locales || [];
+  var aud = c.auditoria_ia || {};
+  var esp = c.especificaciones || {};
+  if (!hs.length && !aud.veredicto && !(esp.alertas_balance || []).length) return null;
+  var box = el('div', { class: 'caja', style: 'margin:10px 0;background:#fff' });
+  if (aud.veredicto) {
+    var cls = aud.veredicto === 'rehacer' ? 'err' : aud.veredicto === 'ajustar' ? 'warn' : 'ok';
+    agregar(box, el('p', null, el('span', { class: 'chip ' + cls, text: 'Revisión pedagógica: ' + aud.veredicto }),
+      (aud.aspectos || []).length ? ' ' + aud.aspectos.join(', ') : '',
+      aud.observacion ? el('div', { class: 'nota', text: aud.observacion }) : null));
+  }
+  if (esp.actividades > 0) {
+    var niv = esp.niveles || {};
+    agregar(box, el('p', { class: 'nota', text: unir([
+      plural(esp.actividades, 'actividad', 'actividades'),
+      esp.sm > 0 && esp.sm + ' SM',
+      (niv['1'] || niv['2'] || niv['3']) && ('Niveles 1/2/3: ' + (niv['1'] || 0) + '/' + (niv['2'] || 0) + '/' + (niv['3'] || 0)),
+      esp.visuales_pendientes > 0 && plural(esp.visuales_pendientes, 'visual pendiente', 'visuales pendientes')
+    ]) }));
+  }
+  if ((esp.alertas_balance || []).length) {
+    agregar(box, el('ul', { class: 'nota' }, esp.alertas_balance.map(function (al) { return el('li', { text: al }); })));
+  }
+  if (hs.length) {
+    agregar(box, el('ul', { class: 'nota' }, hs.slice(0, 6).map(function (h) {
+      return el('li', null, el('span', { class: 'chip ' + (h.severidad === 'critico' ? 'err' : 'warn'), text: h.severidad }), ' ', h.titulo);
+    })));
+  }
+  return box;
+}
+
 function detalleArchivo(a) {
   var d = el('div', { class: 'detalle' });
   agregar(d, [a.detalle && el('p', null, el('strong', { text: a.detalle })),
-    el('p', { class: 'nota', text: unir([a.tipo, a.unidad, a.bloques > 0 && plural(a.bloques, 'actividad', 'actividades'),
-      a.por_aprobar > 0 && a.por_aprobar + ' por aprobar']) })]);
+    el('p', { class: 'nota', text: unir([a.categoria_nombre || a.tipo, a.unidad, a.bloques > 0 && plural(a.bloques, 'actividad', 'actividades'),
+      a.por_aprobar > 0 && a.por_aprobar + ' por aprobar']) }),
+    bloqueCalidad(a)]);
   if (a.drive_id) agregar(d, el('p', null, el('a', { href: 'https://drive.google.com/open?id=' + encodeURIComponent(a.drive_id),
     target: '_blank', rel: 'noopener', text: 'Abrir el archivo en Drive' })));
   agregar(d, [el('h3', { text: 'Historial' }), el('ul', { class: 'historial' }, (a.historial || []).map(function (h) {
@@ -598,13 +635,14 @@ function detalleArchivo(a) {
 
   var botones = el('div', { class: 'fila-botones' });
   var cat = S.estado.catalogo || {};
-  var datos = { curso: a.curso, asignatura: a.asignatura, unidad: a.unidad };
+  var datos = { curso: a.curso, asignatura: a.asignatura, unidad: a.unidad, categoria: a.categoria || '' };
   var guardar = function (accion, btn) {
     btn.disabled = true;
     var envio = { tipo: 'archivo', archivo: a.id, accion: accion };
     if (accion === 'ubicar') Object.assign(envio, datos);
     servidor('guardarAccion', envio).then(function () {
       if (accion === 'ubicar') Object.assign(a, datos);
+      if (accion === 'aprobar_doc') a.revisar_doc = false;
       a.porSincronizar = accion;
       pintarAvance();
       avisar('Guardado. El computador lo aplicará.');
@@ -614,7 +652,11 @@ function detalleArchivo(a) {
     });
   };
 
-  if (['privado', 'duplicado', 'descartado'].indexOf(a.estado) < 0 && ['registrado', 'leido', 'clasificado'].indexOf(a.paso) >= 0) {
+  if (a.revisar_doc) {
+    var apd = boton('Aprobar documento', function () { guardar('aprobar_doc', apd); }, 'primario');
+    botones.appendChild(apd);
+  }
+  if (['privado', 'duplicado', 'descartado'].indexOf(a.estado) < 0 && ['registrado', 'leido', 'clasificado', 'separado'].indexOf(a.paso) >= 0) {
     var unidad = el('input', { type: 'text', maxlength: '120', value: a.unidad || '', oninput: function () { datos.unidad = unidad.value; } });
     var guardarUbicacion = el('button', { type: 'submit', class: 'b primario', text: 'Guardar ubicación' });
     var forma = el('form', { class: 'ubicar', hidden: true, onsubmit: function (ev) {
@@ -624,6 +666,7 @@ function detalleArchivo(a) {
     } },
       selector('Curso', cat.cursos || [], datos.curso, function (v) { datos.curso = v; }, 'Elige…'),
       selector('Asignatura', cat.asignaturas || [], datos.asignatura, function (v) { datos.asignatura = v; }, 'Elige…'),
+      selector('Categoría (opcional)', cat.categorias || [], datos.categoria, function (v) { datos.categoria = v; }, 'Automática'),
       el('label', { class: 'campo' }, 'Unidad (opcional)', unidad),
       guardarUbicacion);
     var ubicar = boton('Ubicar', function () {
@@ -646,7 +689,7 @@ function detalleArchivo(a) {
     var re = boton('Reintentar', function () { guardar('reintentar', re); });
     botones.appendChild(re);
   }
-  if (a.paso !== 'listo' && a.paso !== 'persona' && a.estado !== 'descartado') {
+  if (a.paso !== 'listo' && (a.paso !== 'persona' || a.revisar_doc) && a.estado !== 'descartado') {
     var seguro = false;
     var des = boton('Descartar', function () {
       if (!seguro) { seguro = true; des.textContent = 'Confirmar: descartar'; return; }
@@ -661,7 +704,7 @@ function detalleArchivo(a) {
 function pintarIA(cont, ia) {
   agregar(cont, el('h2', { text: 'Uso de IA' }));
   if (!ia.length) { agregar(cont, el('p', { class: 'vacio', text: 'Todavía no se ha usado IA.' })); return; }
-  var tareas = { clasificar: 'OA y habilidad', revisar: 'Revisión de contenido' };
+  var tareas = { ubicar: 'Ubicación', clasificar: 'OA / Marco y habilidad', revisar: 'Revisión de ítems', auditar: 'Revisión pedagógica' };
   var opcional = function (x) { return esNum(x) ? num(x) : '—'; };
   agregar(cont, [tabla(['Tarea', 'Modelo', 'Tandas', 'Actividades', 'Consumo', 'Respuestas rechazadas'], ia.map(function (x) {
     return [tareas[x.tarea] || x.tarea, x.modelo, opcional(x.lotes), opcional(x.actividades), opcional(x.tokens), opcional(x.rechazadas)];
@@ -859,7 +902,7 @@ function pintarActividad() {
     boton('Siguiente →', function () { mover(1); }, '', { disabled: R.indice >= lista.length - 1 })));
 
   var hoja = el('article', { class: 'hoja' },
-    el('p', { class: 'nota', text: unir([a.curso, a.asignatura, a.archivo]) }));
+    el('p', { class: 'nota', text: unir([a.curso, a.asignatura, a.categoria_nombre, a.archivo]) }));
   var cuerpo = el('div', null, el('p', { class: 'nota', text: 'Cargando la actividad…' }));
   hoja.appendChild(cuerpo);
   mostrarVista(a, cuerpo);
@@ -879,7 +922,9 @@ function pintarActividad() {
       (a.alertas || []).length || a.observacion ? el('div', { class: 'aviso' },
         (a.alertas || []).map(function (x) { return el('p', { text: ALERTAS[x] || String(x).replace(/_/g, ' ') }); }),
         a.observacion && el('p', null, el('strong', { text: 'Observación: ' }), a.observacion)) : null,
-      el('dl', { class: 'prop' }, dato('OA', a.oa, 'oa', desc), dato('Habilidad', a.habilidad, 'habilidad'),
+      el('dl', { class: 'prop' }, dato('OA / Marco', a.oa, 'oa', desc),
+        (a.referentes_extra || []).length ? [el('dt', { text: 'Otros referentes' }), el('dd', { text: a.referentes_extra.join(', ') })] : null,
+        dato('Habilidad', a.habilidad, 'habilidad'),
         dato('Nivel', a.nivel, 'nivel'), dato('Clave', a.clave, 'clave'))]);
     var tecla = function (t) { return el('kbd', { 'aria-hidden': 'true', text: t }); };
     lado.appendChild(el('div', { class: 'decidir' },
