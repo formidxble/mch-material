@@ -26,7 +26,10 @@ def catalogar(b: Base) -> tuple[int, int]:
         lector = csv.DictReader(f)
         campos, filas = lector.fieldnames, list(lector)
     hay = {m[0] for m in d["materials"]}
-    dic, n, sin = d["dict"], 0, 0
+    mat_idx = {m[0]: m for m in d["materials"]}
+    csv_idx = {row["material_id"]: row for row in filas}
+    archivos_dir = (base.drive() / "archivos").resolve()
+    dic, n, actualizados, sin = d["dict"], 0, 0, 0
 
     def idx(k: str, v: str) -> int:
         if v not in dic[k]:
@@ -43,7 +46,32 @@ def catalogar(b: Base) -> tuple[int, int]:
     cob = {(c["curso"], c["asig"], c["unidad"]): c for c in d["coverage"]}
     for a in b.archivos("paso IN ('persona','listo') AND estado='ok'"):
         p = Path(a["ruta"])
-        if a["id"] in hay or not p.exists():
+        if not p.exists():
+            continue
+        if a["id"] in hay:
+            try:
+                p_res = p.resolve()
+                nueva_ruta = "Material/" + str(p_res.relative_to(archivos_dir))
+            except (OSError, ValueError):
+                continue
+            nueva_carpeta = leer_drive_id(str(p.parent)) or ""
+            cambio = False
+            row = csv_idx.get(a["id"])
+            if row and row.get("ruta_actual") != nueva_ruta:
+                row["ruta_actual"] = nueva_ruta
+                cambio = True
+            if nueva_carpeta and not nueva_carpeta.startswith("local"):
+                if row and row.get("folder_id") != nueva_carpeta:
+                    row["folder_id"] = nueva_carpeta
+                    cambio = True
+                mrow = mat_idx.get(a["id"])
+                if mrow and mrow[4] != nueva_carpeta:
+                    mrow[4] = nueva_carpeta
+                    cambio = True
+            if cambio:
+                actualizados += 1
+            continue
+        if archivos_dir not in p.resolve().parents:         # aún no está en su carpeta definitiva: entra la próxima vez
             continue
         did, carpeta = leer_drive_id(str(p)), leer_drive_id(str(p.parent))
         if not did or did.startswith("local"):
@@ -63,7 +91,7 @@ def catalogar(b: Base) -> tuple[int, int]:
                                idx("asigs", a["asignatura"]), int(elect), idx("unidades", unidad), idx("tipos", a["tipo"]), oas, "", idx("fuentes", fuente(a)), ""])
         filas.append({**dict.fromkeys(campos, ""), "material_id": a["id"], "drive_file_id": did, "md5_checksum": a["md5"], "nombre_archivo": p.name,
                       "formato": TIPO.get(p.suffix.lower(), "pdf"), "url_drive": f"https://drive.google.com/file/d/{did}/view", "folder_id": carpeta,
-                      "ruta_actual": "Material/" + str(p.relative_to(base.drive() / "archivos")), "anio": anio, "ciclo": ciclo, "curso": a["curso"],
+                      "ruta_actual": "Material/" + str(p.resolve().relative_to(archivos_dir)), "anio": anio, "ciclo": ciclo, "curso": a["curso"],
                       "asignatura": a["asignatura"], "es_electivo": "SI" if elect else "NO", "unidad": unidad, "tipo_recurso": a["tipo"],
                       "fuente_origen": fuente(a), "oas_codigos": "; ".join(oas), "confianza_clasif": "alta", "estado_validacion": "importador"})
         c = cob.get((a["curso"], a["asignatura"], unidad))
@@ -75,12 +103,13 @@ def catalogar(b: Base) -> tuple[int, int]:
             c["cov"] = sum(o[1] for o in c["oas"])
             c["pct"] = round(100 * c["cov"] / c["tot"], 1) if c["tot"] else c["pct"]
         n += 1
-    if n:
+    if n or actualizados:
         d["meta"]["totals"]["materiales"] = len(d["materials"])
         JSON.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), "utf-8")
         with open(CSV, "w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, campos, lineterminator="\r\n")
             w.writeheader()
             w.writerows(filas)
-        pasos._CAT.clear()
+        if n:
+            pasos._CAT.clear()
     return n, sin

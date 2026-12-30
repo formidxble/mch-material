@@ -31,6 +31,25 @@ RE_PAUTA = re.compile(r"solucionario|pauta de correcci|hoja de respuestas?|tabla
 RE_ANEXO = re.compile(r"^\W*(?:solucionario|pauta de correcci|hoja de respuestas?|tabla de especificaciones|r[úu]brica|escala de apreciaci|lista de cotejo)", re.I)
 RE_FIN = re.compile(r"^\W*(?:¡?\s*(?:mucho|muchos)?\s*[ée]xitos?|fin\b|buen trabajo|felicitaciones|excelente trabajo|que te vaya)", re.I)
 
+# Ficha de ítem: «I. Descripción» (tabla con la clave), «II. Ítem» (la pregunta) y «III. Fundamentación» (por qué cada alternativa es o no correcta).
+_ROM = r"^\W*(?:[IVX]+\b\W*)?"
+RE_FICHA_TIT = re.compile(_ROM + r"descripci[óo]n(?:\s+(?:del\s+)?[íi]tem\W*\d*)?\W*$", re.I)
+RE_FICHA_ITEM = re.compile(_ROM + r"[íi]tem\W*$", re.I)
+RE_FUND = re.compile(_ROM + r"(?:fundamentaci[óo]n|justificaci[óo]n)(?:\s+de\s+(?:las?\s+)?(?:alternativas?|respuestas?))?\W*$", re.I)
+RE_RAZON = re.compile(r"^\W*(?:alternativa\s+)?[A-E]\s*[).:-]+\s*(?:\(clave\)|(?:(?:no\s+es|es|esta\s+es|esta)\s+)?(?:la\s+)?(?:(?:alternativa|respuesta|opci[óo]n)\s+)?(?:(?:no\s+)?es\s+)?(?:la\s+)?(?:respuesta\s+)?(?:in)?correct[ao]\b)", re.I)
+RE_EXPLICA = re.compile(r"\(clave\)|\b(?:in)?correct[ao]\b|justificaci[óo]n de|\b(?:este|esta)\s+(?:[íi]tem|pregunta|tipo de)|\bgu[íi]a\s*(?:n[°º]?\s*)?\d", re.I)
+RE_TEXTO_NUEVO = re.compile(r"^\W*(?:texto|lectura)\s*(?:n\s*[°º]?\s*)?\d+\W*$|^\W*(?:lee|lea|observa|observe)\b.*\b(?:siguientes?|responde|preguntas?)\b", re.I)
+
+
+def es_ficha(t: str) -> bool:
+    """Tabla que describe una pregunta: N°, nivel, eje, clave, habilidad, OA e indicador."""
+    n = norm(t)
+    return bool(re.search(r"\bclave\s*\|", n)) and sum(bool(re.search(p, n)) for p in (r"\bnivel\s*\|", r"\beje\s*\|", r"\b(?:habilidad|dimension cognitiva)\s*\|", r"\boa relacionado", r"\bindicador")) >= 3
+
+
+def rotulo_item(t: str) -> bool:
+    return bool(RE_FICHA_ITEM.match(t.strip().split("\n")[0]))
+
 
 def norm(s: str) -> str:
     s = "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn")
@@ -53,6 +72,7 @@ class Bloque:
     alertas: set = field(default_factory=set)
     seccion: int = 0
     letra: str = ""
+    ficha: bool = False          # abierto por el rótulo «II. Ítem» de una ficha
 
     @property
     def texto(self) -> str:
@@ -125,6 +145,9 @@ def unidades_de(elementos: list) -> list[Unidad]:
             largos = [palabras(s.texto) for s, n in zip(sub, nums) if n]
             seguidos = sum(b - a == 1 for a, b in zip(con, con[1:]))
             unidas = any(x.get(W + "val") != "restart" for x in e.iter(W + "vMerge"))
+            if es_ficha(u.texto) and any(rotulo_item(x.texto) or RE_FUND.match(x.texto) for x in sub):
+                out.extend(sub)                        # la ficha completa (descripción, ítem y fundamentación) en una sola tabla
+                continue
             if len(con) >= 2 and seguidos >= 0.8 * (len(con) - 1) and sum(largos) / len(largos) >= 6 and not unidas:
                 out.extend(sub)
             else:
@@ -179,6 +202,24 @@ def separar(elementos: list, cortes: dict | None = None, lectura: bool = False):
     letras_modo = ""          # última letra cuando los ejercicios van con a), b), c)
     anexo = False
     alt = ""                  # última alternativa vista en la pregunta actual
+    en_item = False           # dentro del «II. Ítem» de una ficha
+    modo = ""                 # "ficha" o "fundamento": lo que sigue explica una pregunta, no es otra pregunta
+
+    def siguientes(k, n):
+        return [x for x in us[k + 1:k + 4 * n] if x.texto.strip()][:n]
+
+    def abre_solucion(k):
+        """'ficha' o 'fundamento' si aquí empieza la descripción o la explicación de una pregunta."""
+        t, sig = us[k].texto, siguientes(k, 6)
+        tabla = [x for x in ([us[k]] if us[k].tabla else []) + sig if x.tabla]
+        junta = "\n".join(x.texto for x in tabla if x.el == tabla[0].el)     # la tabla puede venir fila por fila
+        if (us[k].tabla and re.match(r"^\W*n\s*[°º]?\W*\|", t, re.I) or RE_FICHA_TIT.match(t) and sig and sig[0].tabla) and es_ficha(junta):
+            return "ficha"
+        if RE_FUND.match(t) and any(RE_EXPLICA.search(x.texto) for x in sig):
+            return "fundamento"
+        if alt >= "C" and re.match(r"^\W*a\b", t, re.I) and RE_RAZON.match(t) and any(RE_RAZON.match(x.texto) for x in sig[:3]):
+            return "fundamento"                        # sin título, justo después de las alternativas
+        return ""
 
     def nuevo(u, **kw):
         nonlocal act, alt
@@ -223,9 +264,44 @@ def separar(elementos: list, cortes: dict | None = None, lectura: bool = False):
             ver_alt(u)
             continue
         if cp in cortar:
+            modo = ""
             nuevo(u, clase="item" if n or "?" in t else "actividad", numero=n)
             if n:
                 ultimo = n
+            continue
+        if modo == "fundamento" and RE_FUND.match(t):  # «Fundamentación» y luego «Justificación de alternativas»
+            act.unidades.append(u)
+            continue
+        abre = abre_solucion(k)
+        if abre:
+            if not (modo == "ficha" and abre == "ficha"):
+                nuevo(u, clase="solucion")
+            else:
+                act.unidades.append(u)
+            modo, letras_modo, en_item = abre, "", False
+            continue
+        if en_item and act and act.numero and not alt and (n or es_secc) and not RE_TEXTO_NUEVO.match(t):
+            act.unidades.append(u)                     # afirmaciones I, II, III o lista numerada: son parte de la pregunta de la ficha
+            ver_alt(u)
+            continue
+        if modo == "ficha" and u.tabla and u.fila is not None and act.unidades[-1].el == u.el and not rotulo_item(t):
+            act.unidades.append(u)
+            continue
+        if modo == "ficha" and not rotulo_item(t) and not es_secc and not n:
+            act, modo = None, ""                       # la ficha termina con su tabla
+        if modo == "fundamento":
+            otra = n and (n == 1 or ultimo < n <= ultimo + 3) and ("?" in t or palabras(t) >= 4)
+            if not (otra or rotulo_item(t) or RE_TEXTO_NUEVO.match(t) or RE_RANGO.search(t) or u.extra.get("estimulo")
+                    or es_secc and not RE_EXPLICA.search(t) and RE_SECC.match(t)):
+                act.unidades.append(u)
+                continue
+            if not otra and not es_secc and not rotulo_item(t):
+                act = None
+        modo = ""
+        if rotulo_item(t) and any(b.clase == "solucion" for b in bloques[-3:]):
+            letras_modo = ""
+            nuevo(u, clase="seccion")
+            act.ficha = en_item = True
             continue
         if es_secc:
             seccion += 1
@@ -236,7 +312,8 @@ def separar(elementos: list, cortes: dict | None = None, lectura: bool = False):
             nuevo(u, clase="estimulo")
             continue
         # --- pregunta numerada
-        if n and (n == 1 or ultimo <= n <= ultimo + 3 or u.extra.get("preg")) and not (act and act.numero and n == 1 and u.fmt and not alt and "?" not in t and palabras(t) < 9):
+        tras_ficha = bool(act and act.ficha and "?" not in act.texto)     # «II. Ítem» anuncia la pregunta, tenga el número que tenga
+        if n and (n == 1 or ultimo <= n <= ultimo + 3 or u.extra.get("preg") or tras_ficha) and not (act and act.numero and n == 1 and u.fmt and not alt and "?" not in t and palabras(t) < 9):
             if n == 1 and ultimo:
                 prueba += 1
             if n == ultimo:
@@ -255,7 +332,7 @@ def separar(elementos: list, cortes: dict | None = None, lectura: bool = False):
                 letras_modo = le
                 nuevo(u, clase="item", letra=le)
                 continue
-            if le == "a" and largo and act and act.clase == "seccion":
+            if le == "a" and largo and act and act.clase == "seccion" and not act.ficha:
                 letras_modo = "a"
                 nuevo(u, clase="item", letra=le)
                 continue
@@ -352,11 +429,15 @@ def _ordenar(bs: list[Bloque], lectura: bool = False) -> list[Bloque]:
     bs, res = out, []
     encabezado, enc_secc = "", -1
     for k, b in enumerate(bs):
-        sigue_item = k + 1 < len(bs) and bs[k + 1].clase == "item" and bs[k + 1].seccion == b.seccion
+        prox = next((x for x in bs[k + 1:k + 4] if x.clase != "solucion" and not (x.ficha and palabras(x.texto) < 3)), None)
+        sigue_item = prox is not None and prox.clase == "item" and prox.seccion == b.seccion
         pal, img = palabras(b.texto), sum(u.imagenes for u in b.unidades)
+        if b.clase == "solucion":
+            res.append(b)
+            continue
         if b.clase == "seccion":
             if sigue_item and pal <= 60 and not img and not any(u.tabla for u in b.unidades):
-                encabezado, enc_secc = re.sub(r"\s+", " ", b.texto), b.seccion
+                encabezado, enc_secc = "" if b.ficha and palabras(b.texto) < 3 else re.sub(r"\s+", " ", b.texto), b.seccion
                 continue
             b.clase = "estimulo" if sigue_item else ("actividad" if pal or img else "vacio")
             if pal < 4 and not img:
@@ -418,7 +499,7 @@ def _ordenar(bs: list[Bloque], lectura: bool = False) -> list[Bloque]:
             else:
                 b.estimulos.append(est)
                 quedan -= 1
-        elif b.clase in ("actividad", "contenido"):
+        elif b.clase in ("actividad", "contenido") or b.clase == "solucion" and not rango:
             est = None
     # Los espacios vacíos del final sobran, salvo que sostengan una imagen flotante.
     for b in res:
@@ -431,4 +512,8 @@ def _ordenar(bs: list[Bloque], lectura: bool = False) -> list[Bloque]:
         sobra = max(0, vac - 12) if flota else vac
         if sobra:
             del b.unidades[len(b.unidades) - sobra:]
-    return [b for b in res]
+    for b in res:
+        if b.clase == "solucion":                      # se guarda como contenido: trae la respuesta, no se clasifica ni va en guías
+            b.clase = "contenido"
+            b.alertas.add("respondida")
+    return res

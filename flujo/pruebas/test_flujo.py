@@ -151,6 +151,16 @@ class Flujo(unittest.TestCase):
         self.assertEqual(ia.correr(b, "clasificar", "roto", 2, avisar=lambda *_: 0)["detenido"], 1)
         self.assertEqual(len(ia.pendientes(b, "clasificar")), antes, "un fallo del programa no gasta intentos")
 
+    def test_5b_modelos_openai(self):
+        self.assertEqual(ia.nombre_corto("gpt-6.1-terra"), "terra")
+        self.assertIn("gpt-6.1-terra", ia.comando("terra"))
+        self.assertEqual(ia.comando("terra"), ia.comando("gpt-6.1-terra"))
+        self.assertGreater(ia.tamano("revisar", "terra"), ia.tamano("revisar", "sonnet"))
+        ok = '{"type":"turn.started"}\n{"type":"item.completed","item":{"type":"agent_message","text":"1;A;"}}\n{"type":"turn.completed","usage":{"input_tokens":10,"output_tokens":2}}'
+        self.assertEqual(ia._leer_salida(ok), ("1;A;", 12))
+        with self.assertRaises(RuntimeError):
+            ia._leer_salida('{"type":"turn.failed","error":{"message":"usage limit"}}')
+
     def test_6_ensayo_paes_marco_y_obsoletos(self):
         b = self.b
         d = Document()
@@ -256,7 +266,7 @@ class Flujo(unittest.TestCase):
         self.assertEqual(sincronizar.accion_local(b, {"tipo": "archivo", "archivo": a["id"], "accion": "aprobar_doc"}), "ok")
         a_lib = b.archivo(a["id"])
         self.assertFalse(pasos.pendiente_doc(a_lib))
-        self.assertTrue(str(a_lib["ruta"]).startswith(str(DRIVE / "archivos/4° Básico/Matemática")))
+        self.assertTrue(str(a_lib["ruta"]).startswith(str(DRIVE / "archivos/SIMCE/4° Básico/Matemática")))
 
     def test_8_guias_autoaprendizaje_literario_diagnostico_y_migracion(self):
         b = self.b
@@ -467,6 +477,248 @@ class Flujo(unittest.TestCase):
             if b9 is not None:
                 b9.close()
             base.CASA, pasos.CASA, banco.RAIZ, base.REPO = old
+
+    def test_10_destinos_simce_paes_colecciones_y_reubicar(self):
+        drv = base.drive()
+        casos = [
+            ({"origen": "2021_EducandoJuntos_SIMCE-Evaluacion-4b.pdf", "nombre": "2021_EducandoJuntos_SIMCE-Evaluacion-4b.pdf",
+              "curso": "4° Básico", "asignatura": "Matemática", "unidad": "Unidad 1", "categoria": "ensayo_simce", "extra": {}},
+             drv / "archivos/SIMCE/4° Básico/Matemática"),
+            ({"origen": "2021_EducandoJuntos_SIMCE-Pauta-4b.pdf", "nombre": "2021_EducandoJuntos_SIMCE-Pauta-4b.pdf",
+              "curso": "4° Básico", "asignatura": "Lenguaje y Comunicación", "unidad": "", "categoria": "instrumento_correccion", "extra": {}},
+             drv / "archivos/SIMCE/4° Básico/Lenguaje y Comunicación"),
+            ({"origen": "2024_DEMRE_PAES-Evaluacion-M1.pdf", "nombre": "2024_DEMRE_PAES-Evaluacion-M1.pdf",
+              "curso": "4° Medio", "asignatura": "Matemática", "unidad": "", "categoria": "ensayo_paes",
+              "extra": {"marco": {"prueba": "Matemática 1 (M1)"}}},
+             drv / "archivos/PAES/Matemática 1 (M1)"),
+            ({"origen": "2022_DEMRE_PAES-Pauta-Clavijero-Competencia-Lectora.pdf", "nombre": "2022_DEMRE_PAES-Pauta-Clavijero-Competencia-Lectora.pdf",
+              "curso": "4° Medio", "asignatura": "Lengua y Literatura", "unidad": "", "categoria": "instrumento_correccion", "extra": {}},
+             drv / "archivos/PAES/Competencia Lectora"),
+            ({"origen": "2023_DEG_LiceosBicentenario-Guia-01.docx", "nombre": "2023_DEG_LiceosBicentenario-Guia-01.docx",
+              "curso": "1° Medio", "asignatura": "Lengua y Literatura", "unidad": "Unidad 2", "categoria": "guia_aprendizaje", "extra": {}},
+             drv / "archivos/Colecciones/Liceos Bicentenario/1° Medio/Lengua y Literatura/Unidad 2"),
+            ({"origen": "2020_DEG_EscuelasArriba-Guia-01.pdf", "nombre": "2020_DEG_EscuelasArriba-Guia-01.pdf",
+              "curso": "6° Básico", "asignatura": "Lenguaje y Comunicación", "unidad": "", "categoria": "guia_aprendizaje", "extra": {}},
+             drv / "archivos/Colecciones/Escuelas Arriba/6° Básico/Lenguaje y Comunicación"),
+            ({"origen": "2020_MINEDUC_AprendoSinParar-Guia-01.pdf", "nombre": "2020_MINEDUC_AprendoSinParar-Guia-01.pdf",
+              "curso": "7° Básico", "asignatura": "Matemática", "unidad": "Unidad 1", "categoria": "guia_ejercicios", "extra": {}},
+             drv / "archivos/Colecciones/Aprendo Sin Parar/7° Básico/Matemática/Unidad 1"),
+            ({"origen": "2012_MINEDUC_EPJA-Guia-01.pdf", "nombre": "2012_MINEDUC_EPJA-Guia-01.pdf",
+              "curso": "2° Medio", "asignatura": "Ciencias Naturales", "unidad": "", "categoria": "guia_aprendizaje", "extra": {}},
+             drv / "archivos/Colecciones/EPJA/2° Medio/Ciencias Naturales"),
+            ({"origen": "2020_DEG_PIAP-Guia-Lesson1.docx", "nombre": "2020_DEG_PIAP-Guia-Lesson1.docx",
+              "curso": "1° Medio", "asignatura": "Inglés", "unidad": "Unidad 1", "categoria": "guia_aprendizaje", "extra": {}},
+             drv / "archivos/Colecciones/PIAP/1° Medio/Inglés/Unidad 1"),
+            ({"origen": "2006_AGENCIA_PISA-Evaluacion-Itemes-Ciencias.pdf", "nombre": "2006_AGENCIA_PISA-Evaluacion-Itemes-Ciencias.pdf",
+              "curso": "2° Medio", "asignatura": "Ciencias Naturales", "unidad": "", "categoria": "evaluacion_aula", "extra": {}},
+             drv / "archivos/Colecciones/Evaluaciones Internacionales/PISA"),
+            ({"origen": "Guia propia docente.docx", "nombre": "Guia propia docente.docx",
+              "curso": "5° Básico", "asignatura": "Matemática", "unidad": "Unidad 3", "categoria": "guia_ejercicios", "extra": {}},
+             drv / "archivos/5° Básico/Matemática/Unidad 3"),
+        ]
+        for meta_a, esperado in casos:
+            self.assertEqual(pasos.destino(meta_a), esperado, meta_a["nombre"])
+
+        # Probar reubicar_archivados + actualización de ruta_actual/folder_id en catalogo.catalogar
+        tmp10 = Path(tempfile.mkdtemp(prefix="flujo10-"))
+        drv10 = tmp10 / "Banco Material"
+        (drv10 / "archivos").mkdir(parents=True, exist_ok=True)
+        (tmp10 / "casa").mkdir()
+        (tmp10 / "casa/config.json").write_text(json.dumps({"drive": str(drv10)}), "utf-8")
+        old = (base.CASA, pasos.CASA, banco.RAIZ, catalogo.JSON, catalogo.CSV, catalogo.leer_drive_id)
+        b10 = None
+        try:
+            base.CASA = pasos.CASA = tmp10 / "casa"
+            banco.RAIZ = tmp10 / "banco"
+            json_c = tmp10 / "banco-docente.json"
+            csv_c = tmp10 / "materiales.csv"
+            json_c.write_bytes(old[3].read_bytes())
+            csv_c.write_bytes(old[4].read_bytes())
+            catalogo.JSON, catalogo.CSV = json_c, csv_c
+            catalogo.leer_drive_id = lambda r: "fld-" + Path(r).name[:8] if Path(r).is_dir() else "did-" + Path(r).name[:8]
+            b10 = base.Base()
+
+            arch_orig = drv10 / "archivos/4° Medio/Matemática/2024_DEMRE_PAES-Evaluacion-M1.pdf"
+            arch_orig.parent.mkdir(parents=True, exist_ok=True)
+            arch_orig.write_bytes(b"%PDF-1.4 paes")
+            col_orig = drv10 / "archivos/1° Medio/Lengua y Literatura/Unidad 1/2023_DEG_LiceosBicentenario-Guia-01.docx"
+            col_orig.parent.mkdir(parents=True, exist_ok=True)
+            col_orig.write_bytes(b"docx-bicentenario")
+            b10.crear(id="N-paes10", md5="a" * 32, nombre=arch_orig.name, ruta=str(arch_orig), origen=arch_orig.name,
+                      curso="4° Medio", asignatura="Matemática", unidad="", tipo="Evaluación", paso="listo", estado="ok",
+                      categoria="ensayo_paes", extra={"marco": {"prueba": "Matemática 1 (M1)"}})
+            b10.crear(id="N-bicen10", md5="b" * 32, nombre=col_orig.name, ruta=str(col_orig), origen=col_orig.name,
+                      curso="1° Medio", asignatura="Lengua y Literatura", unidad="Unidad 1", tipo="Guía", paso="listo", estado="ok",
+                      categoria="guia_aprendizaje", extra={})
+
+            # Catalogar primero en ubicación antigua
+            self.assertEqual(catalogo.catalogar(b10), (2, 0))
+            # Simular no mueve
+            sim = pasos.reubicar_archivados(b10, simular=True)
+            self.assertEqual(dict(sim), {"PAES": 1, "Colecciones/Liceos Bicentenario": 1})
+            self.assertTrue(arch_orig.exists())
+
+            # Reubicar real y recatalogar -> actualiza ruta_actual y folder_id sin duplicar
+            mov = pasos.reubicar_archivados(b10, simular=False)
+            self.assertEqual(dict(mov), {"PAES": 1, "Colecciones/Liceos Bicentenario": 1})
+            self.assertTrue((drv10 / "archivos/PAES/Matemática 1 (M1)/2024_DEMRE_PAES-Evaluacion-M1.pdf").exists())
+            self.assertTrue((drv10 / "archivos/Colecciones/Liceos Bicentenario/1° Medio/Lengua y Literatura/Unidad 1/2023_DEG_LiceosBicentenario-Guia-01.docx").exists())
+            self.assertEqual(catalogo.catalogar(b10), (0, 0))
+
+            import csv as _csv
+            with open(csv_c, encoding="utf-8") as fh:
+                filas = {row["material_id"]: row for row in _csv.DictReader(fh)}
+            self.assertEqual(filas["N-paes10"]["ruta_actual"], "Material/PAES/Matemática 1 (M1)/2024_DEMRE_PAES-Evaluacion-M1.pdf")
+            self.assertEqual(filas["N-paes10"]["curso"], "4° Medio")
+            self.assertEqual(filas["N-paes10"]["drive_file_id"], "did-2024_DEM")
+            self.assertEqual(filas["N-paes10"]["folder_id"], "fld-Matemáti")
+            self.assertEqual(filas["N-bicen10"]["ruta_actual"],
+                             "Material/Colecciones/Liceos Bicentenario/1° Medio/Lengua y Literatura/Unidad 1/2023_DEG_LiceosBicentenario-Guia-01.docx")
+            d_json = json.loads(json_c.read_text("utf-8"))
+            m_paes = next(m for m in d_json["materials"] if m[0] == "N-paes10")
+            self.assertEqual(m_paes[4], "fld-Matemáti")
+        finally:
+            if b10 is not None:
+                b10.close()
+            base.CASA, pasos.CASA, banco.RAIZ, catalogo.JSON, catalogo.CSV, catalogo.leer_drive_id = old
+
+    def test_12_reformatear(self):
+        """Los ejercicios con partes dejan de ser selección múltiple sin perder su clasificación ni lo que decidió una persona."""
+        old = banco.RAIZ
+        banco.RAIZ = Path(tempfile.mkdtemp(prefix="flujo12-"))
+        try:
+            alts = [["A", "28 : 7 ="], ["B", "32 : 2 ="], ["C", "125 : 25 ="]]
+            lista = "1. Calcula las siguientes divisiones.\na. 28 : 7 =\nb. 32 : 2 =\nc. 125 : 25 ="
+            real = "2. ¿Cuánto es 25 + 17?\na) 32\nb) 42\nc) 43"
+            x = lambda i, t, **k: {"id": i, "formato": "seleccion_multiple", "texto": t, "instruccion": "", "alternativas": alts, "clave": "", "alertas": [], **k}
+            banco.escribir(banco.RAIZ / "documentos/D-1.json", {"id": "D-1", "bloques": [x("D-1-1", lista), x("D-1-2", real), x("D-1-3", lista, clave="A"), x("D-1-4", lista)]})
+            banco.decidir({"D-1-1": {"habilidad": "procedimiento", "clave": "B", "clave_origen": "ia", "duda": True}}, "ia")
+            banco.decidir({"D-1-4": {"clave": "C"}}, "persona")
+            self.b.c.execute("INSERT INTO hechos VALUES('D-1-1','revisar','m',2,1,'sin respuesta válida')")
+            ver = lambda: [y["formato"] for y in banco.leer(banco.RAIZ / "documentos/D-1.json")["bloques"]]
+            self.assertEqual(pasos.reformatear(self.b, simular=True)["ejercicio"], 1)
+            self.assertEqual(ver(), ["seleccion_multiple"] * 4, "simular no escribe")
+            pasos.reformatear(self.b)
+            self.assertEqual(ver(), ["ejercicio"] + ["seleccion_multiple"] * 3)
+            d = banco.decisiones()["bloques"]
+            self.assertEqual((d["D-1-1"]["habilidad"], d["D-1-1"]["clave"], d["D-1-1"]["duda"]), ("procedimiento", "", False))
+            self.assertEqual(d["D-1-4"]["clave"], "C")
+            self.assertEqual(pasos.reformatear(self.b)["documentos"], 0, "repetirlo no cambia nada")
+        finally:
+            self.b.c.execute("DELETE FROM hechos WHERE actividad='D-1-1'")
+            self.b.c.commit()
+            banco.RAIZ = old
+
+    def test_13_rehacer_fichas(self):
+        """La fundamentación deja de ser pregunta; la pregunta conserva o hereda lo que ya decidió la IA."""
+        from docx import Document
+        old = banco.RAIZ
+        banco.RAIZ = Path(tempfile.mkdtemp(prefix="flujo13-"))
+        try:
+            q1 = ["1. ¿Dónde vivía el zorro del cuento?", "a) En el pueblo.", "b) En el cerro.", "c) En la playa."]
+            f1 = ["III. Fundamentación", "a) INCORRECTA. Sólo baja.", "b) CORRECTA. Es explícito.", "c) INCORRECTA. No se nombra."]
+            q2 = ["2. ¿Cuándo bajaba el zorro al pueblo?", "a) De día.", "b) De noche.", "c) Nunca."]
+            for n in ("D-1", "D-2"):
+                w = Document()
+                for li in q1 + f1 + q2 + f1:
+                    w.add_paragraph(li)
+                (banco.RAIZ / "originales").mkdir(exist_ok=True)
+                w.save(banco.RAIZ / f"originales/{n}.docx")
+                x = lambda i, t: {"id": f"{n}-{i}", "clase": "item", "formato": "seleccion_multiple", "numero": None, "letra": "", "texto": "\n".join(t), "instruccion": "", "alternativas": [], "clave": "",
+                                  "clave_origen": "", "habilidad": "", "nivel": "", "referentes": [], "estado": "propuesto", "estimulos": [], "alertas": [], "huella": "", "imagenes": 0}
+                banco.escribir(banco.RAIZ / f"documentos/{n}.json", {"id": n, "nombre": "x.docx", "curso": "4° Básico", "asignatura": "Matemática", "unidad": "", "anio": "", "tipo": "", "fuente": "", "drive": "",
+                               "rol": "instrumento", "oas": [], "oas_origen": "documento", "auditoria": [], "tablas": [], "bloques": [x(0, q1 + f1), x(7, ["II. Ítem"] + q2), x(12, f1)]})
+            banco.decidir({"D-1-0": {"habilidad": "localizar", "clave": "B"}, "D-1-7": {"habilidad": "inferir", "duda": True}}, "ia")
+            banco.decidir({"D-2-0": {"clave": "C"}}, "persona")
+            self.b.c.execute("INSERT INTO hechos VALUES('D-1-7','clasificar','m',1,1,'')")
+            antes = [banco.leer(banco.RAIZ / f"documentos/{n}.json") for n in ("D-1", "D-2")]
+            r = pasos.rehacer_fichas(self.b, simular=True)
+            self.assertEqual((r["documentos"], r["preguntas antes"], r["preguntas después"]), (1, 3, 2))
+            self.assertEqual([banco.leer(banco.RAIZ / f"documentos/{n}.json") for n in ("D-1", "D-2")], antes, "simular no escribe")
+            pasos.rehacer_fichas(self.b)
+            bs = banco.leer(banco.RAIZ / "documentos/D-1.json")["bloques"]
+            self.assertEqual([(y["id"], y["clase"]) for y in bs], [("D-1-0", "item"), ("D-1-4", "contenido"), ("D-1-8", "item"), ("D-1-12", "contenido")])
+            self.assertEqual(bs[0]["texto"], "\n".join(q1))
+            d = banco.decisiones()["bloques"]
+            self.assertEqual((d["D-1-0"]["clave"], d["D-1-8"]["habilidad"], d["D-1-8"]["duda"]), ("B", "inferir", True))
+            self.assertEqual(self.b.c.execute("SELECT count(*) FROM hechos WHERE actividad='D-1-8'").fetchone()[0], 1)
+            self.assertEqual(banco.leer(banco.RAIZ / "documentos/D-2.json")["bloques"], antes[1]["bloques"], "con decisiones de una persona no se toca")
+            self.assertEqual(pasos.rehacer_fichas(self.b)["documentos"], 0, "repetirlo no cambia nada")
+        finally:
+            self.b.c.execute("DELETE FROM hechos WHERE actividad LIKE 'D-1-%'")
+            self.b.c.commit()
+            banco.RAIZ = old
+
+    def test_14_claves_de_fichas(self):
+        """La clave de la ficha reemplaza a la de la IA; si difieren avisa, y lo que decidió una persona queda igual."""
+        old = banco.RAIZ
+        banco.RAIZ = Path(tempfile.mkdtemp(prefix="flujo14-"))
+        try:
+            def tres(n, letra, dice="B"):
+                f = f"I. Descripción\nN° | {n} | Nivel | 7º\nEje | Lectura\nClave | {letra} | Habilidad | Localizar\nOA Relacionado | OA 3\nIndicador | Explican"
+                g = lambda k, c, t, **z: {"id": f"D-1-{n}{k}", "clase": c, "formato": "", "texto": t, "alternativas": [], "clave": "", "clave_origen": "", **z}
+                return [g("a", "contenido", f), g("b", "item", "¿Cuál?", formato="seleccion_multiple", alternativas=[["A", "x"], ["B", "y"], ["C", "z"]]),
+                        g("c", "contenido", "III. Fundamentación\n" + "\n".join(f"{l.lower()}) {'CORRECTA' if l == dice else 'INCORRECTA'}. Porque sí." for l in "ABC"))]
+            bs = tres(1, "B") + tres(2, "B") + tres(3, "B") + tres(4, "B") + tres(5, "C") + tres(6, "E", "") + tres(7, "A", "A")
+            banco.escribir(banco.RAIZ / "documentos/D-1.json", {"id": "D-1", "bloques": bs})
+            banco.decidir({"D-1-2b": {"clave": "B", "clave_origen": "ia"}, "D-1-3b": {"clave": "C", "clave_origen": "ia"}}, "ia")
+            banco.decidir({"D-1-4b": {"clave": "A", "clave_origen": "persona"}}, "persona")
+            self.assertEqual(pasos.claves_fichas(self.b, simular=True)["preguntas con clave oficial"], 4)
+            self.assertFalse(any(x["clave"] for x in banco.leer(banco.RAIZ / "documentos/D-1.json")["bloques"]), "simular no escribe")
+            pasos.claves_fichas(self.b)
+            k = {x["id"][-2]: x["clave"] for x in banco.leer(banco.RAIZ / "documentos/D-1.json")["bloques"] if x["id"].endswith("b")}
+            self.assertEqual(k, {"1": "B", "2": "B", "3": "B", "4": "", "5": "", "6": "", "7": "A"}, "sin letra válida o con fundamentación contraria no se usa")
+            d = banco.decisiones()["bloques"]
+            self.assertEqual((d["D-1-2b"]["clave_origen"], d["D-1-2b"]["clave_confirmada"]), ("la ficha del ítem", True))
+            self.assertEqual((d["D-1-3b"]["clave"], d["D-1-3b"]["duda"]), ("B", True))
+            self.assertIn("la pauta dice B y la IA obtuvo C", d["D-1-3b"]["observacion"])
+            self.assertEqual(d["D-1-4b"]["clave"], "A")
+            self.assertEqual(pasos.claves_fichas(self.b)["documentos"], 0, "repetirlo no cambia nada")
+        finally:
+            banco.RAIZ = old
+
+    def test_11_sin_auditoria_llega_a_su_carpeta(self):
+        """Un documento que no se audita también se guarda en su carpeta, y uno atrasado no detiene el catálogo."""
+        tmp11 = Path(tempfile.mkdtemp(prefix="flujo11-"))
+        drv11 = tmp11 / "Banco Material"
+        entrada = drv11 / "Importación/1 Por revisar"
+        entrada.mkdir(parents=True)
+        (tmp11 / "casa").mkdir()
+        (tmp11 / "casa/config.json").write_text(json.dumps({"drive": str(drv11)}), "utf-8")
+        old = (base.CASA, pasos.CASA, banco.RAIZ, catalogo.JSON, catalogo.CSV, catalogo.leer_drive_id)
+        b = None
+        try:
+            base.CASA = pasos.CASA = tmp11 / "casa"
+            banco.RAIZ = tmp11 / "banco"
+            for q in ("JSON", "CSV"):
+                c = tmp11 / getattr(catalogo, q).name
+                c.write_bytes(getattr(catalogo, q).read_bytes()); setattr(catalogo, q, c)
+            catalogo.leer_drive_id = lambda r: "id-" + Path(r).name[:8]
+            b = base.Base()
+            prueba("Manual docente Matemática 4° Básico.docx", "Manual para la gestión del curso", 4).rename(entrada / "Manual docente Matemática 4° Básico.docx")
+            pasos.registrar(b); pasos.avanzar(b)
+            i = b.archivos()[0]["id"]
+            b.cambiar(i, categoria="no_estudiantil", paso="ia_clasifica")
+            lote, _ = ia.pedir(b, "clasificar", "chico")
+            ia.entregar(b, lote, "\n".join(f"{n};OA 3;procedimiento;1;A;" for n in range(1, 5)))
+            lote, _ = ia.pedir(b, "revisar", "mediano")
+            ia.entregar(b, lote, "\n".join(f"{n};A;" for n in range(1, 5)))
+            a = b.archivo(i)
+            self.assertEqual((a["paso"], a["estado"]), ("persona", "ok"))
+            self.assertIn(drv11 / "archivos", Path(a["ruta"]).parents)
+
+            # Como quedaban antes: esperando aprobación, pero todavía en «2 En proceso»
+            b.mover(a, base.carpeta("proceso"))
+            self.assertEqual(catalogo.catalogar(b), (0, 0), "se salta, no se cae")
+            pasos.avanzar(b)
+            a = b.archivo(i)
+            self.assertEqual(a["paso"], "persona")
+            self.assertIn(drv11 / "archivos", Path(a["ruta"]).parents)
+            self.assertEqual(catalogo.catalogar(b), (1, 0))
+        finally:
+            if b is not None:
+                b.close()
+            base.CASA, pasos.CASA, banco.RAIZ, catalogo.JSON, catalogo.CSV, catalogo.leer_drive_id = old
 
 
 if __name__ == "__main__":

@@ -81,7 +81,7 @@ def main():
     env = {q: v for q, v in os.environ.items() if not q.startswith("CLAUDE") or q == "CLAUDE_CONFIG_DIR"}
     for m in a.modelos:
         t = time.time()
-        r = subprocess.run([c.replace("{modelo}", m) for c in ia.MOTORES[ia.ALIAS.get(m, "gemini" if m.startswith("gemini") else "claude")]],
+        r = subprocess.run(ia.comando(m),
                            input=texto(s, k, a.tarea), capture_output=True, text=True, env=env, cwd=tempfile.gettempdir())
         try:
             out, tok = ia._leer_salida(r.stdout)

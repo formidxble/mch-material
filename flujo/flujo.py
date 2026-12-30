@@ -68,6 +68,10 @@ def main() -> None:
     x = s.add_parser("traer"); x.add_argument("carpeta"); x.add_argument("--limite", type=int, default=0); x.add_argument("--simular", action="store_true")
     x = s.add_parser("vigilar"); x.add_argument("--cada", type=int, default=60)
     s.add_parser("estado"); s.add_parser("sincronizar"); s.add_parser("publicar"); s.add_parser("catalogar")
+    x = s.add_parser("reubicar"); x.add_argument("--simular", action="store_true")
+    x = s.add_parser("reformatear"); x.add_argument("--simular", action="store_true")
+    x = s.add_parser("claves-fichas"); x.add_argument("--simular", action="store_true")
+    x = s.add_parser("rehacer-fichas"); x.add_argument("--simular", action="store_true")
     x = s.add_parser("ia"); x.add_argument("tarea", choices=ia.TAREAS); x.add_argument("--modelo", default="haiku"); x.add_argument("--lotes", type=int, default=3)
     x = s.add_parser("deshacer"); x.add_argument("cuantos", type=int)
     x = s.add_parser("lote"); y = x.add_subparsers(dest="que", required=True)
@@ -110,6 +114,19 @@ def main() -> None:
     elif a.orden == "catalogar":
         n, sin = catalogo.catalogar(b)
         print(f"{n} archivos agregados al catálogo de la página." + (f" {sin} esperan que Drive termine de subirlos." if sin else ""))
+    elif a.orden == "reubicar":
+        if a.simular:
+            print(dict(pasos.reubicar_archivados(b, simular=True)) or "Nada que reubicar")
+        else:
+            r = pasos.reubicar_archivados(b, simular=False)
+            n, sin = catalogo.catalogar(b)
+            sincronizar.sincronizar(b)
+            print(f"Reubicados: {dict(r) or 'ninguno'} | Nuevos en catálogo: {n}" + (f" ({sin} esperando Drive)" if sin else ""))
+    elif a.orden in ("reformatear", "rehacer-fichas", "claves-fichas"):
+        r = {"reformatear": pasos.reformatear, "rehacer-fichas": pasos.rehacer_fichas, "claves-fichas": pasos.claves_fichas}[a.orden](b, a.simular)
+        print("\n".join(f"  {k}: {v}" for k, v in r.items()))
+        if not a.simular:
+            print("Avance:", dict(pasos.avanzar(b)) or "sin cambios")
     elif a.orden == "publicar":
         print("Resumen listo en", sincronizar.publicar(b), "\nPara que se vea en la página hay que subirlo a GitHub.")
     elif a.orden == "deshacer":

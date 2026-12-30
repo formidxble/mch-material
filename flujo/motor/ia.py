@@ -24,6 +24,8 @@ from . import base, pasos, perfiles
 from .base import Base
 
 TAREAS = {"ubicar": 25, "clasificar": 40, "revisar": 30, "auditar": 10}      # ítems o documentos por lote
+# Los modelos de OpenAI contestan bien lotes más grandes: así las instrucciones y el catálogo de OA se mandan menos veces.
+TAREAS_CODEX = {**TAREAS, "clasificar": 80, "revisar": 100}
 PASO = {"clasificar": "ia_clasifica", "revisar": "ia_revisa", "auditar": "ia_pedagogica"}
 VENCE = 2 * 3600
 INTENTOS = 2
@@ -33,8 +35,30 @@ MOTORES = {
     "claude": ["claude", "-p", "--model", "{modelo}", "--tools", "", "--output-format", "json", "--no-session-persistence",
                "--strict-mcp-config", "--setting-sources", "", "--effort", "low", "--system-prompt", "Respondes sólo con las líneas pedidas."],
     "gemini": ["gemini", "-m", "{modelo}", "-p", "Sigue las instrucciones del texto recibido."],
+    "codex": ["codex", "exec", "-m", "{modelo}", "--effort", "low", "-s", "read-only", "--skip-git-repo-check", "--ephemeral",
+              "--ignore-user-config", "--no-subagents", "--web-search", "disabled", "--json", "-"],
 }
-ALIAS = {"haiku": "claude", "sonnet": "claude", "opus": "claude"}
+ALIAS = {"haiku": "claude", "sonnet": "claude", "opus": "claude", "astra": "codex", "sol": "codex", "terra": "codex", "luna": "codex"}
+# Nombre corto (el que queda guardado) → nombre que pide el programa.
+OPENAI = {"astra": "gpt-6.3-astra", "sol": "gpt-6.2-sol", "terra": "gpt-6.1-terra", "luna": "gpt-6-luna"}
+
+
+def nombre_corto(modelo: str) -> str:
+    """El mismo modelo siempre con el mismo nombre: si no, podría darse a sí mismo la segunda opinión."""
+    return next((k for k, v in OPENAI.items() if v == modelo), modelo)
+
+
+def motor_de(modelo: str) -> str | None:
+    return ALIAS.get(modelo) or next((m for ini, m in (("claude", "claude"), ("gemini", "gemini"), ("gpt-", "codex")) if modelo.startswith(ini)), None)
+
+
+def tamano(tarea: str, modelo: str) -> int:
+    return (TAREAS_CODEX if motor_de(modelo) == "codex" else TAREAS)[tarea]
+
+
+def comando(modelo: str) -> list[str] | None:
+    plantilla = {**MOTORES, **base.config().get("motores", {})}.get(motor_de(modelo) or modelo)
+    return plantilla and [c.replace("{modelo}", OPENAI.get(modelo, modelo)) for c in plantilla]
 
 
 def instruccion(tarea: str) -> str:
@@ -58,7 +82,8 @@ def pendientes(b: Base, tarea: str) -> list[dict]:
     if tarea == "auditar":
         return [a for a in b.archivos("paso='ia_pedagogica' AND estado='ok'") if a["id"] not in fuera and pasos.necesita_auditoria(a)]
     out = []
-    for a in b.archivos("paso=? AND estado='ok'", PASO[tarea]):
+    # También las preguntas que aparecieron cuando el documento ya había pasado esta etapa (por ejemplo, al volver a separarlo).
+    for a in b.archivos("(paso=? AND estado='ok') OR paso='persona'", PASO[tarea]):
         if not (banco.RAIZ / "documentos" / f"{a['id']}.json").exists():
             continue
         cat, marco = perfiles.categoria_efectiva(a, base.texto_de(a["id"]))
@@ -124,13 +149,14 @@ def pedir(b: Base, tarea: str, modelo: str, maximo: int = 0) -> tuple[str, str] 
     """Reserva un lote por dos horas. Devuelve (id del lote, texto para la IA) o None si no queda nada."""
     if tarea not in TAREAS:
         raise SystemExit("La tarea debe ser: " + ", ".join(TAREAS))
+    modelo = nombre_corto(modelo)
     p = pendientes(b, tarea)
     if tarea == "revisar":                                     # la segunda opinión la da otro modelo
         propio = {r[0] for r in b.c.execute("SELECT actividad FROM hechos WHERE tarea='clasificar' AND modelo=?", (modelo,))}
         p = [x for x in p if x["id"] not in propio]
     if not p:
         return None
-    maximo = min(maximo or TAREAS[tarea], TAREAS[tarea])
+    maximo = min(maximo or tamano(tarea, modelo), tamano(tarea, modelo))
     if tarea == "ubicar":
         lote = p[:maximo]
         c = metadatos.catalogo()
@@ -471,12 +497,10 @@ def _auditar(b: Base, resp: dict, modelo: str, malas: list[str]) -> set[str]:
 # ------------------------------------------------------------------ hacerlo solo, con los límites del plan
 
 def correr(b: Base, tarea: str, modelo: str, max_lotes: int = 5, avisar=print) -> Counter:
-    """Pide y entrega lotes con un programa instalado (claude o gemini). Se detiene ante el primer fallo del programa."""
-    motor = ALIAS.get(modelo) or ("claude" if modelo.startswith("claude") else "gemini" if modelo.startswith("gemini") else None)
-    plantilla = {**MOTORES, **base.config().get("motores", {})}.get(motor or modelo)
-    if not plantilla:
+    """Pide y entrega lotes con un programa instalado (claude, gemini o codex). Se detiene ante el primer fallo del programa."""
+    cmd = comando(modelo)
+    if not cmd:
         raise SystemExit(f"No sé cómo ejecutar «{modelo}». Agrega su comando en {base.CASA / 'config.json'} → motores.")
-    cmd = [c.replace("{modelo}", modelo) for c in plantilla]
     entorno = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE") or k == "CLAUDE_CONFIG_DIR"}
     def consultar(texto: str) -> tuple[str, int]:
         r = subprocess.run(cmd, input=texto, capture_output=True, text=True, timeout=900, env=entorno, cwd=tempfile.gettempdir())
@@ -511,6 +535,8 @@ def correr(b: Base, tarea: str, modelo: str, max_lotes: int = 5, avisar=print) -
 
 
 def _leer_salida(s: str) -> tuple[str, int]:
+    if '"type":"turn.' in s:
+        return _leer_codex(s)
     try:
         d = json.loads(s)
     except ValueError:
@@ -519,6 +545,24 @@ def _leer_salida(s: str) -> tuple[str, int]:
         raise RuntimeError(str(d.get("result"))[:300])
     u = d.get("usage", {})
     return d.get("result", ""), sum(u.get(k, 0) or 0 for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+
+
+def _leer_codex(s: str) -> tuple[str, int]:
+    """Codex escribe un suceso por línea: interesan la última respuesta, el consumo y el motivo si falló."""
+    texto, tokens = "", 0
+    for li in s.splitlines():
+        try:
+            d = json.loads(li)
+        except ValueError:
+            continue
+        if d.get("type") == "turn.failed":
+            raise RuntimeError(str((d.get("error") or {}).get("message"))[:300])
+        if d.get("type") == "item.completed" and d["item"].get("type") == "agent_message":
+            texto = d["item"].get("text", "")
+        elif d.get("type") == "turn.completed":
+            u = d.get("usage") or {}
+            tokens = (u.get("input_tokens") or 0) + (u.get("output_tokens") or 0)
+    return texto, tokens
 
 
 def uso(b: Base) -> list[dict]:

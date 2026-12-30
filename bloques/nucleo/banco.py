@@ -102,6 +102,24 @@ def decisiones() -> dict:
     return d
 
 
+_DECISIONES: tuple[tuple, dict] | None = None
+
+
+def decisiones_leidas() -> dict:
+    """Sólo para consultar, nunca para modificar: no relee el archivo mientras no cambie en el disco."""
+    global _DECISIONES
+    p = RAIZ / "decisiones.json"
+    try:
+        s = p.stat()
+    except FileNotFoundError:
+        return decisiones()
+    huella = (str(p), s.st_ino, s.st_mtime_ns, s.st_size)
+    previo = _DECISIONES
+    if previo is None or previo[0] != huella:
+        previo = _DECISIONES = (huella, decisiones())     # la huella se toma antes de leer: si cambia entremedio, se relee
+    return previo[1]
+
+
 def decidir(cambios: dict[str, dict], quien: str = "persona") -> None:
     """Guarda cambios por bloque. Lo que decide una persona no lo pisa la IA."""
     with _CANDADO:

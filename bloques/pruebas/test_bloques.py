@@ -71,6 +71,77 @@ class Pruebas(unittest.TestCase):
         self.assertNotEqual(huella("¿Qué fracción es?", [b"x"]), huella("¿Qué fracción es?", [b"y"]))
 
 
+    def test_ficha_de_item(self):
+        """Descripción (con la clave) y fundamentación no son preguntas; la pregunta queda limpia y unida a su texto."""
+        def ficha(d, n, romano=True):
+            d.add_paragraph("I. Descripción" if romano else "Descripción")
+            t = d.add_table(rows=0, cols=4)
+            for f in (["N°", str(n), "Nivel", "7º"], ["Eje", "Lectura", "", ""], ["Clave", "B", "Habilidad", "Localizar"], ["OA Relacionado", "OA 3", "", ""], ["Indicador", "Explican el texto", "", ""]):
+                for c, v in zip(t.add_row().cells, f):
+                    c.text = v
+            d.add_paragraph("II. Ítem" if romano else "Ítem")
+        d = Document()
+        for li in ("Lee el siguiente texto y responde las preguntas 1 y 2.", "Había una vez un zorro que vivía en el cerro y bajaba cada noche al pueblo a buscar comida."):
+            d.add_paragraph(li)
+        ficha(d, 1)
+        for li in ("1. ¿Dónde vivía el zorro?", "a) En el pueblo.", "b) En el cerro.", "c) En la playa.", "d) En el río.",
+                   "III. Fundamentación", "a) INCORRECTA. Al pueblo sólo bajaba en busca de comida durante cada una de las noches del relato.",
+                   "b) CORRECTA. Se dice de manera explícita en la primera línea.", "c) INCORRECTA. No se nombra.", "d) INCORRECTA. No se nombra."):
+            d.add_paragraph(li)
+        ficha(d, 2)
+        for li in ("2. Según el texto, se puede afirmar que el zorro:", "I. Come.", "II. Baja del cerro.", "III. Vuela.", "a) Solo I", "b) I y II", "c) I y III", "d) I, II y III",
+                   "III Fundamentación", "a) INCORRECTA. Está incompleta.", "b) CORRECTA. Las dos aparecen.", "c) INCORRECTA. No vuela.", "d) INCORRECTA. No vuela."):
+            d.add_paragraph(li)
+        ficha(d, 9, romano=False)
+        for li in ("9. ¿Cuánto es 25 + 17?", "a) 32", "b) 42", "c) 43", "d) 52", "Fundamentación.", "Este tipo de ejercicios se trabaja en la guía 2.",
+                   "Justificación de alternativas:", "a) No suma la reserva, por lo que obtiene un número menor al que corresponde en este caso.", "b) (Clave) Suma bien.", "c) Se equivoca en la unidad.", "d) Suma dos veces la reserva."):
+            d.add_paragraph(li)
+        r = banco.RAIZ / "originales/T-ficha.docx"
+        r.parent.mkdir(parents=True, exist_ok=True)
+        d.save(r)
+        _, bs, _ = separar(abrir(str(r))[1])
+        q = [b for b in bs if b.clase in ("item", "actividad")]
+        self.assertEqual([b.numero for b in q], [1, 2, 9])
+        for b in q:
+            self.assertEqual([a[0] for a in alternativas(b.texto)], list("ABCD"))
+            self.assertNotRegex(b.texto + b.instruccion, "(?i)correcta|clave|fundamentaci|ítem")
+        self.assertIn("III. Vuela.", q[1].texto)
+        self.assertEqual([[bs[e].texto[:8] for e in b.estimulos] for b in q], [["Lee el s"], ["Lee el s"], []])
+        resto = [b for b in bs if b.clase == "contenido"]
+        self.assertEqual(len(resto), 6)
+        self.assertTrue(all("respondida" in b.alertas for b in resto))
+
+    def test_justificacion_del_estudiante_no_se_separa(self):
+        """«Justificación:» para que responda el estudiante sigue siendo parte de la pregunta."""
+        _, bs, _ = separar(abrir(guardar("T-just", ["1. ¿Es 7 un número primo?", "a) Sí", "b) No", "c) A veces", "Justificación:", "________________", "2. ¿Cuánto es 3 + 4 en total?", "a) 6", "b) 7", "c) 8"]))[1])
+        self.assertEqual([(b.clase, b.numero) for b in bs], [("item", 1), ("item", 2)])
+        self.assertIn("Justificación", bs[0].texto)
+
+    def test_partes_no_son_alternativas(self):
+        from types import SimpleNamespace
+        from nucleo.clasificar import formato
+        ver = lambda t: formato(SimpleNamespace(texto=t, instruccion=""), alternativas(t))
+        for esperado, t in [
+            ("ejercicio", "1. Calcula el resultado de las siguientes divisiones.\na. 28 : 7 =\nb. 32 : 2 =\nc. 125 : 25 ="),
+            ("ejercicio", "3. Identifica las coordenadas del punto.\na. A\nb. B\nc. C\nd. D\ne. E\nf. F\ng. G"),
+            ("respuesta_abierta", "1. Consideremos una deuda de $8.000.\na) ¿Qué número la representa?\nb) ¿Cuánto falta si se abonan $5.000?\nc) ¿Cómo se elimina?"),
+            ("respuesta_abierta", "2. Lucas hizo una encuesta. ¿Cuáles fueron las respuestas?\na) Completa la tabla.\nb) ¿Cuál es la moda?\nc) Compara los promedios."),
+            ("verdadero_falso", "2. Responde V (Verdadero) o F (Falso).\na. ____ Es un cono.\nb. ____ Es un cubo.\nc. ____ Es un prisma."),
+            ("pareados", "3. Match the objects with the rooms.\nA. Bed | 1. ____ Kitchen\nB. Fridge | 2. ____ Bathroom\nC. Shower | 3. ____ Bedroom"),
+            ("completar", "2. Complete the sentences.\na. The cat ____ black.\nb. They ____ happy.\nc. I ____ tired."),
+            ("respuesta_abierta", "5. Practica\n1. ¿Cuánto es 2 + 2?\na) 3\nb) 4\nc) 5\n2. ¿Cuánto es 3 + 3?\na) 5\nb) 6\nc) 7"),
+        ]:
+            self.assertEqual(ver(t), esperado, t)
+        for t in [
+            "1. ¿Cuánto es 25 + 17?\na) 32\nb) 42\nc) 43\nd) 52",
+            "2. ¿Qué pregunta responde el párrafo?\nA) ¿Qué son los buses?\nB) ¿Quién los usa?\nC) ¿Cuánto cuestan?",
+            "3. ¿Qué función cumple el fragmento?\nA) Define un oficio.\nB) Explica una causa.\nC) Compara dos ideas.",
+            "4. Ordena los siguientes números de menor a mayor: 5, 3, 8\nA) 3 - 5 - 8\nB) 8 - 5 - 3\nC) 5 - 3 - 8",
+            "5. ¿Cuál de las siguientes afirmaciones es verdadera?\nA) Todo cuadrado es un rombo.\nB) Todo rombo es un cuadrado.\nC) Ninguna.",
+            "6. El Estado se propuso la tarea de unir a las distintas zonas mediante\nA) la marina.\nB) los trenes.\nC) los caminos.",
+        ]:
+            self.assertEqual(ver(t), "seleccion_multiple", t)
+
     def test_pauta_en_dos_columnas(self):
         from nucleo.procesar import claves_pauta
         self.assertEqual(claves_pauta("1 D 1 NÚMEROS 4 C 1 AZAR\n2 C 1 NÚMEROS 5 A 1 AZAR\n3 B 1 NÚMEROS"), dict(zip("12345", "DCBCA")))

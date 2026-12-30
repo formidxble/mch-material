@@ -7,7 +7,7 @@ from pathlib import Path
 
 from . import banco, clasificar
 from .docx_lectura import A, V, abrir
-from .segmentar import RE_PREG, alternativas, norm, separar
+from .segmentar import RE_PREG, alternativas, es_ficha, norm, separar
 
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 RE_ROL_PAUTA = re.compile(r"pauta|solucionario|\bclaves?\b|tabla de|especificacion|rubrica|escala de aprec|lista de cotejo|correccion", re.I)
@@ -110,11 +110,14 @@ def procesar(m: dict, sugeridores: dict, auditoria: dict) -> dict:
     for i, b in enumerate(bs):
         alts = alternativas(b.texto)
         fmt = clasificar.formato(b, alts) if b.clase in ("item", "actividad") else ""
+        c = por_clave.get(i)
+        if alts and c and c.get("clave") in {l for l, _ in alts}:
+            fmt = "seleccion_multiple"             # la pauta del documento trae una letra: son alternativas
         x = {
             "id": ids[i], "clase": b.clase, "formato": fmt, "numero": b.numero, "letra": b.letra,
             "piezas": recortes[i], "cortes": lineas[i][1:],
             "texto": b.texto[:6000], "instruccion": b.instruccion,
-            "alternativas": [[l, t[:300]] for l, t in alts],
+            "alternativas": [[l, t[:300]] for l, t in alts] if fmt in ("", "seleccion_multiple") else [],
             "imagenes": sum(u.imagenes for u in b.unidades),
             "estimulos": [ids[e] for e in b.estimulos],
             "puntaje": clasificar.puntaje(b.texto) or clasificar.puntaje(b.instruccion),
@@ -127,10 +130,12 @@ def procesar(m: dict, sugeridores: dict, auditoria: dict) -> dict:
             x["alertas"] = hoja.alertas_de(b, recortes[i], x["alertas"])
         if es_pauta and b.clase in ("item", "actividad") and "respondida" not in x["alertas"]:
             x["alertas"].append("respondida")      # trae la respuesta escrita: no puede ir en una guía
-        c = por_clave.get(i)
         if c:
             aplicar_tabla(x, c, "el mismo documento")
         salida.append(x)
+    for i, letra in claves_de_fichas(salida).items():
+        if not salida[i]["clave"]:
+            aplicar_tabla(salida[i], {"clave": letra}, FICHA)
     tablas = [{str(n): v for n, v in t.items()} for _, t in claves]
     if es_pauta:
         todas = claves_pauta(_texto_plano(copia, None if hoja else els))
@@ -149,6 +154,29 @@ def procesar(m: dict, sugeridores: dict, auditoria: dict) -> dict:
         d["formato_origen"] = "pdf"
     asignar_oa(d, sug)
     return d
+
+
+FICHA = "la ficha del ítem"
+
+
+def claves_de_fichas(bloques: list[dict]) -> dict[int, str]:
+    """{posición de la pregunta: letra} según la ficha que la precede. Sólo si entre esa ficha y la siguiente hay una única pregunta
+    con esa alternativa, y la fundamentación no señala otra letra."""
+    fichas = [(k, m[1].upper()) for k, x in enumerate(bloques) if x["clase"] == "contenido" and es_ficha(x["texto"])
+              for m in [re.search(r"\bclave\W*\|\W*([A-E])\b", x["texto"], re.I)] if m]
+    cortes = [k for k, x in enumerate(bloques) if x["clase"] == "contenido" and es_ficha(x["texto"])] + [len(bloques)]
+    out = {}
+    for k, letra in fichas:
+        fin = next(c for c in cortes if c > k)
+        q = [i for i in range(k + 1, fin) if bloques[i]["clase"] in ("item", "actividad")]
+        if len(q) != 1 or bloques[q[0]]["formato"] != "seleccion_multiple" or letra not in {a[0] for a in bloques[q[0]]["alternativas"]}:
+            continue
+        expl = "\n".join(x["texto"] for x in bloques[q[0] + 1:fin] if x["clase"] == "contenido")
+        dice = {a.upper() for a in re.findall(r"(?:^|\n)\W*([A-E])\s*[).|]\W*(?:\(?clave\b|correct[ao]\b|(?:esta\s+)?(?:es\s+)?(?:la\s+)?respuesta\s+(?:es\s+)?correcta\b)", expl, re.I)}
+        if len(dice) == 1 and letra not in dice:
+            continue
+        out[q[0]] = letra
+    return out
 
 
 def aplicar_tabla(x: dict, c: dict, origen: str) -> None:

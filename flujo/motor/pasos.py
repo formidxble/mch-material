@@ -8,6 +8,7 @@ import subprocess
 import unicodedata
 from collections import Counter
 from pathlib import Path
+from types import SimpleNamespace
 
 from nucleo import banco, procesar
 from nucleo.clasificar import SugeridorOA
@@ -311,7 +312,7 @@ def verificar(b: Base, a: dict) -> None:
 
 def actividades(doc: str) -> list[dict]:
     """Lo que vale la pena revisar: sin repetidos, sin pautas y sin descartados."""
-    dec = banco.decisiones()["bloques"]
+    dec = banco.decisiones_leidas()["bloques"]
     d = banco.documento(doc)
     out = []
     for x in d["bloques"]:
@@ -392,9 +393,118 @@ def pendiente_doc(a: dict) -> bool:
 
 # ------------------------------------------------------------------ 8. archivar
 
+COLECCIONES = [
+    (r"deg_liceosbicentenario|liceos?\s*bicentenario", "Liceos Bicentenario"),
+    (r"mineduc_epja|\bepja\b", "EPJA"),
+    (r"mineduc_aprendosinparar|aprendo\s*sin\s*parar", "Aprendo Sin Parar"),
+    (r"deg_piap|\bpiap\b", "PIAP"),
+    (r"deg_escuelasarriba|escuelas?\s*arriba", "Escuelas Arriba"),
+    (r"agencia_(pisa|timss|serce|terce|pirls|iccs)|\b(pisa|timss|serce|terce|pirls|iccs)\b", "Evaluaciones Internacionales"),
+    (r"leo\s*primero", "Leo Primero"),
+    (r"sumo\s*primero", "Sumo Primero"),
+    (r"\baptus\b", "Aptus"),
+    (r"santillana", "Santillana"),
+    (r"\b(?:ed\.?\s*sm|editorial\s*sm|savia)\b", "Editorial SM"),
+    (r"puntaje\s*nacional", "Puntaje Nacional"),
+    (r"\bziemax\b", "Ziemax"),
+    (r"\btwinkl\b", "Twinkl"),
+]
+
+
+def coleccion_de(a: dict) -> tuple[str, str]:
+    """Devuelve `(coleccion, subcarpeta)` si el archivo pertenece a una colección reconocida."""
+    texto = f"{a.get('origen', '')} {a.get('nombre', '')}"
+    for pat, nombre in COLECCIONES:
+        m = re.search(pat, texto, re.I)
+        if m:
+            if nombre == "Evaluaciones Internacionales":
+                sub = (m.group(1) or m.group(2) or "").upper()
+                return nombre, sub
+            return nombre, ""
+    return "", ""
+
+
+def _prueba_paes_destino(a: dict) -> str:
+    ex = a.get("extra") or {}
+    cat = a.get("categoria") or ""
+    origen = a.get("origen") or ""
+    nombre = a.get("nombre") or ""
+    curso = a.get("curso") or ""
+    asig = a.get("asignatura") or ""
+    es_paes = cat == "ensayo_paes" or (
+        not perfiles.es_ensayo_escrito(origen, nombre)
+        and bool(re.search(r"demre_paes|\b(?:paes|demre|pdt|ptu|psu)\b", f"{origen} {nombre}", re.I))
+        and (not curso or "Medio" in curso or curso in ("Electivos", "Transversal"))
+    )
+    if not es_paes:
+        return ""
+    prueba = (ex.get("marco") or {}).get("prueba") or perfiles.detectar_prueba_paes(origen, nombre, "", asig)
+    return base.nombre_seguro(prueba)
+
+
+def _es_simce_destino(a: dict) -> bool:
+    return (
+        a.get("categoria") == "ensayo_simce"
+        or bool(re.search(r"_simce\b|\bsimce\b", f"{a.get('origen', '')} {a.get('nombre', '')}", re.I))
+    )
+
+
 def destino(a: dict) -> Path:
-    d = base.drive() / "archivos" / a["curso"] / a["asignatura"]
-    return d / a["unidad"] if a["unidad"] else d
+    raiz = base.drive() / "archivos"
+    prueba = _prueba_paes_destino(a)
+    if prueba:
+        return raiz / "PAES" / prueba
+    if _es_simce_destino(a):
+        d = raiz / "SIMCE"
+        for part in (a.get("curso"), a.get("asignatura")):
+            if part:
+                d = d / base.nombre_seguro(part)
+        return d
+    col, sub = coleccion_de(a)
+    if col:
+        d = raiz / "Colecciones" / col
+        if sub:
+            return d / sub
+        for part in (a.get("curso"), a.get("asignatura"), a.get("unidad")):
+            if part:
+                d = d / base.nombre_seguro(part)
+        return d
+    d = raiz / a["curso"] / a["asignatura"]
+    return d / a["unidad"] if a.get("unidad") else d
+
+
+def reubicar_archivados(b: Base, simular: bool = False) -> Counter:
+    """Reubica archivos ya archivados en `archivos/` hacia SIMCE/, PAES/ o Colecciones/<nombre>/ según corresponda."""
+    drv = base.drive()
+    archivos_dir = (drv / "archivos").resolve()
+    r = Counter()
+    for a in b.archivos("estado='ok' AND paso IN ('persona','listo')"):
+        p = Path(a["ruta"])
+        if not p.exists():
+            continue
+        try:
+            p_res = p.resolve()
+        except OSError:
+            continue
+        if archivos_dir not in p_res.parents:
+            continue
+        if simular:
+            cat, marco = perfiles.categoria_efectiva(a, base.texto_de(a["id"]))
+            a_eval = {**a, "categoria": cat, "extra": {**a["extra"], "marco": marco or a["extra"].get("marco") or {}}}
+        else:
+            a_eval = asegurar_categoria(b, a)
+        dest = destino(a_eval)
+        dest_res = dest.resolve()
+        if p_res.parent == dest_res:
+            continue
+        b.mover(a_eval, dest, simular=simular)
+        rel_dest = dest_res.relative_to(drv.resolve())
+        if not simular:
+            b.cambiar(a_eval["id"], f"Reubicado en {rel_dest}", detalle="")
+        partes = dest_res.relative_to(archivos_dir).parts
+        etiqueta = "/".join(partes[:2]) if len(partes) >= 2 and partes[0] == "Colecciones" else (partes[0] if partes else "archivos")
+        r[etiqueta] += 1
+    return r
 
 
 def archivar(b: Base, a: dict, nota: str, paso: str = "listo") -> None:
@@ -646,10 +756,9 @@ def revisar_avance(b: Base) -> None:
             a["extra"] = ex
             if necesita_auditoria(a, act):
                 b.cambiar(a["id"], "Ítems revisados; pasa a revisión pedagógica", quien="ia" if act else "computador", paso="ia_pedagogica", extra=ex)
-                paso = "ia_pedagogica"
             else:
-                b.cambiar(a["id"], paso="persona", extra=ex)
-                paso = "persona"
+                b.cambiar(a["id"], paso="ia_pedagogica", extra=ex)     # sin auditoría: el bloque siguiente lo guarda en su carpeta
+            paso = "ia_pedagogica"
         if paso == "ia_pedagogica" and ((a["id"], "auditar") in hechos or not necesita_auditoria(a, act)):
             esp = perfiles.calcular_especificaciones(a, act, doc_bloques)
             ex = {**a["extra"], "especificaciones": esp}
@@ -668,16 +777,178 @@ def revisar_avance(b: Base) -> None:
             b.cambiar(a["id"], extra=ex)
             archivar(b, b.archivo(a["id"]), "Contenido revisado", paso="persona")
             paso = "persona"
-        if paso == "persona" and not any(por_aprobar(x) for x in act) and not pendiente_doc(a):
+        if paso == "persona" and not pendiente_doc(a):
+            aprobado = not any(por_aprobar(x) for x in act)
             ya_archivado = False
             try:
-                ya_archivado = archivos_dir in Path(a["ruta"]).resolve().parents
+                ya_archivado = archivos_dir in Path(b.archivo(a["id"])["ruta"]).resolve().parents
             except OSError:
                 ya_archivado = False
-            if ya_archivado:
+            if aprobado and ya_archivado:
                 b.cambiar(a["id"], "Aprobado", quien="persona", paso="listo", detalle="")
-            else:
+            elif aprobado:
                 archivar(b, b.archivo(a["id"]), "Aprobado", paso="listo")
+            elif not ya_archivado and Path(a["ruta"]).exists():     # quedó atrás en «2 En proceso»
+                archivar(b, b.archivo(a["id"]), "Contenido revisado", paso="persona")
+
+
+def reformatear(b: Base, simular: bool = False) -> Counter:
+    """Corrige lo ya separado: ejercicios con partes a), b), c) guardados como selección múltiple.
+    No vuelve a separar: se conservan los identificadores, el OA y la habilidad. Lo que decidió una persona no se toca."""
+    from nucleo import clasificar
+    from nucleo.segmentar import alternativas
+    dec = banco.decisiones()["bloques"]
+    agotada = {t: {f[0] for f in b.c.execute("SELECT actividad FROM hechos WHERE tarea=? AND nota!=''", (t,))} for t in ("clasificar", "revisar")}
+    r, cambios = Counter(), {}
+    for p in sorted((banco.RAIZ / "documentos").glob("*.json")):
+        d = banco.leer(p)
+        n = 0
+        for x in d["bloques"]:
+            y = dec.get(x["id"], {})
+            if x["formato"] != "seleccion_multiple" or x["clave"] or "persona" in y.get("_por", {}).values():
+                continue                                          # con clave de una pauta, las letras sí son alternativas
+            alts = alternativas(x["texto"]) or x["alternativas"]
+            porque = clasificar.partes(x["texto"], x["instruccion"], alts) if len(alts) >= 3 else ""
+            if not porque:
+                continue
+            n += 1
+            x["formato"] = clasificar.formato(SimpleNamespace(texto=x["texto"], instruccion=x["instruccion"]), alts)
+            x["alternativas"] = []
+            x["alertas"] = sorted(set(x["alertas"]) - {"alternativas_incompletas"} | ({"varias_preguntas"} if porque == "varias" else set()))
+            r["varias preguntas juntas" if porque == "varias" else x["formato"]] += 1
+            if not y:
+                continue
+            c: dict = {}
+            if y.get("clave"):
+                c.update(clave="", clave_origen="", clave_confirmada=False)
+            if porque == "varias":
+                if not y.get("observacion"):
+                    c["observacion"] = "Junta varias preguntas: conviene separarlas."
+            else:
+                if y.get("visual_pendiente"):
+                    c["visual_pendiente"] = False
+                if y.get("duda") and x["id"] in agotada["revisar"] - agotada["clasificar"]:
+                    c["duda"] = False                             # la duda era sólo por no poder elegir una letra
+            if c:
+                cambios[x["id"]] = c
+        if n:
+            r["documentos"] += 1
+            if not simular:
+                banco.escribir(p, d)
+    r["decisiones de la IA corregidas"] = len(cambios)
+    if not simular and cambios:
+        banco.decidir(cambios, "ia")
+    return r
+
+
+_SQ = re.compile(r"\W+")
+_ROTULO = re.compile(r"^\W*(?:II\W+)?[íi]tem\W*\n", re.I)
+PREGUNTA = ("item", "actividad")
+
+
+def _de_antes(d: dict) -> dict:
+    """La misma forma que una fila del catálogo, con los datos que ya tiene el documento separado."""
+    return {"material_id": d["id"], "nombre_archivo": d["nombre"], "curso": d["curso"], "asignatura": d["asignatura"], "unidad": d["unidad"],
+            "anio": d["anio"], "tipo_recurso": d["tipo"], "fuente_origen": d["fuente"], "url_drive": d["drive"],
+            "oas_codigos": ", ".join(d["oas"]) if d["oas_origen"] == "catalogo" else ""}
+
+
+def rehacer_fichas(b: Base, simular: bool = False) -> Counter:
+    """Vuelve a separar los documentos hechos con fichas de ítem (descripción, ítem y fundamentación).
+    La descripción y la fundamentación dejan de ser preguntas. Las preguntas conservan identificador, OA, habilidad, clave y observaciones;
+    si alguna cambia de identificador, hereda lo que la IA ya había decidido. Un documento con decisiones de una persona no se toca."""
+    from nucleo import segmentar as sg
+    todas = banco.decisiones()["bloques"]
+    sug: dict = {}
+    r, cambios, hereda, grupos = Counter(), {}, [], set()
+    plano = lambda t: _SQ.sub("", sg.norm(_ROTULO.sub("", t)))
+    for p in sorted((banco.RAIZ / "documentos").glob("*.json")):
+        d = banco.leer(p)
+        if d.get("formato_origen") == "pdf" or not any(
+                sg.es_ficha(x["texto"]) or any(sg.RE_FUND.match(li) or sg.RE_RAZON.match(li) for li in x["texto"].split("\n")) for x in d["bloques"]):
+            continue
+        if any("persona" in todas.get(x["id"], {}).get("_por", {}).values() for x in d["bloques"]):
+            r["documentos con decisiones de una persona (sin tocar)"] += 1
+            continue
+        nuevo = procesar.procesar(_de_antes(d), sug, {})
+        if [(x["id"], x["clase"]) for x in nuevo["bloques"]] == [(x["id"], x["clase"]) for x in d["bloques"]]:
+            continue
+        antes = {x["id"]: x for x in d["bloques"]}
+        con_ia = [(plano(x["texto"]), i) for i, x in antes.items() if x["clase"] in PREGUNTA and i in todas]
+        bloques = []
+        for x in nuevo["bloques"]:
+            o = antes.get(x["id"])
+            if o and o["clase"] == x["clase"] and o["texto"] == x["texto"]:
+                x = {**o, "estimulos": x["estimulos"]}
+            elif o and x["clase"] in PREGUNTA and o["clase"] in PREGUNTA:
+                x.update({k: o[k] for k in ("clave", "clave_origen", "habilidad", "nivel", "referentes", "estado", "eje_tabla", "objetivo_tabla") if k in o})
+                r["preguntas a las que se les quitó la explicación"] += 1
+            elif x["clase"] in PREGUNTA:
+                t = plano(x["texto"])
+                de = next((i for y, i in con_ia if t and t in y), "") if x["id"] not in todas else ""
+                if de:
+                    cambios[x["id"]] = {k: v for k, v in todas[de].items() if not k.startswith("_")}
+                    hereda.append((x["id"], de))
+                r["preguntas con identificador nuevo"] += 1
+            bloques.append(x)
+        r["documentos"] += 1
+        r["preguntas antes"] += sum(x["clase"] in PREGUNTA for x in d["bloques"])
+        r["preguntas después"] += sum(x["clase"] in PREGUNTA for x in bloques)
+        grupos.add((d["curso"], d["asignatura"]))
+        if not simular:
+            banco.escribir(p, {**d, "bloques": bloques})
+    r["heredan lo que decidió la IA"] = len(cambios)
+    if simular or not r["documentos"]:
+        return r
+    if cambios:
+        banco.decidir(cambios, "ia")
+        b.c.executemany("INSERT OR IGNORE INTO hechos SELECT ?, tarea, modelo, intentos, listo, nota FROM hechos WHERE actividad=?", hereda)
+        b.c.commit()
+    docs = [d for d in banco.documentos() if (d["curso"], d["asignatura"]) in grupos]
+    previo = {d["id"]: [x.get("igual_a") for x in d["bloques"]] for d in docs}
+    procesar.marcar_repetidos(docs)
+    for d in docs:
+        if [x.get("igual_a") for x in d["bloques"]] != previo[d["id"]]:
+            banco.escribir(banco.RAIZ / "documentos" / f"{d['id']}.json", d)
+            r["documentos con repetidos actualizados"] += 1
+    return r
+
+
+def claves_fichas(b: Base, simular: bool = False) -> Counter:
+    """Usa la clave oficial que trae la ficha de cada pregunta. Si la IA obtuvo otra, queda la oficial con el aviso para una persona.
+    No cambia claves de otra pauta ni nada que haya decidido una persona sobre la clave."""
+    todas = banco.decisiones()["bloques"]
+    r, cambios = Counter(), {}
+    for p in sorted((banco.RAIZ / "documentos").glob("*.json")):
+        d = banco.leer(p)
+        n = 0
+        for i, letra in procesar.claves_de_fichas(d["bloques"]).items():
+            x = d["bloques"][i]
+            y = todas.get(x["id"], {})
+            if x["clave"] or y.get("_por", {}).get("clave") == "persona" or y.get("estado") == "aprobado":
+                continue
+            procesar.aplicar_tabla(x, {"clave": letra}, procesar.FICHA)
+            n += 1
+            ia = y.get("clave", "")
+            r["la IA no tenía clave" if not ia else "igual a la de la IA" if ia == letra else "distinta de la de la IA"] += 1
+            if "clave" not in y:
+                continue
+            c = {"clave": letra, "clave_origen": procesar.FICHA}
+            if ia == letra:
+                c["clave_confirmada"] = True
+            elif ia:
+                aviso = f"Clave por confirmar: la pauta dice {letra} y la IA obtuvo {ia}."
+                previa = re.sub(r"^Clave por confirmar: figura \w, pero en la revisión resultó \w\.\s*", "", y.get("observacion") or "")
+                c.update(clave_confirmada=False, duda=True, observacion=f"{aviso} {previa}".strip())
+            cambios[x["id"]] = c
+        if n:
+            r["documentos"] += 1
+            r["preguntas con clave oficial"] += n
+            if not simular:
+                banco.escribir(p, d)
+    if cambios and not simular:
+        banco.decidir(cambios, "ia")
+    return r
 
 
 def necesita(x: dict, tarea: str, categoria: str = "") -> bool:

@@ -11,7 +11,7 @@ n;OA;habilidad;nivel;clave;duda
 
 - n: el número entre corchetes.
 - OA: sólo uno de la lista de abajo, el que la actividad evalúa de forma más directa. Si el encabezado indica **Marco: PAES**, copia exactamente uno de los códigos `PAES-...` listados. Si ninguno calza (o está fuera del temario PAES vigente), escribe 0.
-- habilidad: copia una de la lista.
+- habilidad: copia EXACTAMENTE una de las listadas en la línea «Habilidades:» (en minúsculas, sin inventar otras como «escribir» o «reflexionar»; elige la más cercana de la lista).
 - nivel: si el encabezado indica **Estándares SIMCE**, usa 1 Elemental, 2 Adecuado, 3 Sobre Adecuado. En otros casos: 1 básico (un paso, dato directo), 2 medio (relaciona o aplica), 3 desafiante (varios pasos o justificar).
 - clave: resuelve la pregunta y escribe la letra correcta. Déjalo vacío si no hay alternativas o si necesitas ver una imagen.
 - duda: escribe d sólo si dos OA/ejes calzan igual de bien o no estás seguro de la clave; si no, vacío.

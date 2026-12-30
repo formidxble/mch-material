@@ -51,8 +51,8 @@ python3 bloques/bloques.py armar --titulo "Repaso OA 3" --oa "OA 3" --curso "4°
 | Campo | Contenido |
 |---|---|
 | `id` | documento y posición, por ejemplo `1C-0940-293`; no cambia |
-| `clase` | `item`, `actividad`, `estimulo` (texto o imagen compartida), `contenido`, `instruccion` |
-| `formato` | selección múltiple, problema, completar, pareados, etc. |
+| `clase` | `item`, `actividad`, `estimulo` (texto o imagen compartida), `contenido` (también la descripción y la fundamentación de una ficha de ítem, con la alerta `respondida`), `instruccion` |
+| `formato` | selección múltiple, problema, completar, pareados, etc. Si a), b), c) son partes del ejercicio y no opciones para elegir, no es selección múltiple y `alternativas` queda vacío |
 | `piezas` | qué partes del Word original se copian; en PDF, qué recortes de la hoja |
 | `estimulos` | textos compartidos que necesita; se incluyen solos y una sola vez |
 | `alternativas`, `clave`, `clave_origen`, `puntaje` | la clave indica de dónde salió |
